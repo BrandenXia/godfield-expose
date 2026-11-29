@@ -44,7 +44,7 @@ test('retains only bounded public team and curse fields for matchup analysis', (
   assert.equal(players[1].team,0);
   assert.deepEqual(players[1].curses,[]);
   assert.equal(players[2].team,null);
-  assert.equal(players[3].team,null);
+  assert.equal(players[3].team,0);
   assert.ok(!JSON.stringify(players).includes('private'));
 });
 

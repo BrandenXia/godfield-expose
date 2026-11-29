@@ -62,7 +62,7 @@ Hover a native game card or a card in the expanded inspector. The preview opens 
 - **Attack items:** compatible protection grouped by opponent, including ordinary DEF, reflection, bouncing, blocking, counters, and element filtering. A summary shows combined compatible DEF, or the best single defense when Flash limits the defender to one item.
 - **Protection items:** revealed weapon attacks, offensive miracles, and attack add-ons, including attacks that bypass the hovered protection. Results distinguish full coverage, partial coverage, incompatible elements, and effects that need a combination.
 - **Availability:** MP costs and insufficient MP are shown; a cost-waiver item is marked as conditional. Performed miracles remain usable. Eliminated players and known teammates are excluded.
-- **Identity:** comparisons use the hovered item’s owner, shown above the results. Inspector cards carry an explicit owner. If a native card matches multiple hands, choose its owner instead of guessing. Missing team or inventory data is labeled.
+- **Identity:** comparisons use the hovered item’s owner, shown above the results. Inspector cards carry an explicit owner. If a native card matches multiple hands, choose its owner instead of guessing. Missing inventories and invalid teams are labeled; absent/null teams mean solo, matching the native client.
 
 Names and element labels follow the selected item language; analysis explanations remain in English. Pinned previews refresh as inventories, MP, and curses change.
 
@@ -120,6 +120,8 @@ All players are shown, including you. Player IDs are game-local indices; the ext
 ### Move advisor (v0.8.0)
 
 The **Move advisor** shows the best evaluated move for the player currently making a decision, including the ordered cards, target, and any Exchange allocation or purchase choice. It updates automatically for turns, defenses, and purchases. Collapse it with the header button. **Alternatives & full information** expands the candidate scores and every player's received hand, HP/MP/money, team, curses, and guardian. Item names follow the inspector's language setting.
+
+In v0.8.2, solo/1v1 players with absent or null team fields are correctly treated as solo. The best move is highlighted in gold in the panel. Matching native cards get gold outlines and numbered selection-order badges, and the recommended target gets a teal outline. Highlights clear while waiting for fresh advice or leaving the room. Cards with ambiguous ownership and virtual Discard/Sacrifice actions remain in the panel; native highlights never guess which hand a card belongs to.
 
 The advisor runs the Rust engine from [godfield-bots](https://github.com/xu-shawn/godfield-bots) locally in a WebAssembly worker. It uses **all received hands and real Dream identities**. It evaluates up to ten heuristic candidates with 32 rollouts each, using the bot's learned value models and team rules. Unknown cards or incomplete inventories prevent a recommendation; cached, stale, and disconnected states clear the previous one. It identifies the acting player explicitly, so you can also inspect another player's decision.
 

@@ -115,6 +115,12 @@ Version 0.8.1 removes fog detection's dependency on unrelated status and target-
 
 Browser regressions cover the October, November 12, and November 28 clients plus a profile with renamed status/target methods, in both distributions. An additional offline smoke test runs the actual fingerprinted November 28 compiled client with game startup disabled, checking repeated native fog animations and target-button availability. To reproduce with a saved copy of that public client, run `node scripts/native-fog-test.cjs /path/to/main.dart.js`. This test blocks remote requests and does not join a match. Install the updated userscript (or reload the unpacked extension), then reload God Field to replace the old page hooks.
 
+## Solo-duel advisor repair and move highlights (November 28, 2026)
+
+Version 0.8.2 fixes `No recommendation: Missing or invalid team`. The native client's `A.pY` defaults an absent/null team to solo (`0`), and the upstream bot adapter likewise uses `player.team or 0`. Our snapshot adapter retained `null`, which failed the engine's numeric team validation. Normalization now uses solo for absent/null fields while retaining rejection of malformed explicit teams. The regression reproduces the previous failure and verifies attack and defense recommendations using the actual WebAssembly engine.
+
+The advisor also highlights its selected move in the panel and marks native cards in command order plus the recommended target. A read-only target enumeration supplies validated native identities across the extension's worlds. Cards require an unambiguous match to the acting player's inventory; virtual cards and ambiguous ownership stay in the panel. Markers add only CSS attributes, do not intercept clicks, follow replaced nodes, and clear on stale, pending, invalid or disconnected state. Browser tests cover both distributions, solo defaults, single and multi-card defense, selection order after DOM reordering, ambiguous cards, replaced nodes, pending-write cleanup, and original game click handling. No live match was joined or move submitted.
+
 ## Confidentiality implication
 
 In the tested private mode, both clients receive the same stored player array, including opponents' real model IDs. Keeping those items secret requires omitting them from shared participant-readable data; hiding them in the UI does not remove data already delivered to a client.

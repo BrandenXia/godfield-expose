@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "God Field Room Inspector",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "description": "Show player items present in the room snapshots your God Field client receives.",
   "minimum_chrome_version": "111",
   "content_security_policy": {
@@ -37,6 +37,7 @@
         "hover.js",
         "bot-engine.js",
         "advisor.js",
+        "advisor-highlights.js",
         "advisor-panel.js",
         "panel.js"
       ],

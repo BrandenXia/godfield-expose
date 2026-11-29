@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         God Field Room Inspector
 // @namespace    https://github.com/BrandenXia/godfield-expose
-// @version      0.8.1
+// @version      0.8.2
 // @description  Show player items present in the room snapshots your God Field client receives.
 // @homepageURL  https://github.com/BrandenXia/godfield-expose
 // @supportURL   https://github.com/BrandenXia/godfield-expose/issues
@@ -385,6 +385,17 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   window.addEventListener('message', event => {
     const data = event.data;
     if (event.source === window && event.origin === location.origin && data?.channel === 'godfield-room-inspector-v1' &&
+        data.type === 'list-advisor-targets' && Number.isSafeInteger(data.request)) {
+      const targets = [];
+      for (const node of document.querySelectorAll('#main [data-gfi-target]')) {
+        const view = views.get(node), target = view && decode(view);
+        if (target) targets.push({...target, target:node.dataset.gfiTarget});
+        if (targets.length >= 128) break;
+      }
+      window.postMessage({channel:data.channel, type:'advisor-targets', request:data.request, targets}, location.origin);
+      return;
+    }
+    if (event.source === window && event.origin === location.origin && data?.channel === 'godfield-room-inspector-v1' &&
         data.type === 'list-player-targets' && Number.isSafeInteger(data.request)) {
       const targets = [];
       for (const node of document.querySelectorAll('#main [data-gfi-target]')) {
@@ -430,7 +441,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         id: integer(player.id) ?? index,
         name: label(player.name, `Player ${index + 1}`),
         alias: label(player.alias),
-        team: Number.isSafeInteger(player.team) && player.team >= 0 && player.team <= 4 ? player.team : null,
+        // The native client defaults absent/null teams to solo (0), including
+        // duels. Keep malformed explicit values unknown instead of inventing allies.
+        team: player.team == null ? 0 : Number.isSafeInteger(player.team) && player.team >= 0 && player.team <= 4 ? player.team : null,
         curses: Array.isArray(player.curses) ? player.curses.filter(curse =>
           ['cold', 'fever', 'hell', 'heaven', 'fog', 'flash', 'dream', 'darkcloud'].includes(curse)).slice(0, 8) : [],
         hp: integer(player.hp), mp: integer(player.mp), cp: integer(player.cp),
@@ -1697,6 +1710,71 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GODFIELD_B
   else globalThis.GodfieldAdvisor=api;
 })();
 
+// Source: extension/advisor-highlights.js
+(() => {
+  'use strict';
+  const CHANNEL='godfield-room-inspector-v1';
+  function create() {
+    const style=document.createElement('style');
+    style.textContent=`
+      #main [data-gfi-advisor-highlight] { outline:3px solid #ffce32!important; outline-offset:-3px!important; }
+      #main [data-gfi-advisor-highlight="target"] { outline-color:#00dfc4!important; }
+      #main [data-gfi-advisor-highlight]::after { content:attr(data-gfi-advisor-label); position:absolute; top:3px; right:3px; z-index:100; padding:2px 5px; border-radius:4px; background:#ffce32; color:#183e33; font:bold 12px/1.4 system-ui,sans-serif; pointer-events:none; }
+      #main [data-gfi-advisor-highlight="target"]::after { display:none; }
+    `;
+    document.documentElement.append(style);
+    const marked=new Set();
+    let state=null,result=null,request=0,frame=0;
+    function remove(node){
+      node.removeAttribute('data-gfi-advisor-highlight');node.removeAttribute('data-gfi-advisor-label');marked.delete(node);
+    }
+    function clear(){for(const node of marked)remove(node);}
+    function schedule(){
+      if(frame||!result)return;
+      frame=requestAnimationFrame(()=>{
+        frame=0;
+        if(result)window.postMessage({channel:CHANNEL,type:'list-advisor-targets',request:++request},location.origin);
+      });
+    }
+    window.addEventListener('message',event=>{
+      const data=event.data;
+      if(event.source!==window||event.origin!==location.origin||data?.channel!==CHANNEL||data.type!=='advisor-targets'||
+          data.request!==request||!result||!Array.isArray(data.targets)||data.targets.length>128)return;
+      const actor=state.players.find(p=>p.id===result.actorId),seen=new Set();
+      if(!actor){clear();return;}
+      for(const target of data.targets){
+        if(!target||!/^\d{1,9}$/.test(target.target))continue;
+        const node=document.querySelector(`#main [data-gfi-target="${target.target}"]`);
+        if(!node)continue;
+        let kind,label;
+        if(target.kind==='item'&&target.item){
+          const item=target.item,order=result.command.itemIds?.indexOf(item.id)??-1;
+          // Native cards do not carry an owner. Only mark an exact, unique
+          // inventory match; shared IDs/models and virtual cards stay in the panel.
+          const owners=state.players.filter(p=>p.items.some(i=>i.id===item.id&&i.modelId===item.modelId));
+          if(item.id<=0||order<0||owners.length!==1||owners[0].id!==actor.id)continue;
+          kind='card';label=`${order+1} · Best`;
+        }else if(target.kind==='player'&&target.playerId===result.command.targetPlayerId&&
+            state.players.some(p=>p.id===target.playerId&&p.name===target.name)){
+          kind='target';label='Best target';
+        }else continue;
+        node.setAttribute('data-gfi-advisor-highlight',kind);
+        node.setAttribute('data-gfi-advisor-label',label);
+        seen.add(node);marked.add(node);
+      }
+      for(const node of marked)if(!seen.has(node))remove(node);
+    });
+    // Native nodes can be replaced or reordered after a room snapshot arrives.
+    // Our marker attributes are excluded so painting cannot trigger a loop.
+    new MutationObserver(schedule).observe(document.documentElement,
+      {childList:true,subtree:true,attributes:true,attributeFilter:['data-gfi-target']});
+    return Object.freeze({update(next,value){
+      request++;state=next;result=value;clear();schedule();
+    }});
+  }
+  globalThis.GodfieldAdvisorHighlights=Object.freeze({create});
+})();
+
 // Source: extension/advisor-panel.js
 (() => {
   'use strict';
@@ -1712,6 +1790,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GODFIELD_B
       header button{border:1px solid #81c6a6;border-radius:5px;background:transparent;color:inherit;min-width:30px;min-height:28px}
       .content{padding:10px;max-height:calc(100dvh - 90px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
       .status{margin:0 0 6px;font-size:11px;color:#426657}.best{font-size:15px;font-weight:750;margin:5px 0;overflow-wrap:anywhere}
+      .best.recommended{background:#fff0af;border-left:4px solid #d49600;border-radius:5px;padding:8px}.selection .item{border:2px solid #d49600;background:#fff9df}
       .selection{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.item{display:flex;gap:5px;align-items:center;border:1px solid #96bea2;border-radius:6px;padding:4px;background:#fff;min-width:0;max-width:100%}
       .item img{width:32px;height:32px;object-fit:contain}.item span{overflow-wrap:anywhere}.meta{display:block;font-size:10px;color:#527566}.reason,.notice{font-size:11px;margin:6px 0}
       .notice{color:#765720;background:#fff2cf;padding:6px;border-radius:5px}.target{font-weight:700;color:#006a51;margin:6px 0}
@@ -1733,6 +1812,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GODFIELD_B
     analysis.append(summary,explanation,candidates,info,raw);
     content.append(status,best,selection,target,reason,notice,analysis);shell.append(header,content);shadow.append(style,shell);document.documentElement.append(host);
     let collapsed=false,state={players:[]},result=null,elapsed=0,key=null,job=null,connection=null,epoch=0,lastVersion=null,lastStamp=null,prepared=null,problem='Waiting for a live game.';
+    const highlights=GodfieldAdvisorHighlights.create();
     toggle.onclick=()=>{collapsed=!collapsed;content.hidden=collapsed;toggle.textContent=collapsed?'+':'−';toggle.setAttribute('aria-expanded',String(!collapsed));toggle.setAttribute('aria-label',`${collapsed?'Expand':'Collapse'} move advisor`);};
     const model=id=>GodfieldLocalization.item(id,language());
     const itemName=id=>model(id)?.name||`Item #${id}`;
@@ -1763,6 +1843,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GODFIELD_B
     }
     function draw(){
       content.lang=language();
+      highlights.update(state,result);
+      best.classList.toggle('recommended',Boolean(result));
       selection.replaceChildren();candidates.replaceChildren();info.replaceChildren();target.textContent='';reason.textContent='';notice.hidden=true;
       analysis.hidden=!result;
       if(!result){status.textContent=prepared?`Player ${prepared.actorId} · ${prepared.phase} · update ${state.updateCount}`:'Full-information analysis · local to this tab';best.textContent=problem;title.textContent='Move advisor';return;}

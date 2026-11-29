@@ -28,6 +28,21 @@ test('bundled bot is a verified WebAssembly module with no host imports',()=>{
   assert.equal(crypto.createHash('sha256').update(binary).digest('hex'),payload.sha256);
   assert.deepEqual(WebAssembly.Module.imports(new WebAssembly.Module(binary)),[]);
 });
+test('solo duels with missing or null teams still recommend attacks and defenses',async()=>{
+  const raw=room([player(1,[57,145]),player(2,[180],{hp:5,team:null})]);
+  delete raw.game.players[0].team;
+  const state=normalizeRoom(raw);
+  assert.deepEqual(state.players.map(p=>p.team),[0,0]);
+  assert.equal(prepare(state).error,undefined);
+  const turn=await analyze(raw);
+  assert.equal(turn.error,undefined);assert.equal(turn.actorId,1);assert.equal(turn.phase,'turn');
+  raw.game.attacks=[{playerId:1,targetPlayerId:2,itemModelIds:[57],atk:30}];
+  const defense=await analyze(raw);
+  assert.equal(defense.error,undefined);assert.equal(defense.actorId,2);
+  assert.deepEqual(defense.command,{itemIds:[1]});
+  raw.game.players[0].team=99;
+  assert.match((await analyze(raw)).error,/team/);
+});
 test('full-information search recommends a winning attack and preserves real Dream cards',async()=>{
   const raw=room([player(1,[57,145],{curses:['dream']}),player(2,[59],{hp:5})]);
   raw.game.players[0].items[0].fakeModelId=3;

@@ -12,6 +12,7 @@
       header button{border:1px solid #81c6a6;border-radius:5px;background:transparent;color:inherit;min-width:30px;min-height:28px}
       .content{padding:10px;max-height:calc(100dvh - 90px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
       .status{margin:0 0 6px;font-size:11px;color:#426657}.best{font-size:15px;font-weight:750;margin:5px 0;overflow-wrap:anywhere}
+      .best.recommended{background:#fff0af;border-left:4px solid #d49600;border-radius:5px;padding:8px}.selection .item{border:2px solid #d49600;background:#fff9df}
       .selection{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.item{display:flex;gap:5px;align-items:center;border:1px solid #96bea2;border-radius:6px;padding:4px;background:#fff;min-width:0;max-width:100%}
       .item img{width:32px;height:32px;object-fit:contain}.item span{overflow-wrap:anywhere}.meta{display:block;font-size:10px;color:#527566}.reason,.notice{font-size:11px;margin:6px 0}
       .notice{color:#765720;background:#fff2cf;padding:6px;border-radius:5px}.target{font-weight:700;color:#006a51;margin:6px 0}
@@ -33,6 +34,7 @@
     analysis.append(summary,explanation,candidates,info,raw);
     content.append(status,best,selection,target,reason,notice,analysis);shell.append(header,content);shadow.append(style,shell);document.documentElement.append(host);
     let collapsed=false,state={players:[]},result=null,elapsed=0,key=null,job=null,connection=null,epoch=0,lastVersion=null,lastStamp=null,prepared=null,problem='Waiting for a live game.';
+    const highlights=GodfieldAdvisorHighlights.create();
     toggle.onclick=()=>{collapsed=!collapsed;content.hidden=collapsed;toggle.textContent=collapsed?'+':'−';toggle.setAttribute('aria-expanded',String(!collapsed));toggle.setAttribute('aria-label',`${collapsed?'Expand':'Collapse'} move advisor`);};
     const model=id=>GodfieldLocalization.item(id,language());
     const itemName=id=>model(id)?.name||`Item #${id}`;
@@ -63,6 +65,8 @@
     }
     function draw(){
       content.lang=language();
+      highlights.update(state,result);
+      best.classList.toggle('recommended',Boolean(result));
       selection.replaceChildren();candidates.replaceChildren();info.replaceChildren();target.textContent='';reason.textContent='';notice.hidden=true;
       analysis.hidden=!result;
       if(!result){status.textContent=prepared?`Player ${prepared.actorId} · ${prepared.phase} · update ${state.updateCount}`:'Full-information analysis · local to this tab';best.textContent=problem;title.textContent='Move advisor';return;}

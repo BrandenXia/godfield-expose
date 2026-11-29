@@ -23,14 +23,34 @@ async function run(mode){
       }
       return route.fulfill({contentType:'text/html',body:`<!doctype html><html><head><meta charset="utf-8"></head><body style="background:#55bb99;font-family:system-ui">
         <h1 style="margin-left:400px">Local bot advisor fixture</h1><button id="play" style="margin-left:450px">Game action</button>
+        <div id="main" style="margin:30px 0 0 450px"></div>
         <script>
         window.clicks=0;window.subscriptions=0;window.deliver=null;window.lastSnapshot=null;
         document.getElementById('play').onclick=()=>clicks++;
         window.firebase={onSnapshot(ref,next){subscriptions++;deliver=next;return()=>{};}};
-        window.leave=firebase.onSnapshot({path:'modes/private/rooms/advisor'},s=>lastSnapshot=s);
+        window.leave=firebase.onSnapshot({path:'modes/duel/rooms/advisor'},s=>lastSnapshot=s);
         window.room={game:{gf:10,updateCount:10,updatedAt:{seconds:100,nanoseconds:0},attackTurnPlayerId:1,attacks:[],tiebreakGF:100,players:[
-          {id:1,name:'You',hp:40,mp:10,cp:20,team:0,curses:['dream','fog'],items:[{id:1,modelId:57,fakeModelId:3},{id:2,modelId:145}]},
-          {id:2,name:'Opponent',hp:5,mp:10,cp:20,team:0,items:[{id:1,modelId:59}],userId:'private-account'}]}};
+          {id:1,name:'You',hp:40,mp:10,cp:20,curses:['dream','fog'],items:[{id:1,modelId:57,fakeModelId:3},{id:2,modelId:145}]},
+          {id:2,name:'Opponent',hp:5,mp:10,cp:20,team:null,items:[{id:1,modelId:59}],userId:'private-account'}]}};
+        window.paintNative=()=>{
+          const main=document.querySelector('#main');main.replaceChildren();
+          const register=(view)=>{
+            const click=()=>clicks++;
+            click.___dart__$dart_dartClosure_dartJSInterop_fixture={a:{a:view}};
+            view.a.addEventListener('click',click);main.append(view.a);
+          };
+          for(const p of room.game.players){
+            const a=document.createElement('div');a.id='native-player-'+p.id;a.textContent=p.name;
+            Object.assign(a.style,{width:'390px',height:'40px',position:'relative',background:'#eeffee',margin:'8px'});
+            const plate=document.createElement('span');a.append(plate);
+            register({a,c:p.id,e:p.name,Q:{a:plate}});
+            for(const item of p.items){
+              const a=document.createElement('div');a.id='native-card-'+p.id+'-'+item.id;a.textContent='Card '+item.id+' / model '+item.modelId;
+              Object.assign(a.style,{width:'80px',height:'100px',position:'relative',background:'#eeffee',margin:'8px',display:'inline-block'});
+              register({a,c:item.id,e:{a:item.modelId},f:item.fakeModelId?{a:item.fakeModelId}:null});
+            }
+          }
+        };paintNative();
         window.emit=(metadata={})=>deliver({data:()=>room,metadata});emit();
         </script></body></html>`});
     });
@@ -40,8 +60,17 @@ async function run(mode){
       console.error({mode,advisor:await advisor.locator('.best').textContent({timeout:1000}).catch(()=>null),errors,consoleErrors});throw error;
     });
     await advisor.getByText('Target: Opponent (player 2)',{exact:true}).first().waitFor();
+    const marks=page.locator('#main [data-gfi-advisor-highlight]');
+    await page.locator('#native-card-1-1[data-gfi-advisor-label="1 · Best"]').waitFor();
+    await page.locator('#native-player-2[data-gfi-advisor-highlight="target"]').waitFor();
+    assert.equal(await marks.count(),2);
+    assert.equal(await advisor.locator('.best.recommended').count(),1);
+    await page.locator('#native-card-1-1').click();assert.equal(await page.evaluate(()=>clicks),1);
+    // Recreated native views receive fresh highlights without another snapshot.
+    await page.evaluate(()=>paintNative());
+    await page.locator('#native-card-1-1[data-gfi-advisor-label="1 · Best"]').waitFor();
     assert.match(await advisor.locator('.notice').innerText(),/Fog is active/);
-    await page.getByRole('button',{name:'Game action',exact:true}).click();assert.equal(await page.evaluate(()=>clicks),1);
+    await page.getByRole('button',{name:'Game action',exact:true}).click();assert.equal(await page.evaluate(()=>clicks),2);
     assert.equal(await page.evaluate(()=>subscriptions),1);
     assert.equal(await page.evaluate(()=>lastSnapshot.data()===room&&room.game.players[0].items[0].fakeModelId===3),true);
     await advisor.getByText('Alternatives & full information',{exact:true}).click();
@@ -57,14 +86,18 @@ async function run(mode){
     await inspector.getByLabel('Item language').selectOption('en');
     await inspector.getByRole('button',{name:'Collapse inspector',exact:true}).click();
     // Rapid updates must never leave an older actor/phase recommendation on screen.
-    await page.evaluate(()=>{room.game.updateCount++;emit();room.game.updateCount++;room.game.players[1].items=[{id:1,modelId:180}];room.game.attacks=[{playerId:1,targetPlayerId:2,itemModelIds:[57],atk:30}];emit();});
+    await page.evaluate(()=>{room.game.updateCount++;emit();room.game.updateCount++;room.game.players[1].items=[{id:1,modelId:180}];room.game.attacks=[{playerId:1,targetPlayerId:2,itemModelIds:[57],atk:30}];paintNative();emit();});
     await advisor.locator('.status').filter({hasText:'Opponent · Defense · update 12'}).waitFor();
     await advisor.locator('.best').filter({hasText:'Best move: God Shield'}).waitFor();
+    await page.locator('#native-card-2-1[data-gfi-advisor-label="1 · Best"]').waitFor();
+    assert.equal(await marks.count(),1);
     await page.evaluate(()=>{room.game.updateCount++;room.game.players[0].cp=0;room.game.attacks=[{playerId:1,targetPlayerId:2,itemModelIds:[5],buyingItemModelId:57}];emit();});
     await advisor.locator('.best').filter({hasText:'Best move: Decline God Sword'}).waitFor();
+    assert.equal(await marks.count(),0);
     // Cached state clears the result, and confirmed state recomputes it.
     await page.evaluate(()=>emit({fromCache:true}));await advisor.locator('.best').filter({hasText:'confirmed live snapshot'}).waitFor();
     assert.equal(await advisor.locator('.candidates li').count(),0);
+    assert.equal(await marks.count(),0);
     await page.evaluate(()=>emit());await advisor.locator('.best').filter({hasText:'Best move: Decline God Sword'}).waitFor();
     await page.evaluate(()=>{room.game.updateCount=11;emit();});await advisor.locator('.best').filter({hasText:'older snapshot'}).waitFor();
     await page.evaluate(()=>{room.game.updateCount=1;room.game.events=[{action:'startGame'}];emit();});
@@ -74,6 +107,17 @@ async function run(mode){
     await page.evaluate(()=>{room.game.updateCount=14;room.game.attacks=[];room.game.players[0].items[0].modelId=0;emit();});
     await advisor.locator('.best').filter({hasText:'concealed'}).waitFor();
     await page.evaluate(()=>{room.game.updateCount++;room.game.players[0].items[0].modelId=57;emit();});
+    await advisor.locator('.best').filter({hasText:'Best move:'}).waitFor();
+    // Identical IDs/models in multiple hands have no reliable native owner.
+    // Keep the panel recommendation, but never guess which native card to mark.
+    await page.evaluate(()=>{room.game.updateCount++;room.game.players[1].items.push({id:1,modelId:57});room.game.players[1].items[0].id=3;paintNative();emit();});
+    await advisor.locator('.best').filter({hasText:'Best move:'}).waitFor();
+    assert.equal(await page.locator('#main [data-gfi-advisor-highlight="card"]').count(),0);
+    // Incomplete turn data hides the advisor and clears native highlights.
+    await page.evaluate(()=>{delete room.game.gf;emit();});
+    await advisor.waitFor({state:'hidden'});
+    assert.equal(await marks.count(),0);
+    await page.evaluate(()=>{room.game.gf=10;room.game.players[1].items=[{id:1,modelId:180}];paintNative();emit();});
     await advisor.locator('.best').filter({hasText:'Best move:'}).waitFor();
     // A genuinely new game may restart at version one with a newer timestamp.
     await page.evaluate(()=>{room.game.updateCount=1;room.game.updatedAt.seconds=200;emit();});
@@ -87,9 +131,29 @@ async function run(mode){
     const box=await advisor.boundingBox();assert.ok(box.x>=0&&box.x+box.width<=390);
     await fs.mkdir('test-results',{recursive:true});await page.screenshot({path:`test-results/advisor-mobile-${mode}.png`});
     await page.setViewportSize({width:1280,height:900});await page.screenshot({path:`test-results/advisor-${mode}.png`});
+    // A lethal attack requires both armor cards; badges follow command order,
+    // even if native card nodes are displayed in a different order.
+    await page.evaluate(()=>{
+      room.game.updateCount++;
+      room.game.players[0].items=[{id:1,modelId:59}];
+      room.game.players[1].items=[{id:1,modelId:145},{id:2,modelId:145}];
+      room.game.attacks=[{playerId:1,targetPlayerId:2,itemModelIds:[57],atk:10}];
+      paintNative();document.querySelector('#main').append(document.querySelector('#native-card-2-1'));emit();
+    });
+    await advisor.locator('.best').filter({hasText:'Best move: Ice Armor → Ice Armor'}).waitFor();
+    await page.locator('#native-card-2-1[data-gfi-advisor-label="1 · Best"]').waitFor();
+    await page.locator('#native-card-2-2[data-gfi-advisor-label="2 · Best"]').waitFor();
+    assert.equal(await marks.count(),2);
+    assert.equal(await page.locator('#native-card-2-2').evaluate(n=>getComputedStyle(n,'::after').pointerEvents),'none');
+    await page.evaluate(()=>emit({hasPendingWrites:true}));
+    await advisor.locator('.best').filter({hasText:'confirmed live snapshot'}).waitFor();
+    assert.equal(await marks.count(),0);
+    await page.evaluate(()=>emit());
+    await page.locator('#native-card-2-2[data-gfi-advisor-label="2 · Best"]').waitFor();
     await page.evaluate(()=>leave());await advisor.waitFor({state:'hidden'});
+    assert.equal(await marks.count(),0);
     assert.deepEqual(errors,[]);assert.ok(requests.every(url=>url.startsWith('https://godfield.net/')));
-    console.log(`PASS (${mode}): actual WASM search, full opponent hands, Dream IDs, Fog notice, defense, purchase, stale/cached data, live updates, locale, privacy, game clicks, collapse and mobile layout.`);
+    console.log(`PASS (${mode}): solo duel defaults, actual WASM search, full hands, native card/target highlights, replacement and ambiguity, defense, purchase, stale cleanup, locale, privacy, clicks and mobile layout.`);
   }finally{await context?.close();await fs.rm(profile,{recursive:true,force:true});}
 }
 (async()=>{const arg=process.argv[2];if(process.argv.length>3||arg&&!['--all','--userscript'].includes(arg))throw Error('Usage: advisor-test.cjs [--all|--userscript]');for(const mode of arg==='--all'?['extension','userscript']:[arg==='--userscript'?'userscript':'extension'])await run(mode);})().catch(e=>{console.error(e);process.exitCode=1;});
