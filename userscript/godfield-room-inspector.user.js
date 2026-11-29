@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         God Field Room Inspector
 // @namespace    https://github.com/BrandenXia/godfield-expose
-// @version      0.8.2
+// @version      0.8.3
 // @description  Show player items present in the room snapshots your God Field client receives.
 // @homepageURL  https://github.com/BrandenXia/godfield-expose
 // @supportURL   https://github.com/BrandenXia/godfield-expose/issues
@@ -1778,17 +1778,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GODFIELD_B
 // Source: extension/advisor-panel.js
 (() => {
   'use strict';
-  function create({language}) {
+  function create({language,container}) {
     const host=document.createElement('section');host.id='godfield-move-advisor';
     const shadow=host.attachShadow({mode:'open'});
     const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
     const style=el('style');style.textContent=`
-      :host{all:initial;position:fixed;left:12px;top:12px;z-index:2147483646;width:min(350px,calc(100vw - 24px));font:12px/1.5 system-ui,sans-serif;color:#183e33;color-scheme:light}
+      :host{all:initial;display:block;width:100%;font:12px/1.5 system-ui,sans-serif;color:#183e33;color-scheme:light}
       :host([hidden]){display:none!important}*{box-sizing:border-box}[hidden]{display:none!important}button,summary{cursor:pointer}button{font:inherit}
-      .shell{border:2px solid #008f6f;border-radius:12px;background:#eff8ec;box-shadow:0 5px 20px #003b3b30;overflow:hidden}
+      .shell{background:#eff8ec;overflow:hidden}
       header{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#075741;color:#eeffee}h2{font-size:14px;margin:0;flex:1}
       header button{border:1px solid #81c6a6;border-radius:5px;background:transparent;color:inherit;min-width:30px;min-height:28px}
-      .content{padding:10px;max-height:calc(100dvh - 90px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+      .content{padding:10px;max-height:min(55dvh,520px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
       .status{margin:0 0 6px;font-size:11px;color:#426657}.best{font-size:15px;font-weight:750;margin:5px 0;overflow-wrap:anywhere}
       .best.recommended{background:#fff0af;border-left:4px solid #d49600;border-radius:5px;padding:8px}.selection .item{border:2px solid #d49600;background:#fff9df}
       .selection{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.item{display:flex;gap:5px;align-items:center;border:1px solid #96bea2;border-radius:6px;padding:4px;background:#fff;min-width:0;max-width:100%}
@@ -1798,8 +1798,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GODFIELD_B
       .candidate-title{font-weight:700}.scores{font-size:10px;color:#527566;margin-top:4px}.player{margin-top:7px}.player .items{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.player .item{font-size:10px}.player .item img{width:24px;height:24px}
       pre{font:10px/1.4 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto}p{overflow-wrap:anywhere}
       button:focus-visible,summary:focus-visible{outline:3px solid #ffd567;outline-offset:-2px}
-      @media(max-height:500px){:host{top:6px;left:6px}.content{max-height:calc(100dvh - 65px)}}
-      @media(max-width:500px){:host{top:6px;left:6px;width:min(320px,calc(100vw - 12px))}.content{max-height:55dvh}}
+      @media(max-height:500px){.content{max-height:calc(100dvh - 250px)}}
     `;
     const shell=el('div','shell'),header=el('header'),title=el('h2','','Move advisor');
     const toggle=el('button','','−');toggle.setAttribute('aria-label','Collapse move advisor');toggle.setAttribute('aria-expanded','true');
@@ -1810,7 +1809,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GODFIELD_B
     const explanation=el('p','reason'),candidates=el('ol','candidates'),info=el('div','full-info');
     const raw=el('details'),rawSummary=el('summary','','Decision input (local, sanitized)'),rawText=el('pre');raw.append(rawSummary,rawText);
     analysis.append(summary,explanation,candidates,info,raw);
-    content.append(status,best,selection,target,reason,notice,analysis);shell.append(header,content);shadow.append(style,shell);document.documentElement.append(host);
+    content.append(status,best,selection,target,reason,notice,analysis);shell.append(header,content);shadow.append(style,shell);container.append(host);
     let collapsed=false,state={players:[]},result=null,elapsed=0,key=null,job=null,connection=null,epoch=0,lastVersion=null,lastStamp=null,prepared=null,problem='Waiting for a live game.';
     const highlights=GodfieldAdvisorHighlights.create();
     toggle.onclick=()=>{collapsed=!collapsed;content.hidden=collapsed;toggle.textContent=collapsed?'+':'−';toggle.setAttribute('aria-expanded',String(!collapsed));toggle.setAttribute('aria-label',`${collapsed?'Expand':'Collapse'} move advisor`);};
@@ -1881,7 +1880,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GODFIELD_B
     function update(next){
       const previousStatus=state.status;
       state=next;
-      host.hidden=next.status!=='playing'||!next.decision?.complete;
       if(connection!==next.connectionId){connection=next.connectionId;lastVersion=lastStamp=null;epoch++;key=null;engine.clear();}
       if(['lobby','left','missing'].includes(next.status))lastVersion=lastStamp=null;
       // A new game is allowed to restart its version counter. An unexplained
@@ -1966,7 +1964,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GODFIELD_B
       .panel.is-collapsed { width: 250px; }
       .is-collapsed header { border-bottom: 0; padding: 7px 10px; }
       .is-collapsed h2 { font-size: 16px; }
-      .panel { width: min(460px, calc(100vw - 32px)); background: #ddffcc;
+      .panel { width: min(460px, calc(100vw - 32px)); max-height:calc(100dvh - 32px); display:flex; flex-direction:column; background: #ddffcc;
         border: 3px solid #008f6f; border-radius: 17px; box-shadow: 0 5px 0 #006a5140, 0 10px 32px #003b3b35; overflow: hidden; }
       header { padding: 10px 13px; display: flex; align-items: center; gap: 9px; background: #008f6f;
         color: #eeffee; border-bottom: 2px solid #eeffee; }
@@ -1975,6 +1973,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GODFIELD_B
       .toggle { margin-left: auto; background: #eeffee; color: #008f6f; border: 2px solid #ddffcc;
         border-radius: 7px; width: 31px; height: 31px; font-size: 22px; line-height: 1; }
       .toolbar { display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: #bbedd5; border-bottom: 1px solid #55bb99; }
+      .panel > header, .toolbar, footer { flex-shrink:0; }
+      .body, .rules-editor, .advisor-slot { min-height:0; }
+      .advisor-slot { overflow:auto; }
       .status { margin: 0; flex: 1; font-size: 11px; color: #17604e; }
       select { width: 138px; max-width: 45%; background: #eeffee; color: #00795e; border: 1px solid #008f6f;
         border-radius: 5px; padding: 5px 3px; font-size: 11px; }
@@ -2090,26 +2091,28 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GODFIELD_B
     languageSelect.onchange = () => { languageChoice = languageSelect.value; render(); };
     toolbar.append(status, languageSelect);
     const body = el('div', 'body');
+    const advisorSlot = el('div', 'advisor-slot');
     const footer = el('footer');
     const note = el('span', 'note', 'Only data received by this tab.');
     const exportButton = el('button', 'export', 'Save JSON');
     const labelsButton = el('button', 'export', 'Name labels');
+    const advisorButton = el('button', 'export', 'Move advisor');
+    advisorButton.setAttribute('aria-expanded', 'false');
     const oddsButton = el('button', 'export', '▥ Odds');
     oddsButton.setAttribute('aria-label', 'Open probability dashboard');
     labelsButton.setAttribute('aria-expanded', 'false');
-    footer.append(note, labelsButton, oddsButton, exportButton);
-    panel.append(header, toolbar, body, footer);
+    footer.append(note, advisorButton, labelsButton, oddsButton, exportButton);
+    panel.append(header, toolbar, body, advisorSlot, footer);
     shadow.append(style, panel);
     document.documentElement.append(host);
-    let collapsed = true, editingRules = false;
-    body.hidden = footer.hidden = toolbar.hidden = true;
+    let collapsed = true, activeView = 'items';
+    body.hidden = advisorSlot.hidden = footer.hidden = toolbar.hidden = true;
     const expanded = new Map();
     toggle.onclick = () => {
       collapsed = !collapsed;
       panel.classList.toggle('is-collapsed', collapsed);
       footer.hidden = toolbar.hidden = collapsed;
-      body.hidden = collapsed || editingRules;
-      nameLabels.editor.hidden = collapsed || !editingRules;
+      showView(activeView);
       toggle.textContent = collapsed ? '+' : '−';
       toggle.setAttribute('aria-label', collapsed ? 'Expand inspector' : 'Collapse inspector');
       toggle.setAttribute('aria-expanded', String(!collapsed));
@@ -2164,20 +2167,28 @@ if (typeof module !== 'undefined' && module.exports) module.exports = GODFIELD_B
       return row;
     };
     const hover = GodfieldHover.create({shadow, renderItem, getState: () => state, language});
-    moveAdvisor = GodfieldAdvisorPanel.create({language});
+    moveAdvisor = GodfieldAdvisorPanel.create({language,container:advisorSlot});
     probabilityDashboard = GodfieldProbabilityDashboard.create({language, onOpen: () => { if (!collapsed) toggle.click(); }});
     probabilityDashboard.observe(state);
     oddsButton.onclick = () => probabilityDashboard.open();
     const nameLabels = GodfieldNameLabels.create({getState:() => state, language, onChange:() => render()});
     nameLabels.editor.hidden = true;
     panel.insertBefore(nameLabels.editor, body);
+    function showView(view) {
+      activeView = view;
+      body.hidden = collapsed || view !== 'items';
+      advisorSlot.hidden = collapsed || view !== 'advisor';
+      nameLabels.editor.hidden = collapsed || view !== 'labels';
+      labelsButton.textContent = view === 'labels' ? 'Back to items' : 'Name labels';
+      labelsButton.setAttribute('aria-expanded', String(view === 'labels'));
+      advisorButton.textContent = view === 'advisor' ? 'Back to items' : 'Move advisor';
+      advisorButton.setAttribute('aria-expanded', String(view === 'advisor'));
+      hover.hide();
+    }
+    advisorButton.onclick = () => showView(activeView === 'advisor' ? 'items' : 'advisor');
     labelsButton.onclick = () => {
-      editingRules = !editingRules;
-      body.hidden = editingRules;
-      nameLabels.editor.hidden = !editingRules;
-      labelsButton.textContent = editingRules ? 'Back to items' : 'Name labels';
-      labelsButton.setAttribute('aria-expanded', String(editingRules));
-      if (editingRules) { hover.hide(); nameLabels.editor.querySelector('textarea').focus(); }
+      showView(activeView === 'labels' ? 'items' : 'labels');
+      if (activeView === 'labels') nameLabels.editor.querySelector('textarea').focus();
     };
     render = () => {
       autoOption.textContent = `Auto · ${GODFIELD_CATALOG.languages[gameLanguage].label}`;

@@ -56,6 +56,12 @@ async function run(mode){
     });
     await page.goto('https://godfield.net/?lang=en');
     const advisor=page.locator('#godfield-move-advisor');
+    const inspector=page.locator('#godfield-room-inspector');
+    await page.locator('#native-card-1-1[data-gfi-advisor-label="1 · Best"]').waitFor();
+    assert.equal(await advisor.isVisible(),false);
+    assert.equal(await advisor.evaluate(n=>n.getRootNode().host.id),'godfield-room-inspector');
+    await inspector.getByRole('button',{name:'Expand inspector',exact:true}).click();
+    await inspector.getByRole('button',{name:'Move advisor',exact:true}).click();
     await advisor.locator('.best').filter({hasText:'Best move: God Sword'}).waitFor({timeout:15000}).catch(async error=>{
       console.error({mode,advisor:await advisor.locator('.best').textContent({timeout:1000}).catch(()=>null),errors,consoleErrors});throw error;
     });
@@ -79,12 +85,20 @@ async function run(mode){
     await advisor.locator('.player').filter({hasText:'Opponent'}).getByRole('group',{name:'Torch',exact:true}).waitFor();
     assert.ok(!(await advisor.innerText()).includes('private-account'));
     // Locale changes use the same analyzed move, rendered in the new language.
-    const inspector=page.locator('#godfield-room-inspector');
-    await inspector.getByRole('button',{name:'Expand inspector',exact:true}).click();
     await inspector.getByLabel('Item language').selectOption('ja');
     await advisor.locator('.best').filter({hasText:'神の剣'}).waitFor();
     await inspector.getByLabel('Item language').selectOption('en');
     await inspector.getByRole('button',{name:'Collapse inspector',exact:true}).click();
+    assert.equal(await advisor.isVisible(),false);
+    assert.equal(await marks.count(),2);
+    await inspector.getByRole('button',{name:'Expand inspector',exact:true}).click();
+    await inspector.getByRole('button',{name:'Name labels',exact:true}).click();
+    assert.equal(await advisor.isVisible(),false);
+    await inspector.getByRole('button',{name:'Move advisor',exact:true}).click();
+    assert.equal(await inspector.getByLabel('Rule text').isVisible(),false);
+    await inspector.getByRole('button',{name:'Back to items',exact:true}).click();
+    assert.equal(await advisor.isVisible(),false);
+    await inspector.getByRole('button',{name:'Move advisor',exact:true}).click();
     // Rapid updates must never leave an older actor/phase recommendation on screen.
     await page.evaluate(()=>{room.game.updateCount++;emit();room.game.updateCount++;room.game.players[1].items=[{id:1,modelId:180}];room.game.attacks=[{playerId:1,targetPlayerId:2,itemModelIds:[57],atk:30}];paintNative();emit();});
     await advisor.locator('.status').filter({hasText:'Opponent · Defense · update 12'}).waitFor();
@@ -113,9 +127,9 @@ async function run(mode){
     await page.evaluate(()=>{room.game.updateCount++;room.game.players[1].items.push({id:1,modelId:57});room.game.players[1].items[0].id=3;paintNative();emit();});
     await advisor.locator('.best').filter({hasText:'Best move:'}).waitFor();
     assert.equal(await page.locator('#main [data-gfi-advisor-highlight="card"]').count(),0);
-    // Incomplete turn data hides the advisor and clears native highlights.
+    // The docked view explains incomplete data and clears native highlights.
     await page.evaluate(()=>{delete room.game.gf;emit();});
-    await advisor.waitFor({state:'hidden'});
+    await advisor.locator('.best').filter({hasText:'complete turn information'}).waitFor();
     assert.equal(await marks.count(),0);
     await page.evaluate(()=>{room.game.gf=10;room.game.players[1].items=[{id:1,modelId:180}];paintNative();emit();});
     await advisor.locator('.best').filter({hasText:'Best move:'}).waitFor();
@@ -129,7 +143,10 @@ async function run(mode){
     assert.equal(await advisor.locator('.content').isVisible(),false);
     await advisor.getByRole('button',{name:'Expand move advisor',exact:true}).click();
     const box=await advisor.boundingBox();assert.ok(box.x>=0&&box.x+box.width<=390);
+    const mobile=await inspector.locator('.panel').boundingBox();assert.ok(mobile.y>=0&&mobile.y+mobile.height<=700);
     await fs.mkdir('test-results',{recursive:true});await page.screenshot({path:`test-results/advisor-mobile-${mode}.png`});
+    await page.setViewportSize({width:844,height:390});
+    const landscape=await inspector.locator('.panel').boundingBox();assert.ok(landscape.y>=0&&landscape.y+landscape.height<=390,JSON.stringify(landscape));
     await page.setViewportSize({width:1280,height:900});await page.screenshot({path:`test-results/advisor-${mode}.png`});
     // A lethal attack requires both armor cards; badges follow command order,
     // even if native card nodes are displayed in a different order.
@@ -150,7 +167,7 @@ async function run(mode){
     assert.equal(await marks.count(),0);
     await page.evaluate(()=>emit());
     await page.locator('#native-card-2-2[data-gfi-advisor-label="2 · Best"]').waitFor();
-    await page.evaluate(()=>leave());await advisor.waitFor({state:'hidden'});
+    await page.evaluate(()=>leave());await advisor.locator('.best').filter({hasText:'Waiting for a live game'}).waitFor();
     assert.equal(await marks.count(),0);
     assert.deepEqual(errors,[]);assert.ok(requests.every(url=>url.startsWith('https://godfield.net/')));
     console.log(`PASS (${mode}): solo duel defaults, actual WASM search, full hands, native card/target highlights, replacement and ambiguity, defense, purchase, stale cleanup, locale, privacy, clicks and mobile layout.`);

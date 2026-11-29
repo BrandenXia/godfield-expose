@@ -119,7 +119,7 @@ All players are shown, including you. Player IDs are game-local indices; the ext
 
 ### Move advisor (v0.8.0)
 
-The **Move advisor** shows the best evaluated move for the player currently making a decision, including the ordered cards, target, and any Exchange allocation or purchase choice. It updates automatically for turns, defenses, and purchases. Collapse it with the header button. **Alternatives & full information** expands the candidate scores and every player's received hand, HP/MP/money, team, curses, and guardian. Item names follow the inspector's language setting.
+Open the bottom-right **Room Inspector → Move advisor** to see the best evaluated move for the player currently making a decision, including the ordered cards, target, and any Exchange allocation or purchase choice. The advisor shares the inspector with items and name-label settings; **Back to items** returns to the cards. Collapse the inspector to reclaim space; analysis and native move highlights continue. **Alternatives & full information** expands the candidate scores and every player's received hand, HP/MP/money, team, curses, and guardian. Item names follow the inspector's language setting.
 
 In v0.8.2, solo/1v1 players with absent or null team fields are correctly treated as solo. The best move is highlighted in gold in the panel. Matching native cards get gold outlines and numbered selection-order badges, and the recommended target gets a teal outline. Highlights clear while waiting for fresh advice or leaving the room. Cards with ambiguous ownership and virtual Discard/Sacrifice actions remain in the panel; native highlights never guess which hand a card belongs to.
 

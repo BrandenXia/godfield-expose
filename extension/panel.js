@@ -56,7 +56,7 @@
       .panel.is-collapsed { width: 250px; }
       .is-collapsed header { border-bottom: 0; padding: 7px 10px; }
       .is-collapsed h2 { font-size: 16px; }
-      .panel { width: min(460px, calc(100vw - 32px)); background: #ddffcc;
+      .panel { width: min(460px, calc(100vw - 32px)); max-height:calc(100dvh - 32px); display:flex; flex-direction:column; background: #ddffcc;
         border: 3px solid #008f6f; border-radius: 17px; box-shadow: 0 5px 0 #006a5140, 0 10px 32px #003b3b35; overflow: hidden; }
       header { padding: 10px 13px; display: flex; align-items: center; gap: 9px; background: #008f6f;
         color: #eeffee; border-bottom: 2px solid #eeffee; }
@@ -65,6 +65,9 @@
       .toggle { margin-left: auto; background: #eeffee; color: #008f6f; border: 2px solid #ddffcc;
         border-radius: 7px; width: 31px; height: 31px; font-size: 22px; line-height: 1; }
       .toolbar { display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: #bbedd5; border-bottom: 1px solid #55bb99; }
+      .panel > header, .toolbar, footer { flex-shrink:0; }
+      .body, .rules-editor, .advisor-slot { min-height:0; }
+      .advisor-slot { overflow:auto; }
       .status { margin: 0; flex: 1; font-size: 11px; color: #17604e; }
       select { width: 138px; max-width: 45%; background: #eeffee; color: #00795e; border: 1px solid #008f6f;
         border-radius: 5px; padding: 5px 3px; font-size: 11px; }
@@ -180,26 +183,28 @@
     languageSelect.onchange = () => { languageChoice = languageSelect.value; render(); };
     toolbar.append(status, languageSelect);
     const body = el('div', 'body');
+    const advisorSlot = el('div', 'advisor-slot');
     const footer = el('footer');
     const note = el('span', 'note', 'Only data received by this tab.');
     const exportButton = el('button', 'export', 'Save JSON');
     const labelsButton = el('button', 'export', 'Name labels');
+    const advisorButton = el('button', 'export', 'Move advisor');
+    advisorButton.setAttribute('aria-expanded', 'false');
     const oddsButton = el('button', 'export', '▥ Odds');
     oddsButton.setAttribute('aria-label', 'Open probability dashboard');
     labelsButton.setAttribute('aria-expanded', 'false');
-    footer.append(note, labelsButton, oddsButton, exportButton);
-    panel.append(header, toolbar, body, footer);
+    footer.append(note, advisorButton, labelsButton, oddsButton, exportButton);
+    panel.append(header, toolbar, body, advisorSlot, footer);
     shadow.append(style, panel);
     document.documentElement.append(host);
-    let collapsed = true, editingRules = false;
-    body.hidden = footer.hidden = toolbar.hidden = true;
+    let collapsed = true, activeView = 'items';
+    body.hidden = advisorSlot.hidden = footer.hidden = toolbar.hidden = true;
     const expanded = new Map();
     toggle.onclick = () => {
       collapsed = !collapsed;
       panel.classList.toggle('is-collapsed', collapsed);
       footer.hidden = toolbar.hidden = collapsed;
-      body.hidden = collapsed || editingRules;
-      nameLabels.editor.hidden = collapsed || !editingRules;
+      showView(activeView);
       toggle.textContent = collapsed ? '+' : '−';
       toggle.setAttribute('aria-label', collapsed ? 'Expand inspector' : 'Collapse inspector');
       toggle.setAttribute('aria-expanded', String(!collapsed));
@@ -254,20 +259,28 @@
       return row;
     };
     const hover = GodfieldHover.create({shadow, renderItem, getState: () => state, language});
-    moveAdvisor = GodfieldAdvisorPanel.create({language});
+    moveAdvisor = GodfieldAdvisorPanel.create({language,container:advisorSlot});
     probabilityDashboard = GodfieldProbabilityDashboard.create({language, onOpen: () => { if (!collapsed) toggle.click(); }});
     probabilityDashboard.observe(state);
     oddsButton.onclick = () => probabilityDashboard.open();
     const nameLabels = GodfieldNameLabels.create({getState:() => state, language, onChange:() => render()});
     nameLabels.editor.hidden = true;
     panel.insertBefore(nameLabels.editor, body);
+    function showView(view) {
+      activeView = view;
+      body.hidden = collapsed || view !== 'items';
+      advisorSlot.hidden = collapsed || view !== 'advisor';
+      nameLabels.editor.hidden = collapsed || view !== 'labels';
+      labelsButton.textContent = view === 'labels' ? 'Back to items' : 'Name labels';
+      labelsButton.setAttribute('aria-expanded', String(view === 'labels'));
+      advisorButton.textContent = view === 'advisor' ? 'Back to items' : 'Move advisor';
+      advisorButton.setAttribute('aria-expanded', String(view === 'advisor'));
+      hover.hide();
+    }
+    advisorButton.onclick = () => showView(activeView === 'advisor' ? 'items' : 'advisor');
     labelsButton.onclick = () => {
-      editingRules = !editingRules;
-      body.hidden = editingRules;
-      nameLabels.editor.hidden = !editingRules;
-      labelsButton.textContent = editingRules ? 'Back to items' : 'Name labels';
-      labelsButton.setAttribute('aria-expanded', String(editingRules));
-      if (editingRules) { hover.hide(); nameLabels.editor.querySelector('textarea').focus(); }
+      showView(activeView === 'labels' ? 'items' : 'labels');
+      if (activeView === 'labels') nameLabels.editor.querySelector('textarea').focus();
     };
     render = () => {
       autoOption.textContent = `Auto · ${GODFIELD_CATALOG.languages[gameLanguage].label}`;

@@ -1,16 +1,16 @@
 (() => {
   'use strict';
-  function create({language}) {
+  function create({language,container}) {
     const host=document.createElement('section');host.id='godfield-move-advisor';
     const shadow=host.attachShadow({mode:'open'});
     const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
     const style=el('style');style.textContent=`
-      :host{all:initial;position:fixed;left:12px;top:12px;z-index:2147483646;width:min(350px,calc(100vw - 24px));font:12px/1.5 system-ui,sans-serif;color:#183e33;color-scheme:light}
+      :host{all:initial;display:block;width:100%;font:12px/1.5 system-ui,sans-serif;color:#183e33;color-scheme:light}
       :host([hidden]){display:none!important}*{box-sizing:border-box}[hidden]{display:none!important}button,summary{cursor:pointer}button{font:inherit}
-      .shell{border:2px solid #008f6f;border-radius:12px;background:#eff8ec;box-shadow:0 5px 20px #003b3b30;overflow:hidden}
+      .shell{background:#eff8ec;overflow:hidden}
       header{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#075741;color:#eeffee}h2{font-size:14px;margin:0;flex:1}
       header button{border:1px solid #81c6a6;border-radius:5px;background:transparent;color:inherit;min-width:30px;min-height:28px}
-      .content{padding:10px;max-height:calc(100dvh - 90px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+      .content{padding:10px;max-height:min(55dvh,520px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
       .status{margin:0 0 6px;font-size:11px;color:#426657}.best{font-size:15px;font-weight:750;margin:5px 0;overflow-wrap:anywhere}
       .best.recommended{background:#fff0af;border-left:4px solid #d49600;border-radius:5px;padding:8px}.selection .item{border:2px solid #d49600;background:#fff9df}
       .selection{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.item{display:flex;gap:5px;align-items:center;border:1px solid #96bea2;border-radius:6px;padding:4px;background:#fff;min-width:0;max-width:100%}
@@ -20,8 +20,7 @@
       .candidate-title{font-weight:700}.scores{font-size:10px;color:#527566;margin-top:4px}.player{margin-top:7px}.player .items{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.player .item{font-size:10px}.player .item img{width:24px;height:24px}
       pre{font:10px/1.4 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto}p{overflow-wrap:anywhere}
       button:focus-visible,summary:focus-visible{outline:3px solid #ffd567;outline-offset:-2px}
-      @media(max-height:500px){:host{top:6px;left:6px}.content{max-height:calc(100dvh - 65px)}}
-      @media(max-width:500px){:host{top:6px;left:6px;width:min(320px,calc(100vw - 12px))}.content{max-height:55dvh}}
+      @media(max-height:500px){.content{max-height:calc(100dvh - 250px)}}
     `;
     const shell=el('div','shell'),header=el('header'),title=el('h2','','Move advisor');
     const toggle=el('button','','−');toggle.setAttribute('aria-label','Collapse move advisor');toggle.setAttribute('aria-expanded','true');
@@ -32,7 +31,7 @@
     const explanation=el('p','reason'),candidates=el('ol','candidates'),info=el('div','full-info');
     const raw=el('details'),rawSummary=el('summary','','Decision input (local, sanitized)'),rawText=el('pre');raw.append(rawSummary,rawText);
     analysis.append(summary,explanation,candidates,info,raw);
-    content.append(status,best,selection,target,reason,notice,analysis);shell.append(header,content);shadow.append(style,shell);document.documentElement.append(host);
+    content.append(status,best,selection,target,reason,notice,analysis);shell.append(header,content);shadow.append(style,shell);container.append(host);
     let collapsed=false,state={players:[]},result=null,elapsed=0,key=null,job=null,connection=null,epoch=0,lastVersion=null,lastStamp=null,prepared=null,problem='Waiting for a live game.';
     const highlights=GodfieldAdvisorHighlights.create();
     toggle.onclick=()=>{collapsed=!collapsed;content.hidden=collapsed;toggle.textContent=collapsed?'+':'−';toggle.setAttribute('aria-expanded',String(!collapsed));toggle.setAttribute('aria-label',`${collapsed?'Expand':'Collapse'} move advisor`);};
@@ -103,7 +102,6 @@
     function update(next){
       const previousStatus=state.status;
       state=next;
-      host.hidden=next.status!=='playing'||!next.decision?.complete;
       if(connection!==next.connectionId){connection=next.connectionId;lastVersion=lastStamp=null;epoch++;key=null;engine.clear();}
       if(['lobby','left','missing'].includes(next.status))lastVersion=lastStamp=null;
       // A new game is allowed to restart its version counter. An unexplained
