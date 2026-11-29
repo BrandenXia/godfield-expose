@@ -24,7 +24,10 @@
           ['cold', 'fever', 'hell', 'heaven', 'fog', 'flash', 'dream', 'darkcloud'].includes(curse)).slice(0, 8) : [],
         hp: integer(player.hp), mp: integer(player.mp), cp: integer(player.cp),
         dead: player.dead === true,
+        guardian: typeof player.guardian === 'string' ? label(player.guardian) : null,
+        confusionCount: player.confusionCount === undefined ? 0 : integer(player.confusionCount),
         itemsAvailable: Array.isArray(player.items),
+        itemsTruncated: Array.isArray(player.items) && player.items.length > 64,
         items: Array.isArray(player.items) ? player.items.slice(0, 64).map(item => ({
           id: integer(item?.id),
           modelId: integer(item?.modelId),
@@ -36,6 +39,30 @@
     return {
       status: data.game.isOver === true ? 'finished' : 'playing',
       updateCount: integer(data.game.updateCount),
+      // Public decision fields only. Keep the entire bounded queue so the bot
+      // does not evaluate a defense as though later attacks had disappeared.
+      decision: {
+        complete: data.game.players.length <= 9 && Number.isSafeInteger(data.game.gf) &&
+          Number.isSafeInteger(data.game.attackTurnPlayerId) &&
+          (data.game.tiebreakGF == null || Number.isSafeInteger(data.game.tiebreakGF)) &&
+          data.game.players.every(p => p && (p.guardian == null || typeof p.guardian === 'string')) &&
+          (data.game.attacks === undefined || Array.isArray(data.game.attacks) && data.game.attacks.length <= 64),
+        gf: integer(data.game.gf),
+        tiebreakGF: data.game.tiebreakGF === undefined ? null : integer(data.game.tiebreakGF),
+        attackTurnPlayerId: integer(data.game.attackTurnPlayerId),
+        attacks: Array.isArray(data.game.attacks) ? data.game.attacks.slice(0, 64).map(attack => ({
+          playerId: integer(attack?.playerId), targetPlayerId: integer(attack?.targetPlayerId),
+          itemModelIds: Array.isArray(attack?.itemModelIds) && attack.itemModelIds.length <= 64
+            ? attack.itemModelIds.map(integer) : [],
+          atk: attack?.atk === undefined ? 0 : integer(attack.atk),
+          cp: attack?.cp === undefined ? 0 : integer(attack.cp),
+          mp: attack?.mp === undefined ? 0 : integer(attack.mp),
+          hitRate: attack?.hitRate === undefined ? 0 : integer(attack.hitRate),
+          reversed: attack?.reversed === true,
+          guardian: typeof attack?.guardian === 'string' ? label(attack.guardian) : null,
+          buyingItemModelId: attack?.buyingItemModelId === undefined ? 0 : integer(attack.buyingItemModelId)
+        })) : []
+      },
       observation: {
         eventsAvailable: Array.isArray(data.game.events),
         truncated: Array.isArray(data.game.events) && data.game.events.length > 256,

@@ -101,6 +101,20 @@ The adapter required every October method name, so it silently skipped dream and
 
 The browser regression fixture now runs both layouts against both distributions. Before the fix, the November fixture failed to reveal the first dream card. After the fix, all four combinations pass artwork/stat, click, snapshot preservation, fog transition, status update, target availability, and animation-return checks. This repair was verified against the public client source and local browser fixtures, without joining a live match.
 
+## Local full-information bot advisor (November 28, 2026)
+
+Version 0.8.0 integrates the supplied `godfield-bots` checkout at `8b82626167f408147a9797d0c43819b8bf36fd76`. The upstream Rust engine and learned models are vendored without changes and compiled to WebAssembly. The browser adapter uses its exact-hand search mode, preserves all received player inventories and pending attacks, and disables Dream disguise sampling. The new panel names the acting player and presents the recommended ordered card selection, target, Exchange allocation or purchase answer, alternatives, and full sanitized decision input. It does not submit commands.
+
+The public client checked for decision-field mapping has SHA-256 `ff77fdd0f7758f6c3c87121bba3902ec8e3d848baa8f04ba7064d6ef35fdfd2b`. It also renamed item initialization to `ho` and player status initialization to `fs`; both verified layouts are added to native visibility handling alongside the October and November 12 layouts. The official item catalog retains the same combat metadata and one-based ordering, with renamed sprites for models 19, 26, and 117. Guardian and devil appearance metadata are now included for the engine.
+
+Verification uses the actual WebAssembly binary in Node and both browser distributions, with local fixtures for winning attacks, opposing hands, Dream/Fog, defense, buying, teams, dead-source attacks, refills, stale/cached state, translations and responsive UI. No live game was joined or move submitted. Details and remaining simulation limits are documented in [the engine integration notes](../bot-engine/README.md).
+
+## Fog compatibility repair (November 28, 2026)
+
+Version 0.8.1 removes fog detection's dependency on unrelated status and target-method names. The published v0.7.2 still expected `fq`, whereas the current player status method is `fs`, causing it to skip the fog patch. Detection now checks the native player DOM hierarchy, identity fields, and the two fog operations it actually wraps (`el`/`em` and `aI`). Unknown shapes remain untouched. Dream handling also includes the current `ho` initialization method.
+
+Browser regressions cover the October, November 12, and November 28 clients plus a profile with renamed status/target methods, in both distributions. An additional offline smoke test runs the actual fingerprinted November 28 compiled client with game startup disabled, checking repeated native fog animations and target-button availability. To reproduce with a saved copy of that public client, run `node scripts/native-fog-test.cjs /path/to/main.dart.js`. This test blocks remote requests and does not join a match. Install the updated userscript (or reload the unpacked extension), then reload God Field to replace the old page hooks.
+
 ## Confidentiality implication
 
 In the tested private mode, both clients receive the same stored player array, including opponents' real model IDs. Keeping those items secret requires omitting them from shared participant-readable data; hiding them in the UI does not remove data already delivered to a client.

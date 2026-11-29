@@ -11,3 +11,5 @@ The following materials originate from God Field and remain the property of thei
 Public availability of these files does not imply a separate license or ownership grant. This repository does not claim ownership of the game's name, translations, item designs, or artwork.
 
 Playwright is a development dependency distributed under the Apache License 2.0. Its dependency licenses are provided by the installed packages. It is not included in the extension ZIP.
+
+The local move advisor incorporates the Rust `gfcore` engine and value models from [xu-shawn/godfield-bots](https://github.com/xu-shawn/godfield-bots), pinned to `8b82626167f408147a9797d0c43819b8bf36fd76`. Provenance and build details are in `bot-engine/README.md`. Upstream source notices and the licenses for the Rust dependencies compiled into WebAssembly are included in `extension/BOT_ENGINE_NOTICES.txt`, the extension ZIP, and the generated userscript.

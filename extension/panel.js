@@ -4,6 +4,7 @@
   let state = { status: 'waiting-sdk', players: [] };
   let render = () => {};
   let probabilityDashboard = null;
+  let moveAdvisor = null;
   let gameLanguage = GodfieldLocalization.detectLanguage(location.search, navigator.languages);
   let languageChoice = 'auto';
   const language = () => languageChoice === 'auto' ? gameLanguage : languageChoice;
@@ -253,6 +254,7 @@
       return row;
     };
     const hover = GodfieldHover.create({shadow, renderItem, getState: () => state, language});
+    moveAdvisor = GodfieldAdvisorPanel.create({language});
     probabilityDashboard = GodfieldProbabilityDashboard.create({language, onOpen: () => { if (!collapsed) toggle.click(); }});
     probabilityDashboard.observe(state);
     oddsButton.onclick = () => probabilityDashboard.open();
@@ -318,6 +320,7 @@
       hover.update();
       nameLabels.update();
       probabilityDashboard.refresh();
+      moveAdvisor.update(state);
       if (focusedPlayer !== undefined) {
         [...body.querySelectorAll('summary')].find(s => s.dataset.player === focusedPlayer)?.focus({ preventScroll: true });
       }

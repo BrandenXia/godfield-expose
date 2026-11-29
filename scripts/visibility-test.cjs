@@ -3,10 +3,13 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs/promises');
 const os = require('node:os');
-// Method names from the October 20 and November 12 public Dart clients.
+// Method names from the October 20, November 12 and November 28 public clients.
 const clients = {
   legacy:{hn:'hn',dk:'dk',em:'em',si2:'si2',fs:'fs',iT:'iT'},
-  current:{hn:'hm',dk:'dj',em:'el',si2:'si1',fs:'fq',iT:'iS'}
+  november12:{hn:'hm',dk:'dj',em:'el',si2:'si1',fs:'fq',iT:'iS'},
+  current:{hn:'ho',dk:'dj',em:'el',si2:'si1',fs:'fs',iT:'iS'},
+  // Unrelated player-method renames must not disable the two fog operations.
+  renamedStatus:{hn:'ho',dk:'dj',em:'el',si2:'chooseTarget',fs:'updateStatus',iT:'initStatus'}
 };
 async function run(mode, clientName) {
   const client = clients[clientName];

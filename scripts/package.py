@@ -12,11 +12,12 @@ version = manifest['version']
 if json.loads((root / 'package.json').read_text())['version'] != version:
     raise SystemExit('package.json and manifest.json versions must match')
 
+subprocess.run([sys.executable, str(root / 'scripts' / 'build-bot-engine.py'), '--check'], check=True)
 subprocess.run([sys.executable, str(root / 'scripts' / 'build-userscript.py')], check=True)
 
 # Include only the manifest and its declared scripts/styles. Local captures,
 # editor files, or accidentally copied credentials must not enter a release.
-files = {'manifest.json'}
+files = {'manifest.json', 'BOT_ENGINE_NOTICES.txt'}
 for content_script in manifest['content_scripts']:
     files.update(content_script.get('js', []))
     files.update(content_script.get('css', []))

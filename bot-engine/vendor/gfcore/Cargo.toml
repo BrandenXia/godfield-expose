@@ -1,0 +1,21 @@
+[package]
+name = "gfcore"
+version = "0.2.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "gfcore"
+crate-type = ["rlib", "cdylib"]
+
+[features]
+python = ["dep:pyo3"]
+
+[dependencies]
+serde_json = "1"
+pyo3 = { version = "0.27", features = ["extension-module", "abi3-py311"], optional = true }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+debug = 1

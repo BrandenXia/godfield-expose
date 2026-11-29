@@ -6,21 +6,33 @@
   const node = value => value instanceof Element;
   const itemPrototypes = new WeakSet(), playerPrototypes = new WeakSet();
   // Dart minification can rename methods without changing the view fields.
-  // Match a complete, verified layout; never guess individual method aliases.
+  // Item initialization still needs an explicit, verified method layout.
   const itemLayouts = [
-    {init:'hm', methods:['hm','gL','bH','dj']}, // November 2026 client
+    {init:'ho', methods:['ho','gL','bH','dj']}, // November 28 client
+    {init:'hm', methods:['hm','gL','bH','dj']}, // November 12 client
     {init:'hn', methods:['hn','gL','bH','dk']}  // October 2026 client
   ];
-  const playerLayouts = [
-    {mask:'el', methods:['el','aI','si1','fq','iS']},
-    {mask:'em', methods:['em','aI','si2','fs','iT']}
-  ];
+  const fogMasks = ['el', 'em'];
   function methods(prototype, names) {
     return prototype && names.every(name => typeof own(prototype, name) === 'function');
   }
   function replace(prototype, name, wrapper) {
     const descriptor = Object.getOwnPropertyDescriptor(prototype, name);
     Object.defineProperty(prototype, name, {...descriptor, value:wrapper(descriptor.value)});
+  }
+  function playerLayout(view, prototype) {
+    // Fog does not call status initialization or target-selection methods.
+    // Requiring their minified names disabled fog whenever those names changed.
+    // Instead validate the actual native hierarchy and the two fog operations.
+    const root=own(view,'a'), container=own(own(view,'y'),'a');
+    const status=own(own(view,'z'),'a'), plate=own(own(view,'Q'),'a');
+    const button=own(own(view,'dy'),'a');
+    if(!node(root)||!node(container)||!node(status)||!node(plate)||!node(button)||
+        root.style.width!=='390px'||root.style.height!=='40px'||
+        !Number.isSafeInteger(own(view,'c'))||typeof own(view,'e')!=='string'||
+        !root.contains(container)||!status.contains(plate))return null;
+    const masks=fogMasks.filter(mask=>methods(prototype,[mask,'aI']));
+    return masks.length===1?{mask:masks[0]}:null;
   }
   function revealItem(view) {
     const real = own(view, 'e'), fake = own(view, 'f'), root = own(view, 'a');
@@ -79,16 +91,15 @@
         // The first registration occurs during initialization; finish it first.
         queueMicrotask(() => { try { revealItem(view); } catch {} });
       }
-      const playerLayout = kind === 'player' && playerLayouts.find(layout => methods(prototype, layout.methods));
-      if (playerLayout &&
-          node(own(own(view, 'y'), 'a')) && node(own(own(view, 'z'), 'a'))) {
+      const fogLayout = kind === 'player' && playerLayout(view,prototype);
+      if (fogLayout) {
         if (!playerPrototypes.has(prototype)) {
-          replace(prototype, playerLayout.mask, original => function () { return revealPlayer(this, original); });
+          replace(prototype, fogLayout.mask, original => function () { return revealPlayer(this, original); });
           // Keep the native Dart Future and animation lifecycle, always revealing.
           replace(prototype, 'aI', original => function () { return Reflect.apply(original, this, [false]); });
           playerPrototypes.add(prototype);
         }
-        queueMicrotask(() => { try { if (own(view, 'CW')) view[playerLayout.mask](false); } catch {} });
+        queueMicrotask(() => { try { if (own(view, 'CW')) view[fogLayout.mask](false); } catch {} });
       }
     } catch { /* Unknown client shapes leave the native UI intact. */ }
   }

@@ -40,6 +40,8 @@ The userscript is self-contained, runs only on `https://godfield.net/*`, and nee
 
 **Updating an existing install:** reopen the userscript link and confirm the update in Tampermonkey, then reload God Field.
 
+**Fog/Dream compatibility:** use v0.8.1 or newer with the November 28 client. Older v0.7.2 installs can still show the inspector while silently missing the native visibility patch. Reloading the game alone does not update the installed script.
+
 ## Hover previews
 
 - **Player name tags:** hover a native name tag to see that player’s items and HP/MP/CP. The preview follows the tag and updates with received room snapshots.
@@ -114,6 +116,14 @@ The panel uses the game's mint/green palette and displays a three-column card gr
 All players are shown, including you. Player IDs are game-local indices; the extension deliberately does not capture account IDs to identify your row. The last snapshot remains visible after a game ends and is cleared on leaving the room. Reloading the tab clears received game state; saved name rules and dashboard preferences persist.
 
 ## How it works
+
+### Move advisor (v0.8.0)
+
+The **Move advisor** shows the best evaluated move for the player currently making a decision, including the ordered cards, target, and any Exchange allocation or purchase choice. It updates automatically for turns, defenses, and purchases. Collapse it with the header button. **Alternatives & full information** expands the candidate scores and every player's received hand, HP/MP/money, team, curses, and guardian. Item names follow the inspector's language setting.
+
+The advisor runs the Rust engine from [godfield-bots](https://github.com/xu-shawn/godfield-bots) locally in a WebAssembly worker. It uses **all received hands and real Dream identities**. It evaluates up to ten heuristic candidates with 32 rollouts each, using the bot's learned value models and team rules. Unknown cards or incomplete inventories prevent a recommendation; cached, stale, and disconnected states clear the previous one. It identifies the acting player explicitly, so you can also inspect another player's decision.
+
+Recommendations are advisory: no move is clicked or submitted. Model values are estimates, and the bounded search is not a guarantee of the optimal move. Fog still allows server-side target randomization. No Python installation, running bot service, extra database reads, or external analysis requests are needed. See [engine integration and build instructions](bot-engine/README.md).
 
 `hook.js` observes the existing Firebase room listener in the page's MAIN world. `snapshot.js` copies only the required game fields. The isolated `panel.js` renders these fields in a shadow DOM panel. The extension makes no extra database requests or server writes and has no telemetry. Rules and preferences are saved locally; received game observations are not automatically stored. The game receives its original snapshots; only supported local view objects are adjusted for visibility. Bundled catalogs supply 296 item names in eight languages without additional catalog requests. `locale-hook.js` observes successful game catalog fetches without reading response bodies or changing the returned promise. Original item images load from God Field as needed; the extension never sends inventory snapshots to another service.
 
