@@ -60,6 +60,36 @@ test('opponents actual unperformed hands change rollout values, rather than bein
   assert.equal(score(open),1);assert.ok(score(guarded)<score(open));
   assert.deepEqual(guarded.hands[1].models,[190]);
 });
+test('revealed-hand screening preserves old options and refuses marginal extra moves',async()=>{
+  const call=await initialized;
+  for(const fixture of require('./fixtures/advisor-revealed-hands.json')){
+    const before=JSON.stringify(fixture.state),baseline=call({state:fixture.state});
+    assert.equal(baseline.expandedSearch,false);assert.equal(baseline.screened,0);
+    const result=call({state:{...fixture.state,expandedSearch:true}});
+    assert.equal(result.error,undefined);
+    assert.ok(result.screened>result.baselineCandidates);
+    assert.equal(result.screeningWorlds,4);
+    assert.ok(result.candidates.length<=result.baselineCandidates+6);
+    assert.deepEqual(result.candidates.slice(0,result.baselineCandidates).map(c=>c.command),fixture.baseline);
+    assert.equal(result.extraMargin,0.05);
+    assert.ok(result.candidates.some(c=>c.source==='revealed-hands'));
+    assert.equal(result.candidates[result.chosen].source,'heuristic');
+    assert.deepEqual(result.command,baseline.command);
+    assert.equal(JSON.stringify(fixture.state),before);
+  }
+});
+test('guarded screening accepts an extra move only with sufficient estimated improvement',async()=>{
+  const call=await initialized;
+  for(const fixture of require('./fixtures/advisor-guarded-moves.json')){
+    const baseline=call({state:fixture.state});
+    const result=call({state:{...fixture.state,expandedSearch:true}});
+    assert.equal(result.error,undefined);
+    assert.equal(result.candidates[result.chosen].source,'revealed-hands');
+    assert.deepEqual(result.command,fixture.command);
+    assert.deepEqual(result.candidates.slice(0,result.baselineCandidates).map(c=>c.command),baseline.candidates.map(c=>c.command));
+    assert.ok(result.candidates[result.chosen].value-baseline.candidates[baseline.chosen].value>result.extraMargin);
+  }
+});
 test('defense belongs to the pending target and blocks a lethal attack',async()=>{
   const result=await analyze(room([player(1,[59]),player(2,[180],{hp:5})],{
     attacks:[{playerId:1,targetPlayerId:2,itemModelIds:[57],atk:30}]

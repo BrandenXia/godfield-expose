@@ -12,6 +12,7 @@
       header button{border:1px solid #81c6a6;border-radius:5px;background:transparent;color:inherit;min-width:30px;min-height:28px}
       .content{padding:10px;max-height:min(55dvh,520px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
       .status{margin:0 0 6px;font-size:11px;color:#426657}.best{font-size:15px;font-weight:750;margin:5px 0;overflow-wrap:anywhere}
+      .search-option{display:flex;gap:6px;align-items:center;font-size:11px;margin:0 0 8px}.search-option input{margin:0}
       .best.recommended{background:#fff0af;border-left:4px solid #d49600;border-radius:5px;padding:8px}.selection .item{border:2px solid #d49600;background:#fff9df}
       .selection{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.item{display:flex;gap:5px;align-items:center;border:1px solid #96bea2;border-radius:6px;padding:4px;background:#fff;min-width:0;max-width:100%}
       .item img{width:32px;height:32px;object-fit:contain}.item span{overflow-wrap:anywhere}.meta{display:block;font-size:10px;color:#527566}.reason,.notice{font-size:11px;margin:6px 0}
@@ -26,14 +27,18 @@
     const toggle=el('button','','−');toggle.setAttribute('aria-label','Collapse move advisor');toggle.setAttribute('aria-expanded','true');
     header.append(title,toggle);const content=el('div','content');content.id='advisor-content';toggle.setAttribute('aria-controls',content.id);
     const status=el('p','status'),best=el('p','best'),selection=el('div','selection'),target=el('p','target'),reason=el('p','reason'),notice=el('p','notice');
+    const searchOption=el('label','search-option'),expandedSearch=el('input');expandedSearch.type='checkbox';
+    searchOption.append(expandedSearch,el('span','','Explore more moves (experimental, slower)'));
+    try{expandedSearch.checked=localStorage.getItem('godfield-advisor-expanded-v1')==='true';}catch{}
     status.setAttribute('role','status');best.setAttribute('aria-live','polite');
     const analysis=el('details','analysis'),summary=el('summary','','Alternatives & full information');
     const explanation=el('p','reason'),candidates=el('ol','candidates'),info=el('div','full-info');
     const raw=el('details'),rawSummary=el('summary','','Decision input (local, sanitized)'),rawText=el('pre');raw.append(rawSummary,rawText);
     analysis.append(summary,explanation,candidates,info,raw);
-    content.append(status,best,selection,target,reason,notice,analysis);shell.append(header,content);shadow.append(style,shell);container.append(host);
+    content.append(searchOption,status,best,selection,target,reason,notice,analysis);shell.append(header,content);shadow.append(style,shell);container.append(host);
     let collapsed=false,state={players:[]},result=null,elapsed=0,key=null,job=null,connection=null,epoch=0,lastVersion=null,lastStamp=null,prepared=null,problem='Waiting for a live game.';
     const highlights=GodfieldAdvisorHighlights.create();
+    expandedSearch.onchange=()=>{try{localStorage.setItem('godfield-advisor-expanded-v1',String(expandedSearch.checked));}catch{}key=null;update(state);};
     toggle.onclick=()=>{collapsed=!collapsed;content.hidden=collapsed;toggle.textContent=collapsed?'+':'−';toggle.setAttribute('aria-expanded',String(!collapsed));toggle.setAttribute('aria-label',`${collapsed?'Expand':'Collapse'} move advisor`);};
     const model=id=>GodfieldLocalization.item(id,language());
     const itemName=id=>model(id)?.name||`Item #${id}`;
@@ -79,12 +84,13 @@
       reason.textContent=`${result.method==='search'?'Full-information search':'Heuristic fallback'} · ${result.candidates.length} candidates · ${Math.round(elapsed)} ms`;
       if(chosen.value!==null)reason.textContent+=` · model value ${(chosen.value*100).toFixed(1)}%`;
       const notes=[];
+      if(result.expandedSearch)notes.push('Experimental broader search; benchmarks have not established stronger play.');
       if(result.method==='heuristic')notes.push('The engine could not simulate its leading option; showing the bot’s heuristic choice.');
       if(actor.curses.includes('fog'))notes.push('Fog is active: the server may randomize the target.');
       if(notes.length){notice.hidden=false;notice.textContent=notes.join(' ');}
-      explanation.textContent=`The gfcore bot evaluates up to 10 heuristic candidates with ${result.worlds} rollouts each. All received hands, teams, curses, guardians and pending attacks are included; Dream uses real item IDs. Future draws and random effects are sampled. Model values are estimates, not guaranteed win rates. The bot retains its heuristic choice unless the search improvement exceeds ${(result.margin*100).toFixed(0)} points; unsupported future mechanics can shorten a rollout.`;
+      explanation.textContent=`${result.screened?`Screened ${result.screened} moves against the actual hands, keeping the original shortlist and adding promising alternatives. Added moves must beat the standard recommendation by more than ${(result.extraMargin*100).toFixed(0)} model-value points. `:''}Compared ${result.candidates.length} finalists with ${result.worlds} simulations each. All received hands, teams, curses, guardians and pending attacks are included; Dream uses real item IDs. Future draws and random effects are sampled. Model values are estimates, not guaranteed win rates. The bot retains its heuristic choice unless the search improvement exceeds ${(result.margin*100).toFixed(0)} points; unsupported future mechanics can shorten a rollout.`;
       const ordered=[...result.candidates].sort((a,b)=>Number(b.recommended)-Number(a.recommended)||(b.value??-1)-(a.value??-1)||b.heuristic-a.heuristic);
-      for(const c of ordered){const li=el('li',c.recommended?'recommended':'');li.append(el('div','candidate-title',`${c.recommended?'★ ':''}${moveLabel(c.command,actor)}`));const t=targetLabel(c.command);if(t)li.append(el('div','',t));li.append(el('div','scores',`Model value: ${c.value===null?'unavailable':`${(c.value*100).toFixed(1)}%`} · policy score ${c.heuristic.toFixed(2)} · ${c.samples}/${result.worlds} simulations`));candidates.append(li);}
+      for(const c of ordered){const li=el('li',c.recommended?'recommended':'');li.append(el('div','candidate-title',`${c.recommended?'★ ':''}${moveLabel(c.command,actor)}`));const t=targetLabel(c.command);if(t)li.append(el('div','',t));li.append(el('div','scores',`Model value: ${c.value===null?'unavailable':`${(c.value*100).toFixed(1)}%`} · policy score ${c.heuristic.toFixed(2)} · ${c.samples}/${result.worlds} simulations · ${c.source==='revealed-hands'?'Revealed-hand screening':'Original shortlist'}`));candidates.append(li);}
       info.append(el('p','reason',`Full information used · GF ${state.decision.gf} · Apocalypse ${state.decision.tiebreakGF??'off'} · ${state.decision.attacks.length} queued attacks`));
       for(const p of state.players){
         const d=el('details','player');d.append(el('summary','',`${p.name} · player ${p.id}${p.dead?' · eliminated':''}`));
@@ -117,6 +123,7 @@
       }
       prepared=oldVersion?{error:'An older snapshot arrived; waiting for the current state.'}:GodfieldAdvisor.prepare(next);
       if(prepared.error){problem=prepared.error;prepared=null;result=null;key=null;job=null;engine.clear();draw();return;}
+      prepared.position.expandedSearch=expandedSearch.checked;
       const nextKey=JSON.stringify([epoch,prepared.position]);
       if(nextKey!==key){key=nextKey;result=null;problem='Evaluating best move…';job=engine.analyze(prepared.position);}
       draw();

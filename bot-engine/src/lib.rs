@@ -1,9 +1,8 @@
 //! Browser adapter for the vendored gfcore. Never sends game commands.
+pub mod decision;
 use gfcore::{
     cards::{curse, Catalog},
-    game::{Cmd, Game, HandCard, Player, Pool, QAtk},
-    policy,
-    search::{Config, Search},
+    game::{Game, HandCard, Player, Pool, QAtk},
 };
 use serde_json::{json, Value};
 use std::{cell::RefCell, sync::Arc};
@@ -176,73 +175,35 @@ fn position(engine: &Engine, state: &Value) -> Result<Game, String> {
 fn analyze(engine: &Engine, state: &Value) -> Result<Value, String> {
     let g = position(engine, state)?;
     let me = g.awaiting();
-    let cfg = Config {
-        oracle: 2,
-        dream: false,
-        threads: 1,
-        worlds: 32,
-        seed: g.updates as u64 ^ (g.players[me].id as u64 * 7919),
-        ..Config::default()
+    let expanded = state["expandedSearch"] == true;
+    let selection = if expanded {
+        decision::decide_guarded(&g)
+    } else {
+        decision::decide(&g, false)
     };
-    let mut ranked = policy::ranked_with(&g, me, cfg.k, &cfg.params);
-    // Keep the upstream team's focus-fire rule.
-    let allied = g.living().any(|p| p != me && g.allied(me, p));
-    let enemy = |c: &Cmd| match c {
-        Cmd::Use {
-            target: Some(t), ..
-        } => g.index_of(*t).ok().filter(|&i| !g.allied(me, i)),
-        _ => None,
-    };
-    if allied {
-        if let Some(focus) = ranked.first().and_then(|r| enemy(&r.1)) {
-            ranked.retain(|r| enemy(&r.1).is_none_or(|i| i == focus));
-        }
-    }
+    let ranked = &selection.ranked;
     if ranked.is_empty() {
         return Err("No supported move found".into());
     }
-    let commands = ranked.iter().map(|r| r.1.clone()).collect::<Vec<_>>();
-    let mut search = Search::new(cfg.clone());
-    let values = search.evaluate(&g, me, &commands, cfg.worlds);
-    let mean = |i: usize| {
-        if values[i].1 == 0 {
-            None
-        } else {
-            Some(values[i].0 / values[i].1 as f64)
-        }
-    };
-    let best = (0..ranked.len())
-        .max_by(|&a, &b| {
-            mean(a)
-                .unwrap_or(-1.0)
-                .total_cmp(&mean(b).unwrap_or(-1.0))
-                .then(b.cmp(&a))
-        })
-        .unwrap_or(0);
-    let margin = if g.players[me].team == 0 && g.enemy_sides(me).len() > 1 {
-        cfg.margin_ffa
-    } else {
-        cfg.margin
-    };
-    let chosen = if mean(0).is_some() && mean(best).unwrap_or(-1.0) - mean(0).unwrap() > margin {
-        best
-    } else {
-        0
-    };
+    let chosen = selection.chosen;
+    let mean = |i| selection.mean(i);
     let candidates: Vec<Value> = ranked
         .iter()
         .enumerate()
         .map(|(i, r)| {
             json!({
                 "command": r.1.to_json(), "kind": r.2, "heuristic": r.0,
-                "value": mean(i), "samples": values[i].1, "recommended": i == chosen
+                "value": mean(i), "samples": selection.values[i].1, "recommended": i == chosen,
+                "source": if i < selection.baseline_count { "heuristic" } else { "revealed-hands" }
             })
         })
         .collect();
     Ok(
         json!({"actorId": g.players[me].id, "phase": if g.buy_offer().is_some() { "buy" } else if g.pending().is_some() { "defense" } else { "turn" },
-        "command": commands[chosen].to_json(), "chosen": chosen, "candidates": candidates,
-        "method": if mean(0).is_none() { "heuristic" } else { "search" }, "worlds": cfg.worlds, "margin": margin,
+        "command": ranked[chosen].1.to_json(), "chosen": chosen, "candidates": candidates,
+        "method": if mean(0).is_none() { "heuristic" } else { "search" }, "worlds": 32, "margin": selection.margin,
+        "screened": selection.screened, "screeningWorlds": if selection.screened > 0 { 4 } else { 0 }, "baselineCandidates": selection.baseline_count,
+        "expandedSearch": expanded, "extraMargin": if expanded {0.05} else {0.0},
         "information": "full", "hands": g.players.iter().map(|p| json!({"id":p.id,"models":p.cards.iter().map(|c|c.model).collect::<Vec<_>>(),"debt":p.debt})).collect::<Vec<_>>() }),
     )
 }

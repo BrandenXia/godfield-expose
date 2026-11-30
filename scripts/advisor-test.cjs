@@ -167,6 +167,25 @@ async function run(mode){
     assert.equal(await marks.count(),0);
     await page.evaluate(()=>emit());
     await page.locator('#native-card-2-2[data-gfi-advisor-label="2 · Best"]').waitFor();
+    // Broader screening is opt-in: show added candidates and the caution,
+    // then restore the standard search without retaining stale highlights.
+    const screenedFixture=JSON.parse(await fs.readFile(path.join(__dirname,'../tests/fixtures/advisor-revealed-hands.json'),'utf8'))[1];
+    const explore=advisor.getByLabel('Explore more moves (experimental, slower)',{exact:true});
+    assert.equal(await explore.isChecked(),false);
+    await explore.check();
+    await page.evaluate(f=>{
+      room={game:{...f.state.decision,players:f.state.players,updateCount:f.state.updateCount}};
+      paintNative();emit();
+    },screenedFixture);
+    await advisor.locator('.best').filter({hasText:'Best move:'}).waitFor();
+    await advisor.getByText(/^Screened \d+ moves against the actual hands/).waitFor();
+    await advisor.locator('.candidates .scores').filter({hasText:'Revealed-hand screening'}).first().waitFor();
+    await advisor.locator('.notice').filter({hasText:'Experimental broader search'}).waitFor();
+    assert.equal(await page.evaluate(()=>localStorage.getItem('godfield-advisor-expanded-v1')),'true');
+    await explore.uncheck();
+    await advisor.locator('.best').filter({hasText:'Best move:'}).waitFor();
+    assert.equal(await advisor.locator('.candidates .scores').filter({hasText:'Revealed-hand screening'}).count(),0);
+    assert.equal(await page.evaluate(()=>localStorage.getItem('godfield-advisor-expanded-v1')),'false');
     await page.evaluate(()=>leave());await advisor.locator('.best').filter({hasText:'Waiting for a live game'}).waitFor();
     assert.equal(await marks.count(),0);
     assert.deepEqual(errors,[]);assert.ok(requests.every(url=>url.startsWith('https://godfield.net/')));

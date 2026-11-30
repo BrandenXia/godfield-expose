@@ -1,0 +1,662 @@
+[
+  {
+    "baseline": [
+      {
+        "itemIds": [
+          4
+        ]
+      },
+      {
+        "itemIds": [
+          3
+        ]
+      },
+      {
+        "cp": 0,
+        "itemIds": [
+          21
+        ],
+        "mp": 3
+      },
+      {
+        "cp": 0,
+        "itemIds": [
+          23
+        ],
+        "mp": 3
+      },
+      {
+        "cp": 0,
+        "itemIds": [
+          32
+        ],
+        "mp": 3
+      },
+      {
+        "itemIds": [
+          31
+        ],
+        "targetPlayerId": 1
+      },
+      {
+        "itemIds": [
+          31,
+          19
+        ],
+        "targetPlayerId": 1
+      },
+      {
+        "itemIds": [
+          33
+        ],
+        "targetPlayerId": 1
+      },
+      {
+        "itemIds": [
+          6
+        ]
+      },
+      {
+        "itemIds": [
+          33,
+          19
+        ],
+        "targetPlayerId": 1
+      }
+    ],
+    "command": {
+      "itemIds": [
+        30,
+        19
+      ],
+      "targetPlayerId": 1
+    },
+    "state": {
+      "decision": {
+        "attackTurnPlayerId": 2,
+        "attacks": [],
+        "complete": true,
+        "gf": 32,
+        "tiebreakGF": 150
+      },
+      "players": [
+        {
+          "confusionCount": 0,
+          "cp": 4,
+          "curses": [],
+          "dead": false,
+          "guardian": null,
+          "hp": 33,
+          "id": 1,
+          "items": [
+            {
+              "id": 4,
+              "modelId": 229,
+              "used": false
+            },
+            {
+              "id": 15,
+              "modelId": 5,
+              "used": false
+            },
+            {
+              "id": 26,
+              "modelId": 217,
+              "used": false
+            },
+            {
+              "id": 28,
+              "modelId": 199,
+              "used": false
+            },
+            {
+              "id": 29,
+              "modelId": 199,
+              "used": false
+            },
+            {
+              "id": 32,
+              "modelId": 230,
+              "used": false
+            },
+            {
+              "id": 37,
+              "modelId": 237,
+              "used": false
+            },
+            {
+              "id": 38,
+              "modelId": 176,
+              "used": false
+            },
+            {
+              "id": 39,
+              "modelId": 195,
+              "used": false
+            },
+            {
+              "id": 40,
+              "modelId": 79,
+              "used": false
+            }
+          ],
+          "itemsAvailable": true,
+          "itemsTruncated": false,
+          "mp": 0,
+          "name": "Player 1",
+          "team": 0
+        },
+        {
+          "confusionCount": 0,
+          "cp": 0,
+          "curses": [],
+          "dead": false,
+          "guardian": null,
+          "hp": 23,
+          "id": 2,
+          "items": [
+            {
+              "id": 3,
+              "modelId": 191,
+              "used": false
+            },
+            {
+              "id": 4,
+              "modelId": 235,
+              "used": true
+            },
+            {
+              "id": 6,
+              "modelId": 225,
+              "used": true
+            },
+            {
+              "id": 19,
+              "modelId": 232,
+              "used": true
+            },
+            {
+              "id": 21,
+              "modelId": 3,
+              "used": false
+            },
+            {
+              "id": 23,
+              "modelId": 3,
+              "used": false
+            },
+            {
+              "id": 24,
+              "modelId": 4,
+              "used": false
+            },
+            {
+              "id": 30,
+              "modelId": 23,
+              "used": false
+            },
+            {
+              "id": 31,
+              "modelId": 47,
+              "used": false
+            },
+            {
+              "id": 32,
+              "modelId": 3,
+              "used": false
+            },
+            {
+              "id": 33,
+              "modelId": 32,
+              "used": false
+            },
+            {
+              "id": 34,
+              "modelId": 4,
+              "used": false
+            }
+          ],
+          "itemsAvailable": true,
+          "itemsTruncated": false,
+          "mp": 10,
+          "name": "Player 2",
+          "team": 0
+        }
+      ],
+      "status": "playing",
+      "updateCount": 57
+    }
+  },
+  {
+    "baseline": [
+      {
+        "itemIds": [
+          24
+        ],
+        "targetPlayerId": 2
+      },
+      {
+        "itemIds": [
+          22
+        ],
+        "targetPlayerId": 2
+      },
+      {
+        "itemIds": [
+          27
+        ]
+      },
+      {
+        "itemIds": [
+          28
+        ],
+        "targetPlayerId": 2
+      },
+      {
+        "itemIds": [
+          26
+        ]
+      },
+      {
+        "itemIds": [
+          25
+        ],
+        "targetPlayerId": 2
+      },
+      {
+        "itemIds": [
+          14
+        ]
+      },
+      {
+        "itemIds": [
+          15
+        ],
+        "targetPlayerId": 2
+      },
+      {
+        "itemIds": [
+          7
+        ],
+        "targetPlayerId": 2
+      },
+      {
+        "itemIds": [
+          21
+        ],
+        "targetPlayerId": 2
+      }
+    ],
+    "command": {
+      "itemIds": [
+        5
+      ],
+      "targetPlayerId": 2
+    },
+    "state": {
+      "decision": {
+        "attackTurnPlayerId": 1,
+        "attacks": [],
+        "complete": true,
+        "gf": 23,
+        "tiebreakGF": 150
+      },
+      "players": [
+        {
+          "confusionCount": 0,
+          "cp": 30,
+          "curses": [],
+          "dead": false,
+          "guardian": null,
+          "hp": 5,
+          "id": 1,
+          "items": [
+            {
+              "id": 5,
+              "modelId": 219,
+              "used": true
+            },
+            {
+              "id": 7,
+              "modelId": 16,
+              "used": false
+            },
+            {
+              "id": 14,
+              "modelId": 200,
+              "used": false
+            },
+            {
+              "id": 15,
+              "modelId": 6,
+              "used": false
+            },
+            {
+              "id": 21,
+              "modelId": 16,
+              "used": false
+            },
+            {
+              "id": 22,
+              "modelId": 29,
+              "used": false
+            },
+            {
+              "id": 24,
+              "modelId": 32,
+              "used": false
+            },
+            {
+              "id": 25,
+              "modelId": 23,
+              "used": false
+            },
+            {
+              "id": 26,
+              "modelId": 196,
+              "used": false
+            },
+            {
+              "id": 27,
+              "modelId": 239,
+              "used": false
+            },
+            {
+              "id": 28,
+              "modelId": 39,
+              "used": false
+            }
+          ],
+          "itemsAvailable": true,
+          "itemsTruncated": false,
+          "mp": 17,
+          "name": "Player 1",
+          "team": 0
+        },
+        {
+          "confusionCount": 0,
+          "cp": 0,
+          "curses": [
+            "hell",
+            "flash"
+          ],
+          "dead": false,
+          "guardian": null,
+          "hp": 24,
+          "id": 2,
+          "items": [
+            {
+              "id": 8,
+              "modelId": 3,
+              "used": false
+            },
+            {
+              "id": 10,
+              "modelId": 196,
+              "used": false
+            },
+            {
+              "id": 11,
+              "modelId": 10,
+              "used": false
+            },
+            {
+              "id": 13,
+              "modelId": 13,
+              "used": false
+            },
+            {
+              "id": 17,
+              "modelId": 7,
+              "used": false
+            },
+            {
+              "id": 22,
+              "modelId": 147,
+              "used": false
+            },
+            {
+              "id": 24,
+              "modelId": 191,
+              "used": false
+            },
+            {
+              "id": 28,
+              "modelId": 199,
+              "used": false
+            },
+            {
+              "id": 29,
+              "modelId": 51,
+              "used": false
+            },
+            {
+              "id": 30,
+              "modelId": 193,
+              "used": false
+            }
+          ],
+          "itemsAvailable": true,
+          "itemsTruncated": false,
+          "mp": 10,
+          "name": "Player 2",
+          "team": 0
+        }
+      ],
+      "status": "playing",
+      "updateCount": 42
+    }
+  },
+  {
+    "baseline": [
+      {
+        "cp": 0,
+        "itemIds": [
+          4
+        ],
+        "mp": 5
+      },
+      {
+        "itemIds": [
+          3,
+          1
+        ],
+        "targetPlayerId": 2
+      },
+      {
+        "itemIds": [
+          1
+        ],
+        "targetPlayerId": 2
+      },
+      {
+        "itemIds": [
+          12
+        ]
+      },
+      {
+        "itemIds": [
+          5
+        ],
+        "targetPlayerId": 2
+      },
+      {
+        "itemIds": [
+          6
+        ],
+        "targetPlayerId": 2
+      },
+      {
+        "itemIds": [
+          3,
+          10
+        ],
+        "targetPlayerId": 2
+      },
+      {
+        "itemIds": [
+          3,
+          6
+        ],
+        "targetPlayerId": 2
+      },
+      {
+        "itemIds": [
+          11
+        ],
+        "targetPlayerId": 2
+      },
+      {
+        "itemIds": [
+          3,
+          4
+        ],
+        "targetPlayerId": 2
+      }
+    ],
+    "command": {
+      "itemIds": [
+        3,
+        11
+      ],
+      "targetPlayerId": 2
+    },
+    "state": {
+      "decision": {
+        "attackTurnPlayerId": 1,
+        "attacks": [],
+        "complete": true,
+        "gf": 5,
+        "tiebreakGF": 150
+      },
+      "players": [
+        {
+          "confusionCount": 0,
+          "cp": 20,
+          "curses": [],
+          "dead": false,
+          "guardian": null,
+          "hp": 51,
+          "id": 1,
+          "items": [
+            {
+              "id": 1,
+              "modelId": 93,
+              "used": false
+            },
+            {
+              "id": 2,
+              "modelId": 172,
+              "used": false
+            },
+            {
+              "id": 3,
+              "modelId": 4,
+              "used": false
+            },
+            {
+              "id": 4,
+              "modelId": 3,
+              "used": false
+            },
+            {
+              "id": 5,
+              "modelId": 223,
+              "used": false
+            },
+            {
+              "id": 6,
+              "modelId": 72,
+              "used": false
+            },
+            {
+              "id": 10,
+              "modelId": 184,
+              "used": false
+            },
+            {
+              "id": 11,
+              "modelId": 16,
+              "used": false
+            },
+            {
+              "id": 12,
+              "modelId": 192,
+              "used": false
+            }
+          ],
+          "itemsAvailable": true,
+          "itemsTruncated": false,
+          "mp": 10,
+          "name": "Player 1",
+          "team": 0
+        },
+        {
+          "confusionCount": 0,
+          "cp": 20,
+          "curses": [
+            "dream"
+          ],
+          "dead": false,
+          "guardian": null,
+          "hp": 28,
+          "id": 2,
+          "items": [
+            {
+              "id": 2,
+              "modelId": 197,
+              "used": false
+            },
+            {
+              "id": 3,
+              "modelId": 25,
+              "used": false
+            },
+            {
+              "id": 5,
+              "modelId": 142,
+              "used": false
+            },
+            {
+              "id": 8,
+              "modelId": 4,
+              "used": false
+            },
+            {
+              "id": 9,
+              "modelId": 118,
+              "used": false
+            },
+            {
+              "id": 10,
+              "modelId": 4,
+              "used": false
+            },
+            {
+              "id": 11,
+              "modelId": 5,
+              "used": false
+            },
+            {
+              "id": 12,
+              "modelId": 130,
+              "used": false
+            },
+            {
+              "id": 13,
+              "modelId": 105,
+              "used": false
+            }
+          ],
+          "itemsAvailable": true,
+          "itemsTruncated": false,
+          "mp": 10,
+          "name": "Player 2",
+          "team": 0
+        }
+      ],
+      "status": "playing",
+      "updateCount": 7
+    }
+  }
+]
