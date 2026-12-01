@@ -1,0 +1,22 @@
+{
+  "duel": {
+    "policy": {
+      "def_neutral": 8,
+      "def_elem": 3,
+      "atk_scale": 0.65
+    }
+  },
+  "ffa": {
+    "policy": {
+      "def_neutral": 0,
+      "def_elem": 0
+    }
+  },
+  "team": {
+    "policy": {
+      "def_neutral": 8,
+      "def_elem": 3,
+      "atk_scale": 0.65
+    }
+  }
+}

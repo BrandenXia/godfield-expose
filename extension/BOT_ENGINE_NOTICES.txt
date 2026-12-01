@@ -4,6 +4,8 @@ The advisor incorporates gfcore source and value models from
 https://github.com/xu-shawn/godfield-bots at commit
 8b82626167f408147a9797d0c43819b8bf36fd76. The copied engine sources are
 retained in bot-engine/vendor/gfcore; the browser adapter is in bot-engine/src.
+Additional full-information fine-tunes derived from those value models are in
+bot-engine/models; training provenance is in docs/fullinfo-training.md.
 No additional license grant is asserted for upstream project material.
 
 # MT19937

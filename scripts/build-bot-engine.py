@@ -14,7 +14,7 @@ parser.add_argument('--check', action='store_true', help='Check source/binary ha
 args = parser.parse_args()
 source = hashlib.sha256()
 paths = [ROOT / 'bot-engine/Cargo.toml', ROOT / 'bot-engine/Cargo.lock', Path(__file__).resolve()]
-for directory in ['src', 'vendor']:
+for directory in ['src', 'vendor', 'models']:
     paths += [p for p in (ROOT / 'bot-engine' / directory).rglob('*') if p.is_file()]
 for path in sorted(paths):
     source.update(path.relative_to(ROOT).as_posix().encode() + b'\0' + path.read_bytes() + b'\0')

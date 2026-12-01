@@ -1,5 +1,6 @@
 //! Browser adapter for the vendored gfcore. Never sends game commands.
 pub mod decision;
+pub mod fullinfo;
 use gfcore::{
     cards::{curse, Catalog},
     game::{Game, HandCard, Player, Pool, QAtk},
@@ -176,10 +177,17 @@ fn analyze(engine: &Engine, state: &Value) -> Result<Value, String> {
     let g = position(engine, state)?;
     let me = g.awaiting();
     let expanded = state["expandedSearch"] == true;
-    let selection = if expanded {
-        decision::decide_guarded(&g)
+    let retrained = state["advisorModel"] == "fullinfo";
+    let mut cfg = decision::config(&g, me);
+    let policy = if retrained {
+        fullinfo::configure(&g, &mut cfg)
     } else {
-        decision::decide(&g, false)
+        "original"
+    };
+    let selection = if expanded {
+        decision::decide_guarded_with_config(&g, &cfg)
+    } else {
+        decision::decide_with_config(&g, false, &cfg)
     };
     let ranked = &selection.ranked;
     if ranked.is_empty() {
@@ -204,6 +212,7 @@ fn analyze(engine: &Engine, state: &Value) -> Result<Value, String> {
         "method": if mean(0).is_none() { "heuristic" } else { "search" }, "worlds": 32, "margin": selection.margin,
         "screened": selection.screened, "screeningWorlds": if selection.screened > 0 { 4 } else { 0 }, "baselineCandidates": selection.baseline_count,
         "expandedSearch": expanded, "extraMargin": if expanded {0.05} else {0.0},
+        "model": if retrained {"fullinfo"} else {"original"}, "policy": policy,
         "information": "full", "hands": g.players.iter().map(|p| json!({"id":p.id,"models":p.cards.iter().map(|c|c.model).collect::<Vec<_>>(),"debt":p.debt})).collect::<Vec<_>>() }),
     )
 }

@@ -1,4 +1,4 @@
-//! Advisor-specific selection. The upstream simulator and learned weights stay unchanged.
+//! Advisor-specific selection shared by the original and retrained profiles.
 use gfcore::{
     game::{Cmd, Game},
     policy,
@@ -36,6 +36,13 @@ pub fn config(g: &Game, me: usize) -> Config {
 pub fn decide(g: &Game, expanded: bool) -> Decision {
     let me = g.awaiting();
     let cfg = config(g, me);
+    decide_with_config(g, expanded, &cfg)
+}
+
+/// Shared by the browser and offline training/tuning; config controls both
+/// candidate ranking and rollout policy, as well as the value network.
+pub fn decide_with_config(g: &Game, expanded: bool, cfg: &Config) -> Decision {
+    let me = g.awaiting();
     let mut ranked = policy::ranked_with(g, me, cfg.k, &cfg.params);
     let allied = g.living().any(|p| p != me && g.allied(me, p));
     let enemy = |c: &Cmd| match c {
@@ -120,7 +127,11 @@ pub fn decide(g: &Game, expanded: bool) -> Decision {
 /// Wider search introduces more chances for an optimistic leaf estimate. Keep
 /// the shipped recommendation unless an added move clears a separate margin.
 pub fn decide_guarded(g: &Game) -> Decision {
-    let mut d = decide(g, true);
+    decide_guarded_with_config(g, &config(g, g.awaiting()))
+}
+
+pub fn decide_guarded_with_config(g: &Game, cfg: &Config) -> Decision {
+    let mut d = decide_with_config(g, true, cfg);
     if d.chosen >= d.baseline_count && d.baseline_count > 0 {
         let best = (0..d.baseline_count)
             .max_by(|&a, &b| {

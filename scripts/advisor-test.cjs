@@ -186,6 +186,27 @@ async function run(mode){
     await advisor.locator('.best').filter({hasText:'Best move:'}).waitFor();
     assert.equal(await advisor.locator('.candidates .scores').filter({hasText:'Revealed-hand screening'}).count(),0);
     assert.equal(await page.evaluate(()=>localStorage.getItem('godfield-advisor-expanded-v1')),'false');
+    // Model changes rerun the same position and keep the recommendation UI.
+    const modelChoice=advisor.getByLabel('Advisor model',{exact:true});
+    assert.equal(await modelChoice.inputValue(),'original');
+    await modelChoice.selectOption('fullinfo');
+    await advisor.locator('.best.recommended').filter({hasText:'Best move:'}).waitFor();
+    await advisor.locator('.notice').filter({hasText:'Retrained on full-information self-play'}).waitFor();
+    assert.equal(await page.evaluate(()=>localStorage.getItem('godfield-advisor-model-v1')),'fullinfo');
+    await explore.check();
+    await advisor.locator('.best.recommended').filter({hasText:'Best move:'}).waitFor();
+    await advisor.locator('.notice').filter({hasText:'Retrained on full-information self-play'}).waitFor();
+    await advisor.locator('.notice').filter({hasText:'Experimental broader search'}).waitFor();
+    await explore.uncheck();
+    await page.evaluate(()=>{
+      room.game.updateCount++;room.game.gf=10;room.game.attackTurnPlayerId=1;room.game.attacks=[];
+      room.game.players=[1,2,3,4].map(id=>({id,name:'Player '+id,hp:40,mp:10,cp:20,team:0,curses:[],items:[{id:1,modelId:59},{id:2,modelId:145}]}));
+      paintNative();emit();
+    });
+    await advisor.locator('.notice').filter({hasText:'Free-for-all scored lower than the original'}).waitFor();
+    await modelChoice.selectOption('original');
+    await advisor.locator('.best.recommended').filter({hasText:'Best move:'}).waitFor();
+    assert.equal(await advisor.locator('.notice').filter({hasText:'Retrained on full-information self-play'}).isVisible(),false);
     await page.evaluate(()=>leave());await advisor.locator('.best').filter({hasText:'Waiting for a live game'}).waitFor();
     assert.equal(await marks.count(),0);
     assert.deepEqual(errors,[]);assert.ok(requests.every(url=>url.startsWith('https://godfield.net/')));

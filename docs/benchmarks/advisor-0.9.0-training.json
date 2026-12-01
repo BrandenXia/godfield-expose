@@ -1,0 +1,4005 @@
+{
+  "duel": {
+    "schema": 1,
+    "seed": 7401,
+    "torch": "2.9.1",
+    "numpy": "2.3.5",
+    "initialSha256": "414f0ab10cb2de3351e0114acc97fe6cd21e0c71747a242912d7e2b1b918dca6",
+    "normalization": "frozen from initial checkpoint",
+    "training": {
+      "epochs": 12,
+      "rates": [
+        1e-05,
+        5e-05,
+        0.0002
+      ],
+      "batch": 512,
+      "weightDecay": 0.01
+    },
+    "datasets": {
+      "train": [
+        {
+          "file": "train-duel/duel-71000000.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 378,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000000,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "34a3980add0330b7c090e8bc5d3a24098cc2c3eb40095223219a2dff37f9ef91",
+            ".bin": "e01e72320a27197451b87c25f04bd6d73470b4af85ca6f4bf6a3ba99eec3b771",
+            ".cards": "cb8ae0f4ab88ac4dd3addbb218d709b95cc69f4b5a71c681dad2dd4cdeb128c2",
+            ".games": "3b677c20e7247e3aedbbb45a4a1a9b89ca1cf502fca0430a5cc2c24e3aeb28b2"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000032.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 398,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000032,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "3f7fc7b8047096a1fe8230e6b9f900d9828463f8632a168581903d94c2b206c0",
+            ".bin": "9479f66836ca2cbbc129fac8f1c776a908313a0c0905350920d5d8b30cc86ea4",
+            ".cards": "78421a71124e2d4177ca1c56c5e68807dce4c546f67a9b424f84b6ae787d41e7",
+            ".games": "e8171f950dd34b98f20f26bc388560a32400ce1534c9719091627fa50f7b6818"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000064.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 366,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000064,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "83ff2f33f3b052aa03982a58e96e835ae904edc875a605f9ea906bb8a6f392dc",
+            ".bin": "7e1a81e097076235860641b2ee6d95d5d342dce1519fa4ce05fb55eee039a29d",
+            ".cards": "65e8b6f6093a4f750f118478821e16ceabaf68f48736bc4294e769ca7cdaaf39",
+            ".games": "5bbdf205353b4b4a08088f09bf42f39b6a548d320286288a3885b2f17c14355d"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000096.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 362,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000096,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "24bb1d774fde8588a614d4f48e09bc4c86329c0f96b490621dfb3fbe7e7d4105",
+            ".bin": "65baf9f2063d465e1539e6985d78ca0cf78d5bf0810c2a1465913c05f8872084",
+            ".cards": "0f713864ad76db08a9ec3c1e625f2c0b774408b5c19b9f726c14a11b2fcda29e",
+            ".games": "c496c62d5c405ee1113ea3bda97c5c3ecdde797ba0fc0e416308cda6f94c8857"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000128.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 394,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000128,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "a968e4fa85344db17998d533c25ca6125853f10726bfae1bed2c5d87dd5c2b74",
+            ".bin": "bebb395d3ad1ab18f35533772a39d6a602925c98740aea6e5db69c22e855946f",
+            ".cards": "68477654114802c2391ec0e8d985b7e36c533cb58fa60890e62227e56b8193a2",
+            ".games": "2abaaf2d41f97d30578384602cd7e0833cee0db35925947ff29c95f46dee2765"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000160.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 334,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000160,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "60c245008c6bbc93ac37126b6559e0843cf3a6b46f8a2c92a4145da1ea8712c3",
+            ".bin": "b1fdf55dd5094334627efebbfe67eb3590af43c9206223c89e55a9ba31442353",
+            ".cards": "6bfc61431057c730dc3f3816c08057ca70f775b5bb8b53fccf04b3f25c00a8ad",
+            ".games": "98b19d5eeff9cfbcfb8a8db78ccdc0fd67a708e41018ba018beba8ef3c4893cf"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000192.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 308,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000192,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "49b2a258c8ebbb92fb6e8c918d824a3a72d93a12da9ec918015b99344c778c44",
+            ".bin": "788a15fe8341040ef16c8f67a9859937773faeaef2147b095fee1d8b2847ac24",
+            ".cards": "04d486ced2b0c45a79590257113673b930e094ab70c8efeef419ab28d85c1f6d",
+            ".games": "da396a2cf57c6e9912a1827549163ae7076b059e6a32612b5c2c154d7b078029"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000224.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 304,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000224,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "24172be5a932474bc84b855a55adc0f13068e0c800c4b8cba22d8dc2fa48e6aa",
+            ".bin": "261108cd91599a7b6793da0be913261239a731b280e750959a0c5505ac2ed9ea",
+            ".cards": "bd58a1cb908d9e723a455ae67e13cb910123ec55048d12082f50ff4c9f3a4a5a",
+            ".games": "e6bf22943d9b92e09506c952a21ad01ca3334e110b488ef754c0d76eea8c11c8"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000256.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 346,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000256,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "eda17b53fa4ea90b0ae60cb2f7f19d0c2c649131b7160aca22c251e89d099c10",
+            ".bin": "71e9d7592a6997d16d9466f88a6020b4139b9040ac9e50ee70d2228ec05f9727",
+            ".cards": "a9205a64e6bcefa69c884b9a9bf8a1102880b445de5e2d9a38236440c6f3910c",
+            ".games": "ec2e49e916576e166e648d33debb283f8a10b139237e27ce3383aafacc3f765e"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000288.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 406,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000288,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "f486fc3dd7f6a64dc1e50653fff1a9e7c384bf7ce1dfb43cd1e9785c7841b7b4",
+            ".bin": "adaae645b9233b4656f5cd9100ff839a4ff62045dbe0f652582e7e55d347a4b1",
+            ".cards": "eb18a8da61c352b90401a249340bfaeca46c842e125fed1fbec87dc2ccac78e9",
+            ".games": "4759d3260fbfd49941ae683035a5cf54c6d27397a657eecb477177c929ff9197"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000320.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 366,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000320,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "3738e4afb7c15484f2cf845ffd26ebcd08d4178c4bb2fcef8cf1ba4d83d16037",
+            ".bin": "2a930bf7ea12e15caf0e185152335ca9e98f584922e7a7a1c4f5de1867a69e82",
+            ".cards": "2c96e52fbfbf4e83e119d717d5ee706335d676b8e6e0f8f5b857f7ca622e9ab2",
+            ".games": "442d42796fd593b0acfa31822cc79420b2e70bf5f513796074c0bb11b9272a8a"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000352.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 326,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000352,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "0938d08df23c26117856ffe3feee9210bc13a88d4b5b89d0d7aee17fb5759a2c",
+            ".bin": "481427fa591db7674138f12470fe81611c77375c287fc3d530d7fbc08a77a978",
+            ".cards": "0e79aee8327422d433c3c2af8a45f8006f3e53912ca746c791b6fb072debae53",
+            ".games": "e049311e26f607cf4445bb815e1f4b99308dcab69361d99199dcabcddcfe837a"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000384.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 278,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000384,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "f9eb5cb279bc003a108b839ecb6101c4dea9f043a550a411d9cab11e5c500546",
+            ".bin": "ac9c01c6deec96f7921ba6651300f8eb6e41d15ebfe077993e0246ee0550eeae",
+            ".cards": "8371043f50c912553f6225ec62550486cae4b56d90b827feaea327948d7632da",
+            ".games": "0c9942cb4874c3b983b2a454c15968f13de8e3cbee5071df16899c04784f62fb"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000416.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 336,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000416,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "ded2d4732bbc5406f9c6f0f42b0233b92fd9d3be2ebbaa4fcaadc48f6a51604e",
+            ".bin": "9e1838476a6afc1f9a8dea976777e56ded2c76f3a0e986521b017bf87af8d1b2",
+            ".cards": "4ebadc81af7d5cbe50ca48494a166e20f44f364243ee7f3e936f80a70731620f",
+            ".games": "c8bee06879640aa119fc9c62cc600f2cb3fa8f681df348fd619faeb2163d9719"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000448.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 310,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000448,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "f4cb2f8f530972aa6b0dbedc5b0095eeef959d6760f8613a116c490b5f3d4ed4",
+            ".bin": "f190230eab2fe26263332948952f0fc25b6ff751d7da3bee093ee88474f7fde7",
+            ".cards": "b4980d340b83298c3e420c3a81d9d425a28a4e79999a94b54423cb31875f2fe5",
+            ".games": "18e5ba4ecd188d00d716be6479543287b5649316af6beb2eda19ebbe3a35b84c"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000480.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 242,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000480,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "468356311b0e5536afc3d37d64f48719047799d0932a456c499403b43f71f164",
+            ".bin": "bb60c31d069965b278cf9cadcc66888bf88dabe7164ff5ca63f3f0066858787d",
+            ".cards": "42d3c2200bebadb8e41755f5fb2eb60dcdb0d9cc8b4428733b6a93383fc10d74",
+            ".games": "fe1a76a8871c9bb9ffd981454cbbe4e72c1487a943b30acda8ac9008cc0fd40a"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000512.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 220,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000512,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "a188891120b6b6dafbdf5e9e759f5d63bd52ae91bdb2f4c4d20abf61f27546ce",
+            ".bin": "60fd7583fd17e1f3e841cf621025faecabd72628abfe1627c2b992c5f8914ce0",
+            ".cards": "99971dd3840374d6d388553536af956d54c960e9985495700ec300bff28185a2",
+            ".games": "ef810f2595d514aa9a3474ea34c3e4b990f3a8a9c82b03ac2729c586cdd68c8b"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000544.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 338,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000544,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "a09313e308ee3fb4e666dbe55fb4f65b3bc9f08ffd0cb99d813a02c3ec04c213",
+            ".bin": "97813b953de652ebe42fdd33804438219c2d81673de2b3bae381fd2f40568e36",
+            ".cards": "0aceaefbe075097f7bf01fb428439b73bf7340bb482f105a5960fe39e565ff0c",
+            ".games": "ae957f7712e30526a51364d20f29941e90feff92a19a1040cf383bebd8d464d9"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000576.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 252,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000576,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "992d2f2a7888342a0fb52218ad14652b21d454bab98ec844d692a15deb1da198",
+            ".bin": "512d9f47c2b1d95b239592df0e9edcfc407f376b31a008e7b22ed7b1a25ff140",
+            ".cards": "98f11e04ec3d393ec57a2aff41998fb4e6fb412c95c6510da05a42df838bccd6",
+            ".games": "624ce7449c3d36742cbd1e732d85a809b0022b29c4224a56cb2b3a1bbf83308a"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000608.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 294,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000608,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "139518da898b67975fcc53582b3b002b781915fd09719cfc7349c09060c00f86",
+            ".bin": "4179c3033473dfd02f02731574bf8384ff55303fb20c108f28ccbc0190a2d141",
+            ".cards": "e16c4ad8d2397719aa3cb2f826447c8326443b3e1bbe4f761281cde43399fb39",
+            ".games": "3b806a5c43a832ddd3025e2e6ef38ee6a77140267a31c032ddc0243e7fc6e833"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000640.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 300,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000640,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "bb1212c2064d0c3907dd4e84644a4e62a18a7a9ec72d90e4041e5052f1f3abc5",
+            ".bin": "648c763db4879af027ca6f4f4e9d9868a0a50c95437ca5948c3548ce6d227843",
+            ".cards": "6f0e3fae168707dbdef17ea8717d65346011d96b37beec84165bae27bba7fd91",
+            ".games": "ea7341762965c6172d4d1163236e4534457c7df3a8f3b09abf20cae6d6df1bea"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000672.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 312,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000672,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "99581ad86b0a1efd63cc2397124656f43ea4cc888314dfb730798a4a7b3ec034",
+            ".bin": "a5f9a6c7d7a48959a0fb41de39faa4758a349f8fa4cde382b63ff04de7fdf058",
+            ".cards": "97b1e51884320529fc5cebcd1418c7e5c1e35e4f434770c47bb08665e3e001e4",
+            ".games": "815f1e672a91cdead5bd426a40e9bfca3062e8b69a1854f88bd272d39cfae206"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000704.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 322,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000704,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "97999ac98f5e8ddfbf567b4ba2b256711860d219ac58f553d52a1e5671e78ac4",
+            ".bin": "dbcecfe538f9b212bd1e96ef6c51eb80c83b3c206f6751fa2431c94173e0d19a",
+            ".cards": "49d8cd65d6d4baf85c31bfcf0a794a0d6d5b2948fdb552602a30aed15f4cf517",
+            ".games": "31d483ee3a7499680b8226a094d0bf46c7f7532c2c239344616bfcd1b1ff9be9"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000736.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 282,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000736,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "9ca1a3efc2a546ff385af34c53c09551e9a1876df37a4ee96c45ca2a766770e2",
+            ".bin": "9393a540fa15de4a7800e1ef96cccd5aaf2bfca6d48e9c63ddd04845cd369e67",
+            ".cards": "6d897bee288abda28501b77bb886e104cb779ca6a187794c17741222f05229e2",
+            ".games": "4154bc21c592365637ae65e8d1dfc8180aec8a265fada6d93338c552f19716eb"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000768.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 426,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000768,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "55fab3b693d60b964f7d95d0dad5a20fce8d100be9770915cb1722e0ed81b0ae",
+            ".bin": "f2c4cdff467e665a12746af2ec2146308dd8236fac56cf90d0b28be8da9c3381",
+            ".cards": "b4df7f9cb563ba652573324949a357ae3571fe326b74c29413391b1ac7c9d29f",
+            ".games": "de54825c23c593a84890aa570ced47411c69b787591abbeb14c430d1acf5f4ce"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000800.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 434,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000800,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "52bc789f1971a204ab49f26e8b9f3eb3d041f0920685f9f61f3eacd0633ea597",
+            ".bin": "fbccc75d44c1c169be6462ff5b6f2eace1ca81cd4d962a9be0a3bf00e3b5a9ff",
+            ".cards": "641fd3eca627a91cc9d182e647100ffbe7371295edc1485cce2053f6ca7baeef",
+            ".games": "37cc2d668fa149b8fc0aca2b04d08a588066e00ff926b11789f0c9513a65e98b"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000832.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 346,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000832,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "c99d1b8eb3d1b9576f34546d42183be2ed3515891c05be708e4ba3a5d87c3e1e",
+            ".bin": "c1cb7ef29b34cae80862d50ee0b2623f4a4a059fd6a1213c5b57a192bbe7cb7f",
+            ".cards": "891dd5ff40b2cd67944d1bf370404dfc365f0047b3a1a8c71163e0bf4a7101f6",
+            ".games": "5c53529065d44a140a41c02e8cd2c27eda010aaa6bbff2ceb28450bfb154942f"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000864.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 302,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000864,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "fd0b87943de26f39d05d0170503cc25e5d596a000c7dd94cc09aa6a99568d4af",
+            ".bin": "90bcb8ac41c635fbaf994cc26601446a2b8bb0364f3bc8a0fa0a8bd079649e1e",
+            ".cards": "3dee4ae7af00d0af19fc329aecfe35136ab94e5870f96d700d9cf741159c6562",
+            ".games": "976a170dc3f5671d7408f2f2dd67042d53661d16b5040c6ee817b3e81e3552fe"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000896.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 316,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000896,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "835caea74cb79f025ead3cb90e2a2d0ac9f8f2090be714dbe67cc733506c6216",
+            ".bin": "99ae4680c28f01e863ce0d49aa412342a597e5c72c736eb9233a4f16e6bd1f50",
+            ".cards": "39c7dd6f34c4f950fe063ed20ab88f4934dfbd8ac30ea288ff1b3fdf683f3f2e",
+            ".games": "e04016114205623f3842ec32e6d306c01b101ac3f1213d025693aa70748882c4"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000928.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 344,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000928,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "1eadc8874af2a896568ce138bb6be5d39d50d7e4f0071a56a24cfda7c4e5c07a",
+            ".bin": "f244a5e0001db0d865e09c304ed9ee74919e02dcab708f3af5384661790c682c",
+            ".cards": "15693dbe06618bc0e02188c9243944b6e467b4622d5fe3dbad96bd74a59da2fa",
+            ".games": "db72f93376297a4a66ac2712cbd5a8864b4c73aa2e336a10c9b471f7acc76967"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000960.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 356,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000960,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "5914e620df199f67bcb4ab8089284c1a3b644b59490c13602f760b71b11f383a",
+            ".bin": "aba23f2c212d8268dd0dfbb9d6a963c0202b778757a87169b577e41cf0144d37",
+            ".cards": "a65ae734ebfea44ee0a174a8521d5bfa1dc92f4a95efd6005b1dd7a1b815b0ff",
+            ".games": "baf12de315054c6f9fd17459864fe760993d68bde4d53b5f2a4a48fe25c8c5df"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-duel/duel-71000992.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 278,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71000992,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "156629b2b8d5f47012df37aa4fdfbf7772b0c6d4a7912b49a36b6589d04418ae",
+            ".bin": "53b07501ee3ed96de04989959e177793b977d7d127669f4834e81ef2d268faf0",
+            ".cards": "4d4acfa9952d7483930a26aab0ed14865560c3610924a62ac57b03b865ecc0d8",
+            ".games": "e5f2ba11b828dadb8adcf52eff1997d3344e2debc06809c4558eb04c75fe7b79"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 1024,
+            "seed": 71000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        }
+      ],
+      "validation": [
+        {
+          "file": "val-duel/duel-72000000.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 322,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 72000000,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "ef880af3a6a372f3b5012040108a8a6620e7bbcd9cac8b6dfd768a5872bc4022",
+            ".bin": "cb572d1932d9d65143641687958c2787de82dbb40f4ac4ad73c1cd4929d8ad49",
+            ".cards": "47a444dc859c11e9494341c2febc8b58ca12b8d1c4d03a9e61fee7f4ff717c56",
+            ".games": "2e83fd0474eca4ac531b15b08705653a1b83080e813ff647c5fe9d84cedb7470"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 256,
+            "seed": 72000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "val-duel/duel-72000032.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 342,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 72000032,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "fe35eed745221a953fd7388eca99e8328543b98b715f54e8c896ee0865ea7996",
+            ".bin": "3e2601f16b1de0b4b5e917bda7053410e0c054032c26be5d8c6ecbeb9babe8b0",
+            ".cards": "01bbd2e077de25536795954b5cdc5a16937a8d238c6e0a9994f7aaf14e86b402",
+            ".games": "4d4249dea0ceed9ebe62a40e542143985a9cadb7b4f20cdd505db9b9b64b080f"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 256,
+            "seed": 72000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "val-duel/duel-72000064.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 242,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 72000064,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "bf91df78689ea27d56e2ea75cb17b17b2b36e2eb8e9f774f2c5704b3c05285c3",
+            ".bin": "8774da41830b49d2c3ffc0d5a61306960d1aa84a60e73173e1acad98f9b02361",
+            ".cards": "ceece3a6a6b7df0a6840aa1e46661a0ef75c19cfd3927dd43b63a123ee5a6e23",
+            ".games": "485941fb231b82a67a2dd461c7e64286c8ec144078f47ff454166032a7f5f74a"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 256,
+            "seed": 72000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "val-duel/duel-72000096.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 328,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 72000096,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "68f941b891d5a9c9b3d735ee9f4603ba58b9bb61b746c5381ab1cf70d880c2e5",
+            ".bin": "2c8ca981ec6bc2026d4c8ee12d68c36449f5d4daa89d8aa5061265f81b3cd620",
+            ".cards": "8f9b0c1a35ec52f919a75db880f1919d02c009a4fa623472bba49bf1ee6bc746",
+            ".games": "1c548380035da82f40121b04678c0510b74631c7acf23fa54d33e25ad1787b36"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 256,
+            "seed": 72000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "val-duel/duel-72000128.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 384,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 72000128,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "747e22f224ec9ffffef6eac862a6a8be374d5effd0841c2b9882baf729f9824b",
+            ".bin": "4c2b67dec97c34ad7c836f16f5892140650a47d8aa0a48c4a2b1caab9e6c19c4",
+            ".cards": "6e95a079d39cd959f1db2af52ebb41342dec5525f04eb94f7e596c325e452886",
+            ".games": "ff964d882f87d34bf1ac1254a0333b0f83c54c09b5020e933cda636b96df5f1a"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 256,
+            "seed": 72000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "val-duel/duel-72000160.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 308,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 72000160,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "97336b3b14e6fa56aabebf716d40e1c025c9d3bb98ba147fb5b7cf03ebf793cd",
+            ".bin": "789251630637f19cca5c3c3f17b71dd65b5fe4e3a1b6f70d0a1fdeba9adad74b",
+            ".cards": "b44a72e767f25846b8721bd72f661bf332d9487974dfafae69b4229e2a2b8254",
+            ".games": "a93a09034a638db65da370a36f90b9870576dbe0fbcf722c9a1ed0307a33ee7a"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 256,
+            "seed": 72000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "val-duel/duel-72000192.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 316,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 72000192,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "1888556a5d21e79e7ea93318452d34dc67ccb74d7eea1439cf178bc796378bb8",
+            ".bin": "f273350b7aae1ba67747f2de71feb7cc0280751a4763f4711369df7c2dc1bdb0",
+            ".cards": "cdae3488ef010e59a5183d98d7fdbd1fb6c1b9b3fe03a770981f9cb07ffe9b3c",
+            ".games": "23f1b6041a417a92b48ff03c9ae49ab4cc096099515d7d44911ec84f33f67c0f"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 256,
+            "seed": 72000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "val-duel/duel-72000224.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 354,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 72000224,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "110a2fe72376b62b498938043f0f37f30174e67b79faa39459035890a1117198",
+            ".bin": "46ff42dd5d6fb1523c2e2c3614f6a134c45a6d6b2b7f3f18a6b16007f48a38e5",
+            ".cards": "0cd73b7742868c976757426bcb2237f517c09d29b7960836056ea4c6069aee3f",
+            ".games": "db09798ba4f3e5bfaca1ba0e6ce555872177fdff2a2c78dfadd287d98764b09a"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 256,
+            "seed": 72000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        }
+      ],
+      "test": [
+        {
+          "file": "test-duel/duel-73000000.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 428,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 73000000,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "4ffbb5c3f468cea888df7732d6b248874817ea41aef0c6aa8e3149ca94aaa73d",
+            ".bin": "fc43062ee1c1b8d2138af9607644b4a276e99ef2279f0d52d42aff96244aa745",
+            ".cards": "b233b471309fdfc1a0102494613b2575f1d31d87e1e271ffb937c26b350c03eb",
+            ".games": "62bee89c75ca10ef0835c22d4dea01df29021ed919366414e803bf9be8e18d56"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 256,
+            "seed": 73000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "test-duel/duel-73000032.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 326,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 73000032,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "b0d2df22776f62807d37d9d45864ecc22db01f331e22502dbe4b732fe947b624",
+            ".bin": "407f25f7e1d103fc1e51acb1938a17726f1464c9a41557084df97ca475ecddcc",
+            ".cards": "19ff75e7729ec6d61a1916c733a3e4c3a8410f4573e23d45dba7644df3129d6e",
+            ".games": "c038953097fe5f088c688fd2bd19e9f3e21dba7678a15822577c18aea6e7bbb7"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 256,
+            "seed": 73000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "test-duel/duel-73000064.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 430,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 73000064,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "6a1936e437788d6b537791f9ee0c9bcc32266c71d32a0df2b56d3f670c41e547",
+            ".bin": "37484a0f41525cfd4b12be3b95684edf284c61dce3cc9c084768d3c2146dbc47",
+            ".cards": "1cae38a8cd205bd69794db819170f70d9173f72b7480e8916147a899ea5ec4f7",
+            ".games": "d61234c37566a5c0cdbf741eee967d134a4d1b56bdee76d47e596176f0572e8e"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 256,
+            "seed": 73000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "test-duel/duel-73000096.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 360,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 73000096,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "8c506688f5569a366f6a77aca5fec0ba6585207409f26907b25619b87855e61d",
+            ".bin": "d7bdcb13c32542844d7cc9cc14504bd2eb6dd4b57a0f99ee15a8cb605d8fa413",
+            ".cards": "21fee4a7348a6469b073b3b8265fc1fdd9802a6f7b67a7f5781bd896f85fd628",
+            ".games": "e5b36d06106f7916e7c25925004ec0d6c32b9eb2f87c28db605f78a822950086"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 256,
+            "seed": 73000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "test-duel/duel-73000128.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 328,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 73000128,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "3a47f02c24e23cca43f31765ac76047df23597828c1477effc297b21d6169b85",
+            ".bin": "b9c341b97a285f4e75a39da8ffacdb3b28de6e0c91af2d7c5a8924e163429274",
+            ".cards": "2e8d588546fe07459ffd40b5d2b29ffaaafee9004866aee96428b3c5f00a52af",
+            ".games": "9a65256c229ccdd7f17ee9957f46642d2cd41160f25ad59b260288e4fc8c1dba"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 256,
+            "seed": 73000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "test-duel/duel-73000160.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 252,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 73000160,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "d57fd08f6717704d1294ec75de5dec5aee728a568f19bdc26e4cb59dd03f950c",
+            ".bin": "31d050d655f5c24f834332c3b32759a653731559e9a41ae2e82e6c3d10814b26",
+            ".cards": "a8d64b62da22e250e399298e18d9d0986ed7c2018c2b8c5c63c4dad3c5741805",
+            ".games": "3a0828681c3cd8ede2a66e81b665f739126d63179486872b142a965ac38357e8"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 256,
+            "seed": 73000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "test-duel/duel-73000192.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 342,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 73000192,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "7e07f0bd815f965645c4122eeaac1c5d6e4ac6216d6b21e6790bd14251241797",
+            ".bin": "78a829b362d276ed18d3e95e9d9288a5d9910382aaed7236b61d8e613f3693fe",
+            ".cards": "fb8eef91e50e2008afada6006282d5175805fe14e97811976af8d57ee3ff3f68",
+            ".games": "cfebc2a861cafb241546336d43aefdc73cc0fcd5ab17a29d5061f562680d7ae9"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 256,
+            "seed": 73000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "test-duel/duel-73000224.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "duel",
+            "oracle": 2,
+            "rows": 414,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 73000224,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "8ba11e4ea8a983b3b9232e008dc4d98e3711e523902336dbec4ab3c76e7e9dd6",
+            ".bin": "8e54f2f7673c776f7abd2338e5239a167179f9d6df5a0a199e9eac6b361b75be",
+            ".cards": "c121487226ca3319b33a488b3171903ebe92deb80bdbe7630d0090cf4d573afe",
+            ".games": "0a7474defbbbed68e1a3e9f63520a95d1832497e349c91716f4b11293ce3ec30"
+          },
+          "run": {
+            "mode": "duel",
+            "games": 256,
+            "seed": 73000000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        }
+      ]
+    },
+    "trials": [
+      {
+        "rate": 1e-05,
+        "epoch": 1,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.547326385974884,
+          "brier": 0.18222396075725555,
+          "ece": 0.022706988332176062
+        }
+      },
+      {
+        "rate": 1e-05,
+        "epoch": 2,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5471688508987427,
+          "brier": 0.18214690685272217,
+          "ece": 0.025700355691975915
+        }
+      },
+      {
+        "rate": 1e-05,
+        "epoch": 3,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5470396280288696,
+          "brier": 0.1820833832025528,
+          "ece": 0.028061840356039158
+        }
+      },
+      {
+        "rate": 1e-05,
+        "epoch": 4,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5469567179679871,
+          "brier": 0.18203872442245483,
+          "ece": 0.027564681549836382
+        }
+      },
+      {
+        "rate": 1e-05,
+        "epoch": 5,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.546883761882782,
+          "brier": 0.18199522793293,
+          "ece": 0.028763761276089355
+        }
+      },
+      {
+        "rate": 1e-05,
+        "epoch": 6,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5468226075172424,
+          "brier": 0.18195702135562897,
+          "ece": 0.027204283718335425
+        }
+      },
+      {
+        "rate": 1e-05,
+        "epoch": 7,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5467706322669983,
+          "brier": 0.18192099034786224,
+          "ece": 0.026304030856935563
+        }
+      },
+      {
+        "rate": 1e-05,
+        "epoch": 8,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5467368364334106,
+          "brier": 0.1818929761648178,
+          "ece": 0.026493380497710547
+        }
+      },
+      {
+        "rate": 1e-05,
+        "epoch": 9,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5466992259025574,
+          "brier": 0.18186312913894653,
+          "ece": 0.02732737757300008
+        }
+      },
+      {
+        "rate": 1e-05,
+        "epoch": 10,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5466870665550232,
+          "brier": 0.18184666335582733,
+          "ece": 0.026384639285378538
+        }
+      },
+      {
+        "rate": 1e-05,
+        "epoch": 11,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5466793179512024,
+          "brier": 0.18183210492134094,
+          "ece": 0.02635740871054733
+        }
+      },
+      {
+        "rate": 1e-05,
+        "epoch": 12,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5466597080230713,
+          "brier": 0.18181061744689941,
+          "ece": 0.026664666337849363
+        }
+      },
+      {
+        "rate": 5e-05,
+        "epoch": 1,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5468596816062927,
+          "brier": 0.1819859743118286,
+          "ece": 0.02753883875757226
+        }
+      },
+      {
+        "rate": 5e-05,
+        "epoch": 2,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5467254519462585,
+          "brier": 0.18185275793075562,
+          "ece": 0.026983241638160082
+        }
+      },
+      {
+        "rate": 5e-05,
+        "epoch": 3,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5468252301216125,
+          "brier": 0.18183690309524536,
+          "ece": 0.033728519738730735
+        }
+      },
+      {
+        "rate": 5e-05,
+        "epoch": 4,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5469748973846436,
+          "brier": 0.18184258043766022,
+          "ece": 0.03245085188530627
+        }
+      },
+      {
+        "rate": 5e-05,
+        "epoch": 5,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5470992922782898,
+          "brier": 0.18182998895645142,
+          "ece": 0.03116486050498504
+        }
+      },
+      {
+        "rate": 5e-05,
+        "epoch": 6,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5473189949989319,
+          "brier": 0.1818518489599228,
+          "ece": 0.02975877210245294
+        }
+      },
+      {
+        "rate": 5e-05,
+        "epoch": 7,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5474843382835388,
+          "brier": 0.18185418844223022,
+          "ece": 0.027681452077232268
+        }
+      },
+      {
+        "rate": 5e-05,
+        "epoch": 8,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5477854609489441,
+          "brier": 0.1819109320640564,
+          "ece": 0.027808848188727957
+        }
+      },
+      {
+        "rate": 5e-05,
+        "epoch": 9,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5480461120605469,
+          "brier": 0.18195496499538422,
+          "ece": 0.026602526199652345
+        }
+      },
+      {
+        "rate": 5e-05,
+        "epoch": 10,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5484737157821655,
+          "brier": 0.18207480013370514,
+          "ece": 0.027207469903449247
+        }
+      },
+      {
+        "rate": 5e-05,
+        "epoch": 11,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5488715171813965,
+          "brier": 0.18217383325099945,
+          "ece": 0.02577098841292465
+        }
+      },
+      {
+        "rate": 5e-05,
+        "epoch": 12,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5491174459457397,
+          "brier": 0.18221822381019592,
+          "ece": 0.022827275912456778
+        }
+      },
+      {
+        "rate": 0.0002,
+        "epoch": 1,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5473842024803162,
+          "brier": 0.1819964498281479,
+          "ece": 0.03152056161216668
+        }
+      },
+      {
+        "rate": 0.0002,
+        "epoch": 2,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5488293766975403,
+          "brier": 0.1823647916316986,
+          "ece": 0.029881629719756234
+        }
+      },
+      {
+        "rate": 0.0002,
+        "epoch": 3,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5500316023826599,
+          "brier": 0.18260201811790466,
+          "ece": 0.023789638730888192
+        }
+      },
+      {
+        "rate": 0.0002,
+        "epoch": 4,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5514343976974487,
+          "brier": 0.18294383585453033,
+          "ece": 0.01671368912298617
+        }
+      },
+      {
+        "rate": 0.0002,
+        "epoch": 5,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5539063811302185,
+          "brier": 0.18363337218761444,
+          "ece": 0.017797904430625986
+        }
+      },
+      {
+        "rate": 0.0002,
+        "epoch": 6,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5565600395202637,
+          "brier": 0.1843600869178772,
+          "ece": 0.02113331897967769
+        }
+      },
+      {
+        "rate": 0.0002,
+        "epoch": 7,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5592912435531616,
+          "brier": 0.18535947799682617,
+          "ece": 0.026103122759673556
+        }
+      },
+      {
+        "rate": 0.0002,
+        "epoch": 8,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5624989867210388,
+          "brier": 0.18625308573246002,
+          "ece": 0.025834105828510045
+        }
+      },
+      {
+        "rate": 0.0002,
+        "epoch": 9,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5656716823577881,
+          "brier": 0.18728186190128326,
+          "ece": 0.03524782009227617
+        }
+      },
+      {
+        "rate": 0.0002,
+        "epoch": 10,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5695713758468628,
+          "brier": 0.18860451877117157,
+          "ece": 0.04169613921954562
+        }
+      },
+      {
+        "rate": 0.0002,
+        "epoch": 11,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5740159749984741,
+          "brier": 0.19000431895256042,
+          "ece": 0.04230581887514088
+        }
+      },
+      {
+        "rate": 0.0002,
+        "epoch": 12,
+        "validation": {
+          "rows": 2596,
+          "games": 256,
+          "logLoss": 0.5769194960594177,
+          "brier": 0.19102978706359863,
+          "ece": 0.04888486738197609
+        }
+      }
+    ],
+    "baselineValidation": {
+      "rows": 2596,
+      "games": 256,
+      "logLoss": 0.5476041436195374,
+      "brier": 0.18234889209270477,
+      "ece": 0.021302410675491133
+    },
+    "selected": {
+      "rate": 1e-05,
+      "epoch": 12,
+      "validation": {
+        "rows": 2596,
+        "games": 256,
+        "logLoss": 0.5466597080230713,
+        "brier": 0.18181061744689941,
+        "ece": 0.026664666337849363
+      }
+    },
+    "trainedSha256": "84db01efd33d1f2d3435712626776a11c1aa2f0602df5fe48ecb0e2b6b763e06",
+    "baselineTest": {
+      "rows": 2880,
+      "games": 256,
+      "logLoss": 0.5625405311584473,
+      "brier": 0.1891220360994339,
+      "ece": 0.024554607686069277
+    },
+    "trainedTest": {
+      "rows": 2880,
+      "games": 256,
+      "logLoss": 0.5585629940032959,
+      "brier": 0.18736699223518372,
+      "ece": 0.017093358230259682
+    }
+  },
+  "multi": {
+    "schema": 1,
+    "seed": 7401,
+    "torch": "2.9.1",
+    "numpy": "2.3.5",
+    "initialSha256": "79d426a841b2f5f485d8389f2547b60081bf41d7ae9572d08fdc3a9c6ed04982",
+    "normalization": "frozen from initial checkpoint",
+    "training": {
+      "epochs": 12,
+      "rates": [
+        1e-05,
+        5e-05,
+        0.0002
+      ],
+      "batch": 512,
+      "weightDecay": 0.01
+    },
+    "datasets": {
+      "train": [
+        {
+          "file": "train-ffa/ffa-71100000.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "ffa",
+            "oracle": 2,
+            "rows": 1232,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71100000,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "eefaf1d5b4cb9cea5ce91eef4f797d03dfd2ec6f9a175a4478814a0acb069d9c",
+            ".bin": "3f745b2da5e2e2f303dcabafeb36b222cbbfd303b90ff0b7415ca3a6a3d0bbfb",
+            ".cards": "822afa2eb07f614d035aa3c2eaa425a812b9887255b2dfc8be5543fa61ebe677",
+            ".games": "e346267c6059acc08b34fc17399dce2b049d6c82f27a8c20a27ecc1090814f70"
+          },
+          "run": {
+            "mode": "ffa",
+            "games": 512,
+            "seed": 71100000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-ffa/ffa-71100032.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "ffa",
+            "oracle": 2,
+            "rows": 1159,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71100032,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "30cea20fd0fc33b669321a6db35659e6e6cea4b40f72518b5cd0655707ece437",
+            ".bin": "770a303dfd4431f4ee4bb371a79f46f6662770769e42cc6b2b3a885a9e70992c",
+            ".cards": "05270844e0c1f722c46b6585341a98ab6f0f505852c519842832657a7ed60eaf",
+            ".games": "7ec415cd3fb8e3f6aa77b88447a6aa47c711a0c5401d526646124d7f35c3901e"
+          },
+          "run": {
+            "mode": "ffa",
+            "games": 512,
+            "seed": 71100000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-ffa/ffa-71100064.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "ffa",
+            "oracle": 2,
+            "rows": 1222,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71100064,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "ca52c9e9775df264114decdb852fa6ab8cd4f2bb688dd87cee732009b9bbd787",
+            ".bin": "a0f3dc0ac4329bcf939064650b632eff612ebb972a59b7e9ef5ec6dd05911cca",
+            ".cards": "04963daf25b0a880ada9496fcc3bd37316bf7657e9e26fa1eb5fcd63ec506ed7",
+            ".games": "a777fe66e535c0c1bf142f0742f906bb9df3424db6080bbcd024b7ea5d4a29b3"
+          },
+          "run": {
+            "mode": "ffa",
+            "games": 512,
+            "seed": 71100000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-ffa/ffa-71100096.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "ffa",
+            "oracle": 2,
+            "rows": 1264,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71100096,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "2bb42a80c5df41d203d2bedbf54ac112607904f565ba26ca3c6b21d84832aebb",
+            ".bin": "57d189e340196f88495b740a161883d74f27ca3778cdfc291e74d6d0ea430663",
+            ".cards": "016fa62b86792dde9cf16feb3c576583cc134e04855bb4a3661dc7b5938d29d7",
+            ".games": "f7fdbce4502367569d3ca13d224829ff4ce29c528c4d352b9fdee266d085c9b2"
+          },
+          "run": {
+            "mode": "ffa",
+            "games": 512,
+            "seed": 71100000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-ffa/ffa-71100128.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "ffa",
+            "oracle": 2,
+            "rows": 1132,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71100128,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "ce5d8af9666371194fc9011e56f583a8342f77c081ba3d7d39576976f65737e0",
+            ".bin": "e65e9c9b5a17de13b58d3d11ac50ff5b186d4267067c843dfde372d76a4964b1",
+            ".cards": "58aae5b9bfc88c5ccd98649cd1ac9ce79d21f40e5a203bec4b4ee1450c0877ac",
+            ".games": "6ce7d3fc4b69abc85c30613338711111fa18b8369d8a16ddd0a0c208931f2113"
+          },
+          "run": {
+            "mode": "ffa",
+            "games": 512,
+            "seed": 71100000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-ffa/ffa-71100160.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "ffa",
+            "oracle": 2,
+            "rows": 1430,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71100160,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "fb2e486382d29bb6dab5d1ec65cdabfd34344cda7c380aac86980d6b4b1974c3",
+            ".bin": "a9e4978970e17ae5fb74c95b4b3b471ac0e8b0bd94cec312347f92aa2181375e",
+            ".cards": "f591e978286eccaf2d5952a38a1a1fd28658693902f4e2a3aaadf0b7260ca019",
+            ".games": "e0645e95921f94de902d93668ad07035bcae2f8eca29d556f9874963eb61f9c8"
+          },
+          "run": {
+            "mode": "ffa",
+            "games": 512,
+            "seed": 71100000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-ffa/ffa-71100192.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "ffa",
+            "oracle": 2,
+            "rows": 1374,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71100192,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "c41c6222e227587a7b8a3817925ff872a87bf240c9baaf8afcf1a19b09f73a8d",
+            ".bin": "3d3deb051680a78b15526af1bc29c96db25826fca07c044ca22aa68aadc8760e",
+            ".cards": "e43c0e8ea88fd1185c36e5d981294b82bf78ce222f9c121db89586163c820bbe",
+            ".games": "76d7bdeca978c4e45de8bac26f2b62fa4a9714a3f77ef79873fb41825eb89e96"
+          },
+          "run": {
+            "mode": "ffa",
+            "games": 512,
+            "seed": 71100000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-ffa/ffa-71100224.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "ffa",
+            "oracle": 2,
+            "rows": 996,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71100224,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "9ca05226da7d7618ea43f3df1c00162473ec1d6d78728c1833ae5de117f8f776",
+            ".bin": "927db9f2194f3676057867abf6fdef2803f0f57c22885c0a4b7e5d5e837c4bee",
+            ".cards": "007279685d7961a6bd00b176c8093041d89355f02db63ffa4cae7952201b9ee3",
+            ".games": "3e6585a3d5cd4f2c52d172db7b65b3ec05c52b7302f86c61cf11f22da287a08b"
+          },
+          "run": {
+            "mode": "ffa",
+            "games": 512,
+            "seed": 71100000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-ffa/ffa-71100256.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "ffa",
+            "oracle": 2,
+            "rows": 1125,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71100256,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "f60fe2fe2a7297d62e445eda6f9a10cd082f479ba8f70ef8655773c16d7f86db",
+            ".bin": "66d75c6739bf15caef702ea4319d070af0ee8df07ca9343f745c0b0cb01a54f4",
+            ".cards": "7444c8548fbfad512099eda3aa004a534c6558e48740711085419de54e06a36d",
+            ".games": "6cb877e2bcb80a5e15d7fc24ebf3868d763416e2f5e4149e98fb26c6a31b0025"
+          },
+          "run": {
+            "mode": "ffa",
+            "games": 512,
+            "seed": 71100000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-ffa/ffa-71100288.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "ffa",
+            "oracle": 2,
+            "rows": 1193,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71100288,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "9b8e38bdabc7c72f19e7e0c5f68b6c20d4e0f21091178357b3207eb40dd434b0",
+            ".bin": "a3e7e4252c4a257c7e5c8190d05eb9fd9bf9790d4bdd97d12adfc240da2c9fa3",
+            ".cards": "abc80b878d8d1f71310f8b73336b019b17a771f2b51adeaba846245d96e4c915",
+            ".games": "925fd96c116d71f000436f2d5cb37e3ffd15b6eb2a21f40089630751c99c1576"
+          },
+          "run": {
+            "mode": "ffa",
+            "games": 512,
+            "seed": 71100000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-ffa/ffa-71100320.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "ffa",
+            "oracle": 2,
+            "rows": 1325,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71100320,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "d82f8da16447d0aa675adfe03c737fea717ab60dd8a185cfa052e75b03d0f144",
+            ".bin": "6b23d9d38a6628b4d05f293df78e77d8499d0d0a58947b1dc24113f1cf8a6fe9",
+            ".cards": "1c4de78463d9a7506c888d2be3b6b60ee50a36e378ce5c60d9ebdd1365045240",
+            ".games": "e4ae07bdcb45f2d7334f84fa64ee5653ab32a7714cea939a8c1800fda366bd9e"
+          },
+          "run": {
+            "mode": "ffa",
+            "games": 512,
+            "seed": 71100000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-ffa/ffa-71100352.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "ffa",
+            "oracle": 2,
+            "rows": 1109,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71100352,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "a97a910b7bde5210b4e950c88443ccd076cface01b3b63bc2263e83fdde0550f",
+            ".bin": "24760f8aa648230bfac9e7cb9ca40349ff85a5871be4d8d996d38a06c1e7c990",
+            ".cards": "5df731fe06f73fda4790ef8e93b2218f3dd2b814c3e3acf29d08258810f385bc",
+            ".games": "717da095b4bc5ca7e7d3c17eb6749dbd57021194c8685675eef60bbe710577f0"
+          },
+          "run": {
+            "mode": "ffa",
+            "games": 512,
+            "seed": 71100000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-ffa/ffa-71100384.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "ffa",
+            "oracle": 2,
+            "rows": 1062,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71100384,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "917782949ae485b6accde9dfc9e099435686c049be32593a23b092da3b52bc8d",
+            ".bin": "0446f3cb37e25fd1c78d2c34ad8be105ac60a2528e212b32249f7124517ba3de",
+            ".cards": "7dfcb0bb2bba3ed617e27a76ae6abc11cfa90983b2d093c68479647c72b7df16",
+            ".games": "313fbe7594354e7d1fe8dd31804bb46783803646be4e6bea5daf4f11782b2a88"
+          },
+          "run": {
+            "mode": "ffa",
+            "games": 512,
+            "seed": 71100000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-ffa/ffa-71100416.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "ffa",
+            "oracle": 2,
+            "rows": 1021,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71100416,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "1eaa9494d0271a2f0b0a07745e415ae69dca068f4854827eb266cea12ea40621",
+            ".bin": "5f0c231c46e07583c0136a33a9e273f9f7630a25f632fc5366ccbf5185739d43",
+            ".cards": "ef45478b8b398f15cbb4f0aeb02e340d16b7b9795549a0afbe356d5bf5c0155d",
+            ".games": "c2685bc541cfcea6d8ceb794f38d489a01b6884d30ed9bac79fe22aa88480dc5"
+          },
+          "run": {
+            "mode": "ffa",
+            "games": 512,
+            "seed": 71100000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-ffa/ffa-71100448.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "ffa",
+            "oracle": 2,
+            "rows": 1006,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71100448,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "779c31c4a007e554d1719ab32823d5a2196c9e6cbb03cf65f0b5023aeb7d865a",
+            ".bin": "8b604aab15847c46ba7d28104963111b03ff35eef0a5c97f00d4c8a6c790ac65",
+            ".cards": "70d43f0f5ac6a0c48e8fd1c1e8a0c833684160fa81173fdc12b7c2c16afaeea4",
+            ".games": "e8e9cd0a8cc2e50ffd6a90c94195fd584713a6fd9706c99c60c228dfe5495808"
+          },
+          "run": {
+            "mode": "ffa",
+            "games": 512,
+            "seed": 71100000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-ffa/ffa-71100480.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "ffa",
+            "oracle": 2,
+            "rows": 967,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71100480,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "8b4477df09b8bf7c9757d94e2b7328ce8a4890d8d31c77890f4f63b96bf386ca",
+            ".bin": "9e783b9d2e7d8327e429c62db435fcd842b65dd8f7a1ee4b90fc3b8df72df103",
+            ".cards": "09a69cb7b20b7744e2d1746301878090f635e29ba5a0241d909893b35eb899a8",
+            ".games": "d5400766e22a328234bde435384fe4431fd0277eaf91bf86a413c8c48da4d4e4"
+          },
+          "run": {
+            "mode": "ffa",
+            "games": 512,
+            "seed": 71100000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-team/team-71200000.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "team",
+            "oracle": 2,
+            "rows": 913,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71200000,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "9e68a353985a443277976f4970f9cbc90e9cd70ad77e75e4a8ebab49f835d2bd",
+            ".bin": "491521c0c77f1bb4e70ec22e4148f4efd62863a6f449ece26606cbb38b26b7bd",
+            ".cards": "6ebeb66d08d252a5db231f66388b475d3dbca3059b1309a16d9e93083d9f5f72",
+            ".games": "18f66de4e56fcc136f5b82a7e21906d90005aa0a8f4e100496a8fb8233e5193d"
+          },
+          "run": {
+            "mode": "team",
+            "games": 512,
+            "seed": 71200000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-team/team-71200032.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "team",
+            "oracle": 2,
+            "rows": 1154,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71200032,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "28461172f6b90161a76ccba75fdfd39e99bdb6494d41e2cd1d85f1270c03bd7d",
+            ".bin": "405a729048a7a488904efc0681cfb4cb14a448ee90e64c05053678e08036fb91",
+            ".cards": "afdb50779c0854a41689df975d284de36aad715f190fbe03f00e19c4d642e315",
+            ".games": "c7a4d28f298e5c9aa820cbcedbf6c40838924ad7189f5aa9fdbd7a978d28a92a"
+          },
+          "run": {
+            "mode": "team",
+            "games": 512,
+            "seed": 71200000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-team/team-71200064.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "team",
+            "oracle": 2,
+            "rows": 1199,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71200064,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "556cd7a4f7d3eee46eba2bdcf7a5b1e96c3557fdd7b7288e4a69aeeaf4c39c99",
+            ".bin": "a7ce90e91fed37220c7a349f431b2f8ea3d812eb1614f2dd817aada1ef8ab4f5",
+            ".cards": "96b55b066ce3e907e121595ab68bd5891da8629ac1c373a961a87fa368d4a453",
+            ".games": "bb7fff8c7c0aff851760125e0691b1973f5ce1078f89c676837d916d3108cb60"
+          },
+          "run": {
+            "mode": "team",
+            "games": 512,
+            "seed": 71200000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-team/team-71200096.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "team",
+            "oracle": 2,
+            "rows": 973,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71200096,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "6ddc0bb09bc28e583839c32d4cbeb71a5ed6a3a92b142f883fe6bc771db6b737",
+            ".bin": "0bc9b287ae728f820783bda8702a59698fce38120adf2408169f088d8e9ed202",
+            ".cards": "e32d07c10784369a1a00cccda5fdc7fb29c662316a9ea36596c89182d9734800",
+            ".games": "22a91eb83aae28f62dd468e4a65dcd22eeb2fffec8a2b734d627157a9a3e8691"
+          },
+          "run": {
+            "mode": "team",
+            "games": 512,
+            "seed": 71200000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-team/team-71200128.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "team",
+            "oracle": 2,
+            "rows": 841,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71200128,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "c3536c6d7dd013631f9fa26aa22e48cc0b5cbdbb295cbb029e6a07e729a09ba5",
+            ".bin": "67e6c720a5bbd76cacf0ef3dbb7ef8392523afbb5448a0023ec5252e2c4694ea",
+            ".cards": "07dc5f51a1c3b64a2a85adf1ee33c2aff371e2576fd6451645f5bd5abc14ab4f",
+            ".games": "58933d40b1534a3c23c1cd5c34e0a85d8fc44df895c488cacd88ede80a766584"
+          },
+          "run": {
+            "mode": "team",
+            "games": 512,
+            "seed": 71200000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-team/team-71200160.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "team",
+            "oracle": 2,
+            "rows": 854,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71200160,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "0f2903cbe3976adaefa7caf98c62ef87ec4958898b2fdd6dd8ca5ace85413408",
+            ".bin": "605d94263c43dc29577c11944e3fdc8e0271bd4e873c2481c6c59c60d84f83ca",
+            ".cards": "903a351d424958b5c7e46e93073305d2b43a085943c7c15cc01da7eb73a545d5",
+            ".games": "577692e945cb23ccc9f2e49a24be369a49a3664b5d33afd7c2fce39164031e6d"
+          },
+          "run": {
+            "mode": "team",
+            "games": 512,
+            "seed": 71200000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-team/team-71200192.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "team",
+            "oracle": 2,
+            "rows": 980,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71200192,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "3d237629e060b6f3e19d609d30ce023ca804929c1018e92e4879752e1fffa1d0",
+            ".bin": "77ce4488168bc7f48d66d3b62e73c4447312c6b799cb600623a083ba910825a3",
+            ".cards": "d571cea56e0f6a6739a214a70fb6f147ddb90b651a3e9904a689ce50e00f1d14",
+            ".games": "cf15ca73c6ce3ae21ea2ae20727e1c98f6b6202be6d3d957f0e302efcd960eda"
+          },
+          "run": {
+            "mode": "team",
+            "games": 512,
+            "seed": 71200000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-team/team-71200224.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "team",
+            "oracle": 2,
+            "rows": 930,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71200224,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "3fb469c4de6a4b4504ca673528226885c2589decc6e63b109f967ddae3e0ac46",
+            ".bin": "2489e5bb6eae1e888c830244418fec4048cb25fec72a96244906d37e38968724",
+            ".cards": "88cb1d1e5264bac2cbc5b38609e5f0f3251a44a56b66ebf14fdd7e4631a64bb6",
+            ".games": "3d098128533f7bd6bcfdc3f5aac73da6d46875bdbd050d915c0db5168e19691c"
+          },
+          "run": {
+            "mode": "team",
+            "games": 512,
+            "seed": 71200000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-team/team-71200256.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "team",
+            "oracle": 2,
+            "rows": 1005,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71200256,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "1886be631639fbcce32d918443b0db69e044d3ead7fecda187485b4ca4bc9674",
+            ".bin": "daeedd074ae67a8169aa62804e99f0f884adf655368323e8d27c7de05fa73869",
+            ".cards": "2035cd65e40f8a5c841acc90f42c8e9506005c787e97014db7f6aea61bbe973a",
+            ".games": "012025b67622c986faad16dab7f8b006778a97d16f760e40c0eb23468a9f6789"
+          },
+          "run": {
+            "mode": "team",
+            "games": 512,
+            "seed": 71200000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-team/team-71200288.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "team",
+            "oracle": 2,
+            "rows": 954,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71200288,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "5da80e1fdc39a60b16c635ba794a8f9ba3a15196ae18ffa0fe519053f0a8d0f7",
+            ".bin": "7059a0fadbad7022f7836c5e14e82ddf4b31b0c237cf9bd5fb58ebf33111342a",
+            ".cards": "414d0c13fb519670b1380d6615ef5f4afa20d4bafbc16f9fd4c307ef83a3da81",
+            ".games": "bf185329a059c4de68e28dbcf492b6169d423c4faef4a3ab7cc302a6fd492245"
+          },
+          "run": {
+            "mode": "team",
+            "games": 512,
+            "seed": 71200000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-team/team-71200320.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "team",
+            "oracle": 2,
+            "rows": 877,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71200320,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "39f5076a1bd8657343a0163a9829bdf120574d8864d5b68d800b802352a8c1e8",
+            ".bin": "0e45081b7ccdc1bd6518d32bbf77e802c7ff3ad235e2ab154f3dd9dd53981ecf",
+            ".cards": "0d06f6c8f59bae4accbb972d12e5912bf443c5143aa447c8503b0f9a9722a898",
+            ".games": "4e30e7a93958b5e28a906453468179e6ff598600c859f41b3c8fab5c180d7b9b"
+          },
+          "run": {
+            "mode": "team",
+            "games": 512,
+            "seed": 71200000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-team/team-71200352.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "team",
+            "oracle": 2,
+            "rows": 1019,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71200352,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "5d3db6c2577be1c8eef5c37700eb80b6f051a03fac1663b1d1d08003e0b7fe20",
+            ".bin": "beae56be6c6644fb4577a61045bce6c6980568af3c8361b3e6beea1a0d762aa7",
+            ".cards": "066523bb373643e531d6294443215c25643b296a8111bf9d565a9bf26314b12f",
+            ".games": "ced9d4b0693c2ff7729b645bd67bc25581b7781042a1138b9da58f8977908a93"
+          },
+          "run": {
+            "mode": "team",
+            "games": 512,
+            "seed": 71200000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-team/team-71200384.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "team",
+            "oracle": 2,
+            "rows": 813,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71200384,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "f84cca65d350fe7927b8e9532827b50f786a34aa01756c9c88464e4d51dd54d0",
+            ".bin": "4d6421375cdde0f53664a29db88aa5f14a5b8726041a6725dceb0ea4d1755a65",
+            ".cards": "bb0520e43de2f50b82a7d385affcfa7201cca7d690147df6939160bade60087e",
+            ".games": "2bbe6a17254f29604af15537b041e0e1f8be43f8dba4b802887105478ff2531d"
+          },
+          "run": {
+            "mode": "team",
+            "games": 512,
+            "seed": 71200000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-team/team-71200416.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "team",
+            "oracle": 2,
+            "rows": 917,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71200416,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "311d298a33364656bbbf7d191113a6c53eb947292a0eb57a2fcb0bce8b149f0f",
+            ".bin": "31610437e1e6e30ab3911223e595c7dde2bbaf5b4e7222ad18b31614e49b67cf",
+            ".cards": "f80e87e7d17b3e0a7ed80d2e330ed64242d9aef3de1c0b053aa7850d1326d7aa",
+            ".games": "663c6620db57796de61671d97471fdfb5fec50655b4b49ec60b76c805efacb93"
+          },
+          "run": {
+            "mode": "team",
+            "games": 512,
+            "seed": 71200000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-team/team-71200448.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "team",
+            "oracle": 2,
+            "rows": 1035,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71200448,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "939eb811d6de6e4647c167df09c0e1d76ffd256bbd3344977816eed7a8c46948",
+            ".bin": "91e76b553177f3578dd16dc1a2457c88a4211a3835da3c16b795f74aef95e18f",
+            ".cards": "eecece9facaf481cb7316170f49608761cb5988cf20582311b768f9b5335f8b5",
+            ".games": "c10329b58baa0d48b8cfac8aed48d119e9dc8fc18c001ba6453f809d3999801c"
+          },
+          "run": {
+            "mode": "team",
+            "games": 512,
+            "seed": 71200000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        },
+        {
+          "file": "train-team/team-71200480.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "team",
+            "oracle": 2,
+            "rows": 906,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 71200480,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "8e2381ae2b435cc0d69b9747736af4dd9a39ff997c447509c61239f006dbafcc",
+            ".bin": "8ffac390bad42ae9500e7a3473e39c11e121942c0c0168cec76c2e93386cc14d",
+            ".cards": "2e796bdc4574da80e35be2d98caf2aa11fe8c4b360bdb83a30ad472b804def9b",
+            ".games": "be101905deaa7458e470700c019178518cbd24bcd2519a3663685954af3d58f8"
+          },
+          "run": {
+            "mode": "team",
+            "games": 512,
+            "seed": 71200000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "5324e63901e33724eecae1132d27fc8bf388460cb893cccf9f3d7f7076842b18"
+          }
+        }
+      ],
+      "validation": [
+        {
+          "file": "val-ffa/ffa-72100000.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "ffa",
+            "oracle": 2,
+            "rows": 1201,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 72100000,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "2e4ab5cdd81c3b4fc2eb6e6a3de00f816407d2b9fd40bf065111dbd50ca40458",
+            ".bin": "bab2b44bac8675bfd3ba149f9f01646b59fc08f54df0fec9fd6ec7b525054daf",
+            ".cards": "53f803dc6f01e6d06bfb41f2ffa979aba8e0cfc81492de8c4571dc951e5327f2",
+            ".games": "97cab99ba4efc66d74cc090d5cff4491c51e4d046da7f459205f328ab6ed59fb"
+          },
+          "run": {
+            "mode": "ffa",
+            "games": 128,
+            "seed": 72100000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "dcb48054888104cc830b982b5e0f978796a47660ccc2e795a0a6c2a4d8ff4b97"
+          }
+        },
+        {
+          "file": "val-ffa/ffa-72100032.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "ffa",
+            "oracle": 2,
+            "rows": 1087,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 72100032,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "e64e5a9f391e57148ba726b5ca5f127fac4252aa64e086cef1b5ec09ae2cad09",
+            ".bin": "594ed3a8e1c230ca85f841079b02b795b2d75dac018d11e3cac14590e90421bb",
+            ".cards": "a23bec1b4143e29b97497738c7a8f3dac38ee7cb8a4d9814e42283f2b05f82fc",
+            ".games": "0e7e387f152f15bfedadcab494e70ee114377530866f0b198edbc63a726b2033"
+          },
+          "run": {
+            "mode": "ffa",
+            "games": 128,
+            "seed": 72100000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "dcb48054888104cc830b982b5e0f978796a47660ccc2e795a0a6c2a4d8ff4b97"
+          }
+        },
+        {
+          "file": "val-ffa/ffa-72100064.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "ffa",
+            "oracle": 2,
+            "rows": 1131,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 72100064,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "bf1346e65b9978e9cfe661cb92f0d9f0101f808e5c46ef36dc6491de6f8ab570",
+            ".bin": "d3c07b8bdf04e5bccff15a7feff04272cdcc97db0f46b20eece9290d9e59890d",
+            ".cards": "4842b89c88fce4266502615a7694d68a28c34c7fe55d2cfeca790df8a3471948",
+            ".games": "742b1ff12d88bb3f50ba4f86df0b9708926d88d8442a484f01cdd41658b9cc1f"
+          },
+          "run": {
+            "mode": "ffa",
+            "games": 128,
+            "seed": 72100000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "dcb48054888104cc830b982b5e0f978796a47660ccc2e795a0a6c2a4d8ff4b97"
+          }
+        },
+        {
+          "file": "val-ffa/ffa-72100096.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "ffa",
+            "oracle": 2,
+            "rows": 940,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 72100096,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "3241d53ad09660b1084890a7804ef4aa96c398072791b4a15fbf62b8ad009a21",
+            ".bin": "19e62c8d080ae968f4de6bae5969524aca12094865d3d0481cd6fc74456cb446",
+            ".cards": "b492914147003d4c92f885f8bbdff6da79c809eec6d6f59f2e845eadc3253dcd",
+            ".games": "0ba48752f8766b494ea36f5d6a90cc4b6334a5d26d2285d0744195d5c7b9e617"
+          },
+          "run": {
+            "mode": "ffa",
+            "games": 128,
+            "seed": 72100000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "dcb48054888104cc830b982b5e0f978796a47660ccc2e795a0a6c2a4d8ff4b97"
+          }
+        },
+        {
+          "file": "val-team/team-72200000.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "team",
+            "oracle": 2,
+            "rows": 911,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 72200000,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "0e21eb10bb468867963b435704d383a04f243c99ff52193f46decae83f5bc659",
+            ".bin": "d60ea54b1e5e2377a123cb8577b605dc2a87a868a00d307d23eadf7a783832e8",
+            ".cards": "c268bff578a07aa7624753288c4e746e9a76089c0874cc6c64de32b32370063d",
+            ".games": "752872aa8e0ed0953e4159c9188c90309d195788dcf489925da6e78119af29c7"
+          },
+          "run": {
+            "mode": "team",
+            "games": 128,
+            "seed": 72200000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "dcb48054888104cc830b982b5e0f978796a47660ccc2e795a0a6c2a4d8ff4b97"
+          }
+        },
+        {
+          "file": "val-team/team-72200032.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "team",
+            "oracle": 2,
+            "rows": 1205,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 72200032,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "de006bb7e6089333d5f9cdb674ab1d83dbc1dd510ec81d27f9044bf5264df7af",
+            ".bin": "5f32f71f90ae49ca356e8313c6d2387589d748f318cbe39891764a64d6e0d8db",
+            ".cards": "69545f7b60e9ab493ed64aaf93935bd8b94d60d4ffe0d2f05a7627c27e4eb130",
+            ".games": "7ff92c1adb33869a8f2d03255f7aaa632e44a26b4c058e1e21aa376571ac9b67"
+          },
+          "run": {
+            "mode": "team",
+            "games": 128,
+            "seed": 72200000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "dcb48054888104cc830b982b5e0f978796a47660ccc2e795a0a6c2a4d8ff4b97"
+          }
+        },
+        {
+          "file": "val-team/team-72200064.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "team",
+            "oracle": 2,
+            "rows": 971,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 72200064,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "deb930384adc2493e34b03d66f236c0058c059a4ecd2763557af9b400e7062de",
+            ".bin": "8c7dab37de2451f3a6ffbbaf597505e1a33514c3055770c1581844fb6d3f1e2b",
+            ".cards": "aa79acdb5c24005984b54a90305043f8914aae023b942fcca4e85bafe93d7f13",
+            ".games": "24470747caa2bf5809c9a5ecc368c95a69f6d3e5a3e50e59eb6e6cd456e875a2"
+          },
+          "run": {
+            "mode": "team",
+            "games": 128,
+            "seed": 72200000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "dcb48054888104cc830b982b5e0f978796a47660ccc2e795a0a6c2a4d8ff4b97"
+          }
+        },
+        {
+          "file": "val-team/team-72200096.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "team",
+            "oracle": 2,
+            "rows": 849,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 72200096,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "4e49bbeb5b89bb92d1201ecd2081c096b752356d2aeeac11b6dd07193e53bce4",
+            ".bin": "38a9f3bd1436292a62fce13ad4758856e90e42a1682e52396c0141d192e0ad2e",
+            ".cards": "61cad78c275868f5ffd521b7034fece1558378bc77a46e2f62e105700dfc3b95",
+            ".games": "6c870a6a9e4937c7f26e2278d0a3f511119a6b21557e1b6ac3f1a5695a98525a"
+          },
+          "run": {
+            "mode": "team",
+            "games": 128,
+            "seed": 72200000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "dcb48054888104cc830b982b5e0f978796a47660ccc2e795a0a6c2a4d8ff4b97"
+          }
+        }
+      ],
+      "test": [
+        {
+          "file": "test-ffa/ffa-73100000.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "ffa",
+            "oracle": 2,
+            "rows": 976,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 73100000,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "cf242f503db03a9c4c8dd4b84faa78f80db2870434a0af37543025def9ef1564",
+            ".bin": "c948e6fbd0519cbe4f02f73d68c2e2167ac53b933412ce4dbb7dfa4e832c1ee3",
+            ".cards": "aed909bdc3dee31d1d42dbb987d2f9db08a3cdba12c78ede69c75e2194032320",
+            ".games": "e0cd2e439fdb75dcd7f2e51f02dc966a86f7523690eb425f2e985d3ee82090e2"
+          },
+          "run": {
+            "mode": "ffa",
+            "games": 128,
+            "seed": 73100000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "dcb48054888104cc830b982b5e0f978796a47660ccc2e795a0a6c2a4d8ff4b97"
+          }
+        },
+        {
+          "file": "test-ffa/ffa-73100032.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "ffa",
+            "oracle": 2,
+            "rows": 1291,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 73100032,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "8ebae60d27937d220a1654a10a6f6d02b11a6f092bdb7ad733bf056f3744c9e6",
+            ".bin": "1bac89506cc7bb8d07c5c1501deae2406929178bee8bd40c9fec1729673dfd9e",
+            ".cards": "313003d95c8bdf5aac9ca0efda657f7817a4f3a342ce6c66e1db0c8eda4a50ae",
+            ".games": "ab6e1dbf94ba1f2eb56d6b6f4545450440ea8e921b907b219b57bc46fca924b8"
+          },
+          "run": {
+            "mode": "ffa",
+            "games": 128,
+            "seed": 73100000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "dcb48054888104cc830b982b5e0f978796a47660ccc2e795a0a6c2a4d8ff4b97"
+          }
+        },
+        {
+          "file": "test-ffa/ffa-73100064.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "ffa",
+            "oracle": 2,
+            "rows": 1332,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 73100064,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "ab4fa07da0703ea3bfad8d6ea4ca235a9092e8b78e7f11dfadea7f2873e4a154",
+            ".bin": "1175eff5b8ed92d5382802bb4150bedb19634706bcba2480b6d9fbf1eca8e70d",
+            ".cards": "b829f4fc55c4b3bbe8d3b5439c32589ff80c06adcab83e91343cfb045a46b4d4",
+            ".games": "869a5db00bc18d8b7aac757ad2e506edd7a0a6ea1296dd8a4fcf51f9e2590c27"
+          },
+          "run": {
+            "mode": "ffa",
+            "games": 128,
+            "seed": 73100000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "dcb48054888104cc830b982b5e0f978796a47660ccc2e795a0a6c2a4d8ff4b97"
+          }
+        },
+        {
+          "file": "test-ffa/ffa-73100096.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "ffa",
+            "oracle": 2,
+            "rows": 1086,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 73100096,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "833f034d2926fd8475be6918e91c5f4e14cd3bb08e6bcc37e05b5988a3ae878c",
+            ".bin": "22692ad69dce51559155ce200ab1ee9d67758a1b5c944dcbfc4fea7b19688243",
+            ".cards": "6ce54759ec1f595c6ba86dccd40854cddfd1453b3fd16e1330070f6bf759d34b",
+            ".games": "46390d5ec84627598af2eae49475b570e97f65029d0b0b266d3b081a09a251a2"
+          },
+          "run": {
+            "mode": "ffa",
+            "games": 128,
+            "seed": 73100000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "dcb48054888104cc830b982b5e0f978796a47660ccc2e795a0a6c2a4d8ff4b97"
+          }
+        },
+        {
+          "file": "test-team/team-73200000.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "team",
+            "oracle": 2,
+            "rows": 876,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 73200000,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "0d8d19aa7809337e8f17f15c58361784f3595edbb7c99d935f9702123a349581",
+            ".bin": "63bbdddaaa8c94e5eae4c697a35ddb9b7f5ef58a547f62b36b07bd482f7af144",
+            ".cards": "1804d2ec2d95dabd3a4061a7d0d4ef54d225bb988433be5fe18e61a20a2f2788",
+            ".games": "129c5ac9a672483421360928536d0e90b530b92d548ec45979692e7ac3f9d7ab"
+          },
+          "run": {
+            "mode": "team",
+            "games": 128,
+            "seed": 73200000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "dcb48054888104cc830b982b5e0f978796a47660ccc2e795a0a6c2a4d8ff4b97"
+          }
+        },
+        {
+          "file": "test-team/team-73200032.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "team",
+            "oracle": 2,
+            "rows": 1011,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 73200032,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "b1f34f5e58d23674be0feef64f1a7595973dd5771c5a1452834c756012b62cc7",
+            ".bin": "166b3ca551782a4620943e422b36e3836fa8a4b426713afcb533a4ec8d38d72e",
+            ".cards": "907f7d9f501f11e2407b188db23b5b5933a35506b4ed6a80466bda4b606ce616",
+            ".games": "f900897abc8b15f9252c3d712aa7e254e691ef13d285b6bff803511b95a43777"
+          },
+          "run": {
+            "mode": "team",
+            "games": 128,
+            "seed": 73200000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "dcb48054888104cc830b982b5e0f978796a47660ccc2e795a0a6c2a4d8ff4b97"
+          }
+        },
+        {
+          "file": "test-team/team-73200064.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "team",
+            "oracle": 2,
+            "rows": 864,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 73200064,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "bbfa86b8e041605bf4e92a9a7ae89a0e0b36a4b7d25540f5175072b604b2b331",
+            ".bin": "1000f87e3aa2e6adefa6338aa46a72b5bc5d2bcc0c86fefc6f7bab4102c070c1",
+            ".cards": "9835cfa14161c066dff77437cd9281a24ef98ab82c81888032b58c31eee50ed3",
+            ".games": "82f7314372a5ee5603b753a89556cad7841b04a9ba93a28b36cd97a719f862cb"
+          },
+          "run": {
+            "mode": "team",
+            "games": 128,
+            "seed": 73200000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "dcb48054888104cc830b982b5e0f978796a47660ccc2e795a0a6c2a4d8ff4b97"
+          }
+        },
+        {
+          "file": "test-team/team-73200096.json",
+          "manifest": {
+            "candidates": 8,
+            "completed": 32,
+            "errors": {},
+            "exploration": 0.05,
+            "features": 140,
+            "games": 32,
+            "mode": "team",
+            "oracle": 2,
+            "rows": 814,
+            "sampleRate": 0.15,
+            "schema": 1,
+            "seed": 73200096,
+            "slots": 20,
+            "worlds": 8
+          },
+          "sha256": {
+            ".json": "16078dc7d466f605ebf0fc9de23df432cf177a77f5ae46c568dc69ff14a6b7c1",
+            ".bin": "1205670d2f4dcdf284273727d6d2c4dc56fb6d8bc8ac38512c46d91b6a537c94",
+            ".cards": "f5a5fd1cc84df632a46e7f435c4eb4b9f18af8203848a6809e6188058f954232",
+            ".games": "a7a48caa7a4275a6d6275e7d88cbd2981c4ce076ddb7326794f6a4bb5563f9a8"
+          },
+          "run": {
+            "mode": "team",
+            "games": 128,
+            "seed": 73200000,
+            "catalogSha256": "7875007fc21a2543f40b1f0f277382a35b4467c71906e1b4ea0f9dbc8b6b3134",
+            "sourceSha256": "dcb48054888104cc830b982b5e0f978796a47660ccc2e795a0a6c2a4d8ff4b97"
+          }
+        }
+      ]
+    },
+    "trials": [
+      {
+        "rate": 1e-05,
+        "epoch": 1,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.5002602934837341,
+          "brier": 0.16448016464710236,
+          "ece": 0.018323436180031967
+        }
+      },
+      {
+        "rate": 1e-05,
+        "epoch": 2,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.4997754395008087,
+          "brier": 0.16422146558761597,
+          "ece": 0.016116370028081323
+        }
+      },
+      {
+        "rate": 1e-05,
+        "epoch": 3,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.4996476471424103,
+          "brier": 0.16412794589996338,
+          "ece": 0.014423830700323048
+        }
+      },
+      {
+        "rate": 1e-05,
+        "epoch": 4,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.49967119097709656,
+          "brier": 0.16411301493644714,
+          "ece": 0.012561925022339089
+        }
+      },
+      {
+        "rate": 1e-05,
+        "epoch": 5,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.49970048666000366,
+          "brier": 0.16410216689109802,
+          "ece": 0.012805040950441734
+        }
+      },
+      {
+        "rate": 1e-05,
+        "epoch": 6,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.49975088238716125,
+          "brier": 0.16410891711711884,
+          "ece": 0.012693390291523257
+        }
+      },
+      {
+        "rate": 1e-05,
+        "epoch": 7,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.4997921586036682,
+          "brier": 0.16412104666233063,
+          "ece": 0.012563763245392306
+        }
+      },
+      {
+        "rate": 1e-05,
+        "epoch": 8,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.49989205598831177,
+          "brier": 0.16414859890937805,
+          "ece": 0.011826900547710508
+        }
+      },
+      {
+        "rate": 1e-05,
+        "epoch": 9,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.4999912977218628,
+          "brier": 0.16418516635894775,
+          "ece": 0.013377018187547607
+        }
+      },
+      {
+        "rate": 1e-05,
+        "epoch": 10,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.5000657439231873,
+          "brier": 0.16420845687389374,
+          "ece": 0.014885802668501915
+        }
+      },
+      {
+        "rate": 1e-05,
+        "epoch": 11,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.500217080116272,
+          "brier": 0.16426725685596466,
+          "ece": 0.01437099748810348
+        }
+      },
+      {
+        "rate": 1e-05,
+        "epoch": 12,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.500327467918396,
+          "brier": 0.16430699825286865,
+          "ece": 0.014501482524952305
+        }
+      },
+      {
+        "rate": 5e-05,
+        "epoch": 1,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.4997439980506897,
+          "brier": 0.16409997642040253,
+          "ece": 0.012881563944296352
+        }
+      },
+      {
+        "rate": 5e-05,
+        "epoch": 2,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.5001165866851807,
+          "brier": 0.16421113908290863,
+          "ece": 0.014198886981708878
+        }
+      },
+      {
+        "rate": 5e-05,
+        "epoch": 3,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.5007442831993103,
+          "brier": 0.16448117792606354,
+          "ece": 0.015756967830830415
+        }
+      },
+      {
+        "rate": 5e-05,
+        "epoch": 4,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.5017895102500916,
+          "brier": 0.16488315165042877,
+          "ece": 0.017589469585453193
+        }
+      },
+      {
+        "rate": 5e-05,
+        "epoch": 5,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.5028456449508667,
+          "brier": 0.1653219759464264,
+          "ece": 0.018249621744828456
+        }
+      },
+      {
+        "rate": 5e-05,
+        "epoch": 6,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.5039499402046204,
+          "brier": 0.16573858261108398,
+          "ece": 0.019035108999145397
+        }
+      },
+      {
+        "rate": 5e-05,
+        "epoch": 7,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.5054090619087219,
+          "brier": 0.1662733405828476,
+          "ece": 0.020336939470821148
+        }
+      },
+      {
+        "rate": 5e-05,
+        "epoch": 8,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.5068022608757019,
+          "brier": 0.1667940765619278,
+          "ece": 0.02223158612029965
+        }
+      },
+      {
+        "rate": 5e-05,
+        "epoch": 9,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.5082386136054993,
+          "brier": 0.16728097200393677,
+          "ece": 0.025566379358568703
+        }
+      },
+      {
+        "rate": 5e-05,
+        "epoch": 10,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.5095558166503906,
+          "brier": 0.1677534580230713,
+          "ece": 0.027866160230078995
+        }
+      },
+      {
+        "rate": 5e-05,
+        "epoch": 11,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.5112291574478149,
+          "brier": 0.16828975081443787,
+          "ece": 0.03142272599710622
+        }
+      },
+      {
+        "rate": 5e-05,
+        "epoch": 12,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.5126455426216125,
+          "brier": 0.16880188882350922,
+          "ece": 0.03142458494346209
+        }
+      },
+      {
+        "rate": 0.0002,
+        "epoch": 1,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.5017234086990356,
+          "brier": 0.16486379504203796,
+          "ece": 0.01829248359937708
+        }
+      },
+      {
+        "rate": 0.0002,
+        "epoch": 2,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.5066692233085632,
+          "brier": 0.16666175425052643,
+          "ece": 0.024549392392076305
+        }
+      },
+      {
+        "rate": 0.0002,
+        "epoch": 3,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.511319100856781,
+          "brier": 0.1683957278728485,
+          "ece": 0.02755060897238503
+        }
+      },
+      {
+        "rate": 0.0002,
+        "epoch": 4,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.5189555883407593,
+          "brier": 0.17070913314819336,
+          "ece": 0.04064765180572823
+        }
+      },
+      {
+        "rate": 0.0002,
+        "epoch": 5,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.5255548357963562,
+          "brier": 0.17307057976722717,
+          "ece": 0.045769677096062784
+        }
+      },
+      {
+        "rate": 0.0002,
+        "epoch": 6,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.5324127078056335,
+          "brier": 0.17476411163806915,
+          "ece": 0.05318712334520778
+        }
+      },
+      {
+        "rate": 0.0002,
+        "epoch": 7,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.539473295211792,
+          "brier": 0.17668181657791138,
+          "ece": 0.05912442353922894
+        }
+      },
+      {
+        "rate": 0.0002,
+        "epoch": 8,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.5467484593391418,
+          "brier": 0.1787864714860916,
+          "ece": 0.0653882039319039
+        }
+      },
+      {
+        "rate": 0.0002,
+        "epoch": 9,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.5563865900039673,
+          "brier": 0.18103912472724915,
+          "ece": 0.07549555952682634
+        }
+      },
+      {
+        "rate": 0.0002,
+        "epoch": 10,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.5638538599014282,
+          "brier": 0.1832229495048523,
+          "ece": 0.0792665442477658
+        }
+      },
+      {
+        "rate": 0.0002,
+        "epoch": 11,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.5736986994743347,
+          "brier": 0.18520209193229675,
+          "ece": 0.0840629696055591
+        }
+      },
+      {
+        "rate": 0.0002,
+        "epoch": 12,
+        "validation": {
+          "rows": 8295,
+          "games": 256,
+          "logLoss": 0.5850566625595093,
+          "brier": 0.18773607909679413,
+          "ece": 0.09287391781016528
+        }
+      }
+    ],
+    "baselineValidation": {
+      "rows": 8295,
+      "games": 256,
+      "logLoss": 0.5019928812980652,
+      "brier": 0.16527536511421204,
+      "ece": 0.027251226690751088
+    },
+    "selected": {
+      "rate": 1e-05,
+      "epoch": 3,
+      "validation": {
+        "rows": 8295,
+        "games": 256,
+        "logLoss": 0.4996476471424103,
+        "brier": 0.16412794589996338,
+        "ece": 0.014423830700323048
+      }
+    },
+    "trainedSha256": "4f860898af8033e225b063394d05da6ba1e38fcdd157bc11963956a96944073e",
+    "baselineTest": {
+      "rows": 8250,
+      "games": 256,
+      "logLoss": 0.48795977234840393,
+      "brier": 0.15874798595905304,
+      "ece": 0.04440671758940726
+    },
+    "trainedTest": {
+      "rows": 8250,
+      "games": 256,
+      "logLoss": 0.4849560856819153,
+      "brier": 0.157108336687088,
+      "ece": 0.028707502971995962
+    }
+  },
+  "inferenceParity": [
+    {
+      "mode": "duel",
+      "positions": 120,
+      "maxAbsoluteError": 1.043081283569336e-07
+    },
+    {
+      "mode": "ffa",
+      "positions": 187,
+      "maxAbsoluteError": 8.940696716308594e-08
+    },
+    {
+      "mode": "team",
+      "positions": 212,
+      "maxAbsoluteError": 1.1920928955078125e-07
+    }
+  ]
+}

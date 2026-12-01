@@ -53,6 +53,27 @@ struct Match {
     samples: Vec<(bool, f64, f64)>,
     witness: Option<Value>,
 }
+impl Match {
+    fn save(&self) -> Value {
+        json!({"score":self.score,"error":self.error,"decisions":self.decisions,
+            "times":self.times,"extra":self.extra,"samples":self.samples,"witness":self.witness})
+    }
+    fn load(v: Value) -> Self {
+        Self {
+            score: v["score"].as_f64(),
+            error: v["error"].as_str().map(str::to_owned),
+            decisions: v["decisions"].as_u64().unwrap() as usize,
+            times: serde_json::from_value(v["times"].clone()).unwrap(),
+            extra: v["extra"].as_u64().unwrap() as usize,
+            samples: serde_json::from_value(v["samples"].clone()).unwrap(),
+            witness: if v["witness"].is_null() {
+                None
+            } else {
+                Some(v["witness"].clone())
+            },
+        }
+    }
+}
 fn state(g: &Game) -> Value {
     json!({"status":"playing","updateCount":g.updates,"players":g.players.iter().map(|p|json!({
         "id":p.id,"name":format!("Player {}",p.id),"hp":p.hp,"mp":p.mp,"cp":p.cp,"team":p.team,"dead":p.dead,
@@ -68,6 +89,7 @@ fn play(
     seat: usize,
     mode: &str,
     guard: bool,
+    profile: Option<&gfcore::search::Config>,
 ) -> Match {
     let n = if mode == "duel" { 2 } else { 4 };
     let mut g = Game::new(cat, pool, n, seed, Some(150)).unwrap();
@@ -103,13 +125,24 @@ fn play(
         if g.queue.is_empty() && g.gf >= last_gf + 4 {
             last_gf = g.gf;
             for i in g.living() {
-                predictions.push((i, candidate(&g, i), value::bundled_for(&g).eval_game(&g, i)));
+                let model = if candidate(&g, i) {
+                    profile
+                        .and_then(|c| c.model.as_deref())
+                        .unwrap_or_else(|| value::bundled_for(&g))
+                } else {
+                    value::bundled_for(&g)
+                };
+                predictions.push((i, candidate(&g, i), model.eval_game(&g, i)));
             }
         }
         let actor = g.awaiting();
         let expanded = candidate(&g, actor);
         let start = Instant::now();
-        let d = if expanded && guard {
+        let d = if expanded && profile.is_some() {
+            let mut cfg = profile.unwrap().clone();
+            cfg.seed = decision::config(&g, actor).seed;
+            decision::decide_with_config(&g, false, &cfg)
+        } else if expanded && guard {
             decision::decide_guarded(&g)
         } else {
             decision::decide(&g, expanded)
@@ -164,10 +197,34 @@ fn play(
 fn main() {
     let args: Vec<_> = std::env::args().collect();
     assert!(
-        args.len() == 8,
+        args.len() == 8 || args.len() == 9,
         "catalog pairs seed mode threads output guard|broad"
     );
     let guard = args[7] == "guard";
+    let profile_json = args
+        .get(8)
+        .map(|p| serde_json::from_slice::<Value>(&std::fs::read(p).unwrap()).unwrap());
+    let profile = profile_json.as_ref().map(|v| {
+        let mut cfg = gfcore::search::Config::default();
+        cfg.oracle = 2;
+        cfg.dream = false;
+        cfg.worlds = 32;
+        if let Some(p) = v["model"].as_str() {
+            cfg.model = Some(Arc::new(
+                value::Mlp::from_json(&std::fs::read_to_string(p).unwrap()).unwrap(),
+            ));
+        }
+        if let Some(weights) = v["policy"].as_object() {
+            for (k, x) in weights {
+                cfg.params.set(k, x.as_f64().unwrap()).unwrap();
+            }
+        }
+        if let Some(x) = v["margin"].as_f64() {
+            cfg.margin = x;
+            cfg.margin_ffa = x;
+        }
+        cfg
+    });
     let cat = Arc::new(Catalog::load(&args[1]).unwrap());
     let pool = Arc::new(Pool::new(&cat, cat.supported_pool()));
     let pairs: usize = args[2].parse().unwrap();
@@ -179,29 +236,50 @@ fn main() {
     let next = AtomicUsize::new(0);
     let results = Mutex::new(Vec::new());
     let start = Instant::now();
+    let checkpoint = std::path::PathBuf::from(format!("{}.parts", args[6]));
+    std::fs::create_dir_all(&checkpoint).unwrap();
     std::thread::scope(|scope| {
         for _ in 0..threads {
             let cat = cat.clone();
             let pool = pool.clone();
             let next = &next;
             let results = &results;
+            let profile = profile.as_ref();
+            let checkpoint = &checkpoint;
             scope.spawn(move || loop {
                 let i = next.fetch_add(1, Ordering::Relaxed);
                 if i >= pairs {
                     break;
                 }
-                let matches: Vec<_> = (0..rotations)
-                    .map(|seat| {
-                        play(
-                            cat.clone(),
-                            pool.clone(),
-                            seed + i as u64,
-                            seat,
-                            mode,
-                            guard,
-                        )
-                    })
-                    .collect();
+                let path = checkpoint.join(format!("{i}.json"));
+                let matches: Vec<_> = if path.exists() {
+                    let v: Vec<Value> =
+                        serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
+                    v.into_iter().map(Match::load).collect()
+                } else {
+                    let matches: Vec<_> = (0..rotations)
+                        .map(|seat| {
+                            play(
+                                cat.clone(),
+                                pool.clone(),
+                                seed + i as u64,
+                                seat,
+                                mode,
+                                guard,
+                                profile,
+                            )
+                        })
+                        .collect();
+                    let tmp = path.with_extension("tmp");
+                    std::fs::write(
+                        &tmp,
+                        serde_json::to_vec(&matches.iter().map(Match::save).collect::<Vec<_>>())
+                            .unwrap(),
+                    )
+                    .unwrap();
+                    std::fs::rename(tmp, path).unwrap();
+                    matches
+                };
                 let mut r = results.lock().unwrap();
                 r.push((i, matches));
                 if r.len() % 16 == 0 {
@@ -218,6 +296,7 @@ fn main() {
     let mut results = results.into_inner().unwrap();
     results.sort_by_key(|r| r.0);
     let mut groups = vec![];
+    let mut win_shares = vec![];
     let mut wins = 0;
     let mut losses = 0;
     let mut draws = 0;
@@ -231,6 +310,20 @@ fn main() {
         let valid = matches.iter().all(|m| m.score.is_some());
         if valid {
             groups.push(matches.iter().map(|m| m.score.unwrap()).sum::<f64>() / rotations as f64);
+            win_shares.push(
+                matches
+                    .iter()
+                    .map(|m| {
+                        let s = m.score.unwrap();
+                        if mode == "ffa" && s == 0.5 {
+                            0.25
+                        } else {
+                            s
+                        }
+                    })
+                    .sum::<f64>()
+                    / rotations as f64,
+            );
         }
         for m in matches {
             if let Some(e) = m.error {
@@ -269,7 +362,19 @@ fn main() {
         0.0
     };
     let timing:Vec<_>=times.iter_mut().map(|t|{t.sort_by(f64::total_cmp);let n=t.len();json!({"decisions":n,"meanMs":t.iter().sum::<f64>()/n.max(1) as f64,"p95Ms":t.get(n*95/100),"maxMs":t.last()})}).collect();
-    let report = json!({"variant":if guard {"guard"} else {"broad"},"mode":mode,"seed":seed,"dealGroups":pairs,"rotations":rotations,"completeGroups":n,
+    let win_share = win_shares.iter().sum::<f64>() / n.max(1) as f64;
+    let share_se = if n > 1 {
+        (win_shares
+            .iter()
+            .map(|s| (s - win_share).powi(2))
+            .sum::<f64>()
+            / (n * (n - 1)) as f64)
+            .sqrt()
+    } else {
+        0.0
+    };
+    let report = json!({"variant":if profile.is_some(){"profile"}else if guard {"guard"} else {"broad"},"profile":profile_json,"mode":mode,"seed":seed,"dealGroups":pairs,"rotations":rotations,"completeGroups":n,
+        "winShareScore":win_share,"winShare95Interval":[win_share-1.96*share_se,win_share+1.96*share_se],
         "wins":wins,"losses":losses,"draws":draws,"score":mean,"paired95Interval":[mean-1.96*se,mean+1.96*se],
         "errors":errors,"decisions":decisions,"expandedSelections":extra,"timingBaselineExpanded":timing,
         "calibrationBaselineExpanded":[calibration[0].report(),calibration[1].report()],"seconds":start.elapsed().as_secs_f64(),"witnesses":witnesses});

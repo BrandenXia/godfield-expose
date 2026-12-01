@@ -12,7 +12,7 @@
       header button{border:1px solid #81c6a6;border-radius:5px;background:transparent;color:inherit;min-width:30px;min-height:28px}
       .content{padding:10px;max-height:min(55dvh,520px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
       .status{margin:0 0 6px;font-size:11px;color:#426657}.best{font-size:15px;font-weight:750;margin:5px 0;overflow-wrap:anywhere}
-      .search-option{display:flex;gap:6px;align-items:center;font-size:11px;margin:0 0 8px}.search-option input{margin:0}
+      .search-option{display:flex;gap:6px;align-items:center;font-size:11px;margin:0 0 8px}.search-option input{margin:0}.search-option select{font:inherit;min-width:0;max-width:100%}
       .best.recommended{background:#fff0af;border-left:4px solid #d49600;border-radius:5px;padding:8px}.selection .item{border:2px solid #d49600;background:#fff9df}
       .selection{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.item{display:flex;gap:5px;align-items:center;border:1px solid #96bea2;border-radius:6px;padding:4px;background:#fff;min-width:0;max-width:100%}
       .item img{width:32px;height:32px;object-fit:contain}.item span{overflow-wrap:anywhere}.meta{display:block;font-size:10px;color:#527566}.reason,.notice{font-size:11px;margin:6px 0}
@@ -20,7 +20,7 @@
       details{border-top:1px solid #b5d5bd;margin-top:10px;padding-top:7px}summary{font-weight:650;color:#075741}ol{padding:0;list-style:none;margin:8px 0}li{padding:8px 6px;border-top:1px solid #d0e3d2;overflow-wrap:anywhere}li.recommended{background:#d8f1c9;border-left:3px solid #008f6f}
       .candidate-title{font-weight:700}.scores{font-size:10px;color:#527566;margin-top:4px}.player{margin-top:7px}.player .items{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.player .item{font-size:10px}.player .item img{width:24px;height:24px}
       pre{font:10px/1.4 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto}p{overflow-wrap:anywhere}
-      button:focus-visible,summary:focus-visible{outline:3px solid #ffd567;outline-offset:-2px}
+      button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffd567;outline-offset:-2px}
       @media(max-height:500px){.content{max-height:calc(100dvh - 250px)}}
     `;
     const shell=el('div','shell'),header=el('header'),title=el('h2','','Move advisor');
@@ -30,15 +30,23 @@
     const searchOption=el('label','search-option'),expandedSearch=el('input');expandedSearch.type='checkbox';
     searchOption.append(expandedSearch,el('span','','Explore more moves (experimental, slower)'));
     try{expandedSearch.checked=localStorage.getItem('godfield-advisor-expanded-v1')==='true';}catch{}
+    const modelOption=el('label','search-option'),advisorModel=el('select');
+    advisorModel.setAttribute('aria-label','Advisor model');
+    modelOption.append(el('span','','Advisor model'),advisorModel);
+    for(const [value,label] of [['original','Original'],['fullinfo','Retrained (experimental)']]){
+      const option=el('option','',label);option.value=value;advisorModel.append(option);
+    }
+    try{if(localStorage.getItem('godfield-advisor-model-v1')==='fullinfo')advisorModel.value='fullinfo';}catch{}
     status.setAttribute('role','status');best.setAttribute('aria-live','polite');
     const analysis=el('details','analysis'),summary=el('summary','','Alternatives & full information');
     const explanation=el('p','reason'),candidates=el('ol','candidates'),info=el('div','full-info');
     const raw=el('details'),rawSummary=el('summary','','Decision input (local, sanitized)'),rawText=el('pre');raw.append(rawSummary,rawText);
     analysis.append(summary,explanation,candidates,info,raw);
-    content.append(searchOption,status,best,selection,target,reason,notice,analysis);shell.append(header,content);shadow.append(style,shell);container.append(host);
+    content.append(modelOption,searchOption,status,best,selection,target,reason,notice,analysis);shell.append(header,content);shadow.append(style,shell);container.append(host);
     let collapsed=false,state={players:[]},result=null,elapsed=0,key=null,job=null,connection=null,epoch=0,lastVersion=null,lastStamp=null,prepared=null,problem='Waiting for a live game.';
     const highlights=GodfieldAdvisorHighlights.create();
     expandedSearch.onchange=()=>{try{localStorage.setItem('godfield-advisor-expanded-v1',String(expandedSearch.checked));}catch{}key=null;update(state);};
+    advisorModel.onchange=()=>{try{localStorage.setItem('godfield-advisor-model-v1',advisorModel.value);}catch{}key=null;update(state);};
     toggle.onclick=()=>{collapsed=!collapsed;content.hidden=collapsed;toggle.textContent=collapsed?'+':'−';toggle.setAttribute('aria-expanded',String(!collapsed));toggle.setAttribute('aria-label',`${collapsed?'Expand':'Collapse'} move advisor`);};
     const model=id=>GodfieldLocalization.item(id,language());
     const itemName=id=>model(id)?.name||`Item #${id}`;
@@ -84,6 +92,8 @@
       reason.textContent=`${result.method==='search'?'Full-information search':'Heuristic fallback'} · ${result.candidates.length} candidates · ${Math.round(elapsed)} ms`;
       if(chosen.value!==null)reason.textContent+=` · model value ${(chosen.value*100).toFixed(1)}%`;
       const notes=[];
+      if(result.model==='fullinfo')notes.push('Retrained on full-information self-play with a retuned policy. Experimental: stronger play is not established.');
+      if(result.model==='fullinfo'&&result.policy==='ffa')notes.push('Free-for-all scored lower than the original in held-out matches.');
       if(result.expandedSearch)notes.push('Experimental broader search; benchmarks have not established stronger play.');
       if(result.method==='heuristic')notes.push('The engine could not simulate its leading option; showing the bot’s heuristic choice.');
       if(actor.curses.includes('fog'))notes.push('Fog is active: the server may randomize the target.');
@@ -124,6 +134,7 @@
       prepared=oldVersion?{error:'An older snapshot arrived; waiting for the current state.'}:GodfieldAdvisor.prepare(next);
       if(prepared.error){problem=prepared.error;prepared=null;result=null;key=null;job=null;engine.clear();draw();return;}
       prepared.position.expandedSearch=expandedSearch.checked;
+      prepared.position.advisorModel=advisorModel.value;
       const nextKey=JSON.stringify([epoch,prepared.position]);
       if(nextKey!==key){key=nextKey;result=null;problem='Evaluating best move…';job=engine.analyze(prepared.position);}
       draw();

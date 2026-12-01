@@ -60,6 +60,34 @@ test('opponents actual unperformed hands change rollout values, rather than bein
   assert.equal(score(open),1);assert.ok(score(guarded)<score(open));
   assert.deepEqual(guarded.hands[1].models,[190]);
 });
+test('retrained checkpoints match their recorded training artifacts',()=>{
+  const report=require('../docs/benchmarks/advisor-0.9.0-training.json');
+  for(const mode of ['duel','multi']){
+    const bytes=fs.readFileSync(`bot-engine/models/fullinfo-${mode}.json`);
+    assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),report[mode].trainedSha256);
+    assert.notEqual(report[mode].trainedSha256,report[mode].initialSha256);
+  }
+});
+test('retrained advice selects the matching model and policy, with real opponent cards',async()=>{
+  const call=await initialized;
+  const state=normalizeRoom(room([player(1,[57,59]),player(2,[145,190,59])]));
+  const original=call({state}),trained=call({state:{...state,advisorModel:'fullinfo'}});
+  assert.equal(trained.error,undefined);assert.equal(trained.model,'fullinfo');assert.equal(trained.policy,'duel');
+  assert.deepEqual(trained.hands,original.hands);
+  assert.deepEqual(original,call({state:{...state,advisorModel:'original'}}));
+  assert.ok(trained.candidates.some(c=>original.candidates.some(o=>
+    JSON.stringify(c.command)===JSON.stringify(o.command)&&Math.abs(c.value-o.value)>1e-8)));
+  const open=call({state:{...normalizeRoom(room([player(1,[57,59]),player(2,[59],{hp:5})])),advisorModel:'fullinfo'}});
+  const guarded=call({state:{...normalizeRoom(room([player(1,[57,59]),player(2,[190],{hp:5})])),advisorModel:'fullinfo'}});
+  const score=r=>r.candidates.find(c=>JSON.stringify(c.command)===JSON.stringify({itemIds:[1],targetPlayerId:2})).value;
+  assert.equal(score(open),1);assert.ok(score(guarded)<score(open));
+  for(const teams of [false,true]){
+    const players=[1,2,3,4].map(id=>player(id,[59,145],{team:teams?1+(id%2):0}));
+    const result=call({state:{...normalizeRoom(room(players)),advisorModel:'fullinfo'}});
+    assert.equal(result.error,undefined);assert.equal(result.policy,teams?'team':'ffa');
+    assert.equal(result.model,'fullinfo');assert.equal(result.candidates.filter(c=>c.recommended).length,1);
+  }
+});
 test('revealed-hand screening preserves old options and refuses marginal extra moves',async()=>{
   const call=await initialized;
   for(const fixture of require('./fixtures/advisor-revealed-hands.json')){
