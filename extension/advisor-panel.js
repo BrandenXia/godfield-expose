@@ -33,7 +33,7 @@
     const modelOption=el('label','search-option'),advisorModel=el('select');
     advisorModel.setAttribute('aria-label','Advisor model');
     modelOption.append(el('span','','Advisor model'),advisorModel);
-    for(const [value,label] of [['original','Original'],['fullinfo','Retrained (experimental)']]){
+    for(const [value,label] of [['original','Learned policy (default)'],['fullinfo','Retrained (experimental)']]){
       const option=el('option','',label);option.value=value;advisorModel.append(option);
     }
     try{if(localStorage.getItem('godfield-advisor-model-v1')==='fullinfo')advisorModel.value='fullinfo';}catch{}
@@ -89,18 +89,18 @@
       selected(result.command,actor).forEach((item,i)=>selection.append(card(item,i+1)));
       target.textContent=targetLabel(result.command);
       const chosen=result.candidates[result.chosen];
-      reason.textContent=`${result.method==='search'?'Full-information search':'Heuristic fallback'} · ${result.candidates.length} candidates · ${Math.round(elapsed)} ms`;
+      reason.textContent=`${result.method==='search'?'Full-information search':result.method==='policy'?'Learned policy fallback':'Heuristic fallback'} · ${result.candidates.length} candidates · ${Math.round(elapsed)} ms`;
       if(chosen.value!==null)reason.textContent+=` · model value ${(chosen.value*100).toFixed(1)}%`;
       const notes=[];
       if(result.model==='fullinfo')notes.push('Retrained on full-information self-play with a retuned policy. Experimental: stronger play is not established.');
-      if(result.model==='fullinfo'&&result.policy==='ffa')notes.push('Free-for-all scored lower than the original in held-out matches.');
+      if(result.model==='fullinfo'&&result.policy==='ffa')notes.push('Free-for-all scored below parity in earlier tests.');
       if(result.expandedSearch)notes.push('Experimental broader search; benchmarks have not established stronger play.');
-      if(result.method==='heuristic')notes.push('The engine could not simulate its leading option; showing the bot’s heuristic choice.');
+      if(result.method!=='search')notes.push('The engine could not simulate its leading option. Showing the bot’s first choice.');
       if(actor.curses.includes('fog'))notes.push('Fog is active: the server may randomize the target.');
       if(notes.length){notice.hidden=false;notice.textContent=notes.join(' ');}
-      explanation.textContent=`${result.screened?`Screened ${result.screened} moves against the actual hands, keeping the original shortlist and adding promising alternatives. Added moves must beat the standard recommendation by more than ${(result.extraMargin*100).toFixed(0)} model-value points. `:''}Compared ${result.candidates.length} finalists with ${result.worlds} simulations each. All received hands, teams, curses, guardians and pending attacks are included; Dream uses real item IDs. Future draws and random effects are sampled. Model values are estimates, not guaranteed win rates. The bot retains its heuristic choice unless the search improvement exceeds ${(result.margin*100).toFixed(0)} points; unsupported future mechanics can shorten a rollout.`;
+      explanation.textContent=`${result.screened?`Screened ${result.screened} moves against the actual hands, keeping the original shortlist and adding promising alternatives. Added moves must beat the standard recommendation by more than ${(result.extraMargin*100).toFixed(0)} model-value points. `:''}Compared ${result.candidates.length} finalists with ${result.worlds} simulations each. All received hands, teams, curses, guardians and pending attacks are included; Dream uses real item IDs. Future draws and random effects are sampled. Model values are estimates, not guaranteed win rates. ${result.model==='fullinfo'?'The heuristic ranks the moves.':'The learned policy shortlists moves using public information and the acting hand.'} Search keeps the first choice unless another move improves its value by more than ${(result.margin*100).toFixed(0)} points. Unsupported future mechanics can shorten a rollout.`;
       const ordered=[...result.candidates].sort((a,b)=>Number(b.recommended)-Number(a.recommended)||(b.value??-1)-(a.value??-1)||b.heuristic-a.heuristic);
-      for(const c of ordered){const li=el('li',c.recommended?'recommended':'');li.append(el('div','candidate-title',`${c.recommended?'★ ':''}${moveLabel(c.command,actor)}`));const t=targetLabel(c.command);if(t)li.append(el('div','',t));li.append(el('div','scores',`Model value: ${c.value===null?'unavailable':`${(c.value*100).toFixed(1)}%`} · policy score ${c.heuristic.toFixed(2)} · ${c.samples}/${result.worlds} simulations · ${c.source==='revealed-hands'?'Revealed-hand screening':'Original shortlist'}`));candidates.append(li);}
+      for(const c of ordered){const li=el('li',c.recommended?'recommended':'');li.append(el('div','candidate-title',`${c.recommended?'★ ':''}${moveLabel(c.command,actor)}`));const t=targetLabel(c.command);if(t)li.append(el('div','',t));li.append(el('div','scores',`Model value: ${c.value===null?'unavailable':`${(c.value*100).toFixed(1)}%`} · heuristic score ${c.heuristic.toFixed(2)} · ${c.samples}/${result.worlds} simulations · ${c.source==='revealed-hands'?'Revealed-hand screening':c.source==='learned'?'Learned shortlist':'Heuristic shortlist'}`));candidates.append(li);}
       info.append(el('p','reason',`Full information used · GF ${state.decision.gf} · Apocalypse ${state.decision.tiebreakGF??'off'} · ${state.decision.attacks.length} queued attacks`));
       for(const p of state.players){
         const d=el('details','player');d.append(el('summary','',`${p.name} · player ${p.id}${p.dead?' · eliminated':''}`));

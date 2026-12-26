@@ -4,6 +4,7 @@ pub mod arena;
 pub mod belief;
 pub mod cards;
 pub mod game;
+pub mod learned;
 pub mod policy;
 pub mod rng;
 pub mod search;

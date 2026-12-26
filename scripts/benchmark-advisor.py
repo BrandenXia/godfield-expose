@@ -1,4 +1,4 @@
-"""Reproducible offline comparison with v0.8.3. No accounts or live games."""
+"""Offline comparison with the bundled advisor. No accounts or live games."""
 import argparse
 import fcntl
 import hashlib

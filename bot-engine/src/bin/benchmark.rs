@@ -206,6 +206,9 @@ fn main() {
         .map(|p| serde_json::from_slice::<Value>(&std::fs::read(p).unwrap()).unwrap());
     let profile = profile_json.as_ref().map(|v| {
         let mut cfg = gfcore::search::Config::default();
+        // Historical custom profiles use heuristic shortlists. Allow explicit
+        // comparisons that retain the new default learned ranking as well.
+        cfg.bundled_policy = v["bundledPolicy"] == true;
         cfg.oracle = 2;
         cfg.dream = false;
         cfg.worlds = 32;

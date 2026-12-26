@@ -26,7 +26,18 @@ fn main() {
     let teams: Vec<i64> = get("--teams", "").split(',').filter(|s| !s.is_empty()).map(|s| s.parse().unwrap()).collect();
     let tiebreak = Some(get("--tiebreak", "0").parse::<i32>().unwrap()).filter(|&t| t > 0);
     let r = if players == 2 && teams.is_empty() {
-        duel(&cat, &pool, seed..seed + games / 2, threads, &make, 3000, tiebreak)
+        let luck = args.iter().any(|a| a == "--luck");
+        let r = duel(&cat, &pool, seed..seed + games / 2, threads, &make, 3000, tiebreak, luck);
+        let [g, p, l] = gfcore::arena::luck_report(&r.log);
+        println!("per game {:.2}% ± {:.2} ({}) | seat-swapped pairs {:.2}% ± {:.2} ({})", g.0, g.1, g.2, p.0, p.1, p.2);
+        if luck {
+            println!("pairs, draw luck removed: {:.2}% ± {:.2}", l.0, l.1);
+        }
+        if let Some(path) = args.iter().position(|a| a == "--log").map(|i| args[i + 1].clone()) {
+            let text: String = r.log.iter().map(|(s, seat, res, c)| format!("{s} {seat} {res} {c:.6}\n")).collect();
+            std::fs::write(path, text).unwrap();
+        }
+        r
     } else {
         let distinct = {
             let mut ts = teams.clone();

@@ -45,8 +45,25 @@ pub struct Config {
     pub threads: usize,
     pub seed: u64,
     /// [oracle] Diagnostics only (cheats): 1 = true hidden hand sizes,
-    /// 2 = true hands, 3 = true hands for allies only.
+    /// 2 = true hands, 3 = true hands for allies only, 4 = true sizes and
+    /// each hidden card true with probability `op` (else a fresh gift),
+    /// 5 = true sizes and categories (each card a fresh gift of its category),
+    /// 6 = like 5 for armor only (other cards fresh gifts).
     pub oracle: u8,
+    /// [op] Share of true cards for `oracle=4`.
+    pub oracle_p: f64,
+    /// [hw=FILE] Population prior: sample hidden cards from this in-hand
+    /// distribution (format of `data/hand_weights.json`; implies `hd=1`).
+    pub hand_file: Option<std::sync::Arc<HandWeights>>,
+    /// [pn=FILE, or pn=bundled: by seat count] Learned policy (`learned.rs`) proposes the `k` candidates (out
+    /// of the heuristic's top `cands` of that net); its own pick is the default
+    /// that the override margin protects.
+    pub policy: Option<std::sync::Arc<crate::learned::PolicyNet>>,
+    pub bundled_policy: bool,
+    /// [rp=FILE] Learned policy for rollout moves instead of the heuristic;
+    /// [rs] who uses it: 0 = everyone, 1 = our side, 2 = the other sides.
+    pub rollout_policy: Option<std::sync::Arc<crate::learned::PolicyNet>>,
+    pub rollout_side: u8,
     /// [inf] Track hidden hands with a particle filter over observed decisions
     /// (1); 2 = track only hand sizes and revealed cards.
     pub infer: u8,
@@ -72,6 +89,15 @@ pub struct Config {
     /// [tl] With living allies, never attack a different enemy than the
     /// heuristic's choice (keeps the team's focus fire; default on).
     pub lock: bool,
+    /// [fl] Own follow-up lookahead in rollouts: our first `fd` decisions
+    /// after the candidate pick among the heuristic's top `fl` (0 = off) by
+    /// short rollouts to the end of that turn in `fw` fresh redraws of the
+    /// other players' hidden cards (fair: no peeking at the sampled world),
+    /// switching only when the gain exceeds `fm`.
+    pub follow_n: usize,
+    pub follow_w: usize,
+    pub follow_d: usize,
+    pub follow_margin: f64,
     /// Heuristic weights for candidates and rollouts.
     pub params: policy::Params,
     /// [own.KEY] Separate heuristic weights for our own side's rollout moves.
@@ -81,7 +107,7 @@ pub struct Config {
 }
 impl Default for Config {
     fn default() -> Self {
-        Self { k: 10, worlds: 64, turns: 2, round: true, temp: 0.0, teams: 1, leaf: 0, hand_dist: false, threads: 1, seed: 1, oracle: 0, infer: 0, halving: false, dream: true, opp_rank: false, endgame_hp: 0, margin: 0.02, margin_ffa: 0.01, lock: true, params: policy::Params::default(), own: None, model: None }
+        Self { k: 10, worlds: 64, turns: 2, round: true, temp: 0.0, teams: 1, leaf: 0, hand_dist: false, threads: 1, seed: 1, oracle: 0, oracle_p: 0.5, hand_file: None, policy: None, bundled_policy: false, rollout_policy: None, rollout_side: 0, infer: 0, halving: false, dream: true, opp_rank: false, endgame_hp: 0, margin: 0.02, margin_ffa: 0.01, lock: true, follow_n: 0, follow_w: 4, follow_d: 1, follow_margin: 0.02, params: policy::Params::default(), own: None, model: None }
     }
 }
 
@@ -92,6 +118,26 @@ impl Config {
         let mut c = Self::default();
         for kv in spec.split(',').filter(|s| !s.is_empty()) {
             let (k, v) = kv.split_once('=').ok_or(format!("bad option {kv}"))?;
+            if k == "hw" {
+                let text = std::fs::read_to_string(v).map_err(|e| format!("{v}: {e}"))?;
+                c.hand_file = Some(std::sync::Arc::new(HandWeights::from_json(&text)?));
+                c.hand_dist = true;
+                continue;
+            }
+            if k == "rp" {
+                let text = std::fs::read_to_string(v).map_err(|e| format!("{v}: {e}"))?;
+                c.rollout_policy = Some(std::sync::Arc::new(crate::learned::PolicyNet::from_json(&text)?));
+                continue;
+            }
+            if k == "pn" && v == "bundled" {
+                c.bundled_policy = true;
+                continue;
+            }
+            if k == "pn" {
+                let text = std::fs::read_to_string(v).map_err(|e| format!("{v}: {e}"))?;
+                c.policy = Some(std::sync::Arc::new(crate::learned::PolicyNet::from_json(&text)?));
+                continue;
+            }
             if k == "v" {
                 let text = std::fs::read_to_string(v).map_err(|e| format!("{v}: {e}"))?;
                 c.model = Some(std::sync::Arc::new(crate::value::Mlp::from_json(&text)?));
@@ -117,6 +163,12 @@ impl Config {
                 "mgf" => c.margin_ffa = x,
                 "tl" => c.lock = x != 0.0,
                 "oracle" => c.oracle = x as u8,
+                "op" => c.oracle_p = x,
+                "fl" => c.follow_n = x as usize,
+                "fw" => c.follow_w = x as usize,
+                "fd" => c.follow_d = x as usize,
+                "fm" => c.follow_margin = x,
+                "rs" => c.rollout_side = x as u8,
                 "inf" => c.infer = x as u8,
                 _ if k.starts_with("own.") => c.own.get_or_insert_with(|| c.params.clone()).set(&k[4..], x)?,
                 _ => c.params.set(k, x)?,
@@ -149,7 +201,7 @@ impl Search {
 /// too). With a belief, hidden hands come from its particles; otherwise the
 /// hand size is estimated from GF and cards are fresh gifts.
 pub fn determinize(g: &Game, me: usize, rng: &mut Rng) -> Game {
-    determinize_with(g, me, rng, 0, None, false, true)
+    determinize_with(g, me, rng, 0, None, None, true)
 }
 
 /// Typical hidden hand size: about nine cards, growing ~0.12 per round
@@ -158,31 +210,51 @@ pub fn estimated_hand(g: &Game) -> f64 {
     8.5 + 0.12 * g.gf as f64 / g.living().count().max(2) as f64
 }
 
-/// Cumulative in-hand weights per game phase (GF <10, <30, later), from
-/// heuristic self-play (`examples/hand_weights.rs`), over simulable cards.
-fn hand_weights(g: &Game) -> &'static [(Vec<u16>, Vec<f64>); 3] {
-    static W: std::sync::OnceLock<[(Vec<u16>, Vec<f64>); 3]> = std::sync::OnceLock::new();
-    W.get_or_init(|| {
-        let v: serde_json::Value = serde_json::from_str(include_str!("../data/hand_weights.json")).expect("hand weights");
-        std::array::from_fn(|phase| {
-            let row = &v["phases"][phase];
-            let (mut models, mut cum, mut total) = (vec![], vec![], 0.0);
-            for &m in &g.pool.models {
-                let w = row[m as usize].as_f64().unwrap_or(0.0);
-                if w > 0.0 {
-                    total += w;
-                    models.push(m);
-                    cum.push(total);
+/// Cumulative in-hand weights per game phase (GF <10, <30, later) over
+/// simulable cards.
+pub type HandTable = [(Vec<u16>, Vec<f64>); 3];
+
+/// An in-hand distribution by phase: raw weights per model id, tabulated
+/// over the gift pool on first use.
+#[derive(Debug)]
+pub struct HandWeights {
+    raw: [Vec<f64>; 3],
+    table: std::sync::OnceLock<HandTable>,
+}
+impl HandWeights {
+    pub fn from_json(text: &str) -> Result<Self, String> {
+        let v: serde_json::Value = serde_json::from_str(text).map_err(|e| e.to_string())?;
+        let raw = std::array::from_fn(|phase| v["phases"][phase].as_array().map_or(vec![], |r| r.iter().map(|x| x.as_f64().unwrap_or(0.0)).collect()));
+        Ok(Self { raw, table: std::sync::OnceLock::new() })
+    }
+    pub fn table(&self, g: &Game) -> &HandTable {
+        self.table.get_or_init(|| {
+            std::array::from_fn(|phase| {
+                let (mut models, mut cum, mut total) = (vec![], vec![], 0.0);
+                for &m in &g.pool.models {
+                    let w = self.raw[phase].get(m as usize).copied().unwrap_or(0.0);
+                    if w > 0.0 {
+                        total += w;
+                        models.push(m);
+                        cum.push(total);
+                    }
                 }
-            }
-            (models, cum)
+                (models, cum)
+            })
         })
-    })
+    }
 }
 
-fn hidden_card(g: &Game, rng: &mut Rng, by_hand: bool) -> u16 {
-    if by_hand {
-        let (models, cum) = &hand_weights(g)[if g.gf < 10 { 0 } else if g.gf < 30 { 1 } else { 2 }];
+/// The bundled in-hand distribution, from heuristic self-play
+/// (`examples/hand_weights.rs`).
+fn hand_weights(g: &Game) -> &'static HandTable {
+    static W: std::sync::OnceLock<HandWeights> = std::sync::OnceLock::new();
+    W.get_or_init(|| HandWeights::from_json(include_str!("../data/hand_weights.json")).expect("hand weights")).table(g)
+}
+
+fn hidden_card(g: &Game, rng: &mut Rng, by_hand: Option<&HandTable>) -> u16 {
+    if let Some(table) = by_hand {
+        let (models, cum) = &table[if g.gf < 10 { 0 } else if g.gf < 30 { 1 } else { 2 }];
         if let Some(&total) = cum.last() {
             let x = rng.random() * total;
             return models[cum.partition_point(|&c| c <= x).min(models.len() - 1)];
@@ -191,7 +263,7 @@ fn hidden_card(g: &Game, rng: &mut Rng, by_hand: bool) -> u16 {
     g.pool.sample(rng)
 }
 
-pub fn determinize_with(g: &Game, me: usize, rng: &mut Rng, oracle: u8, belief: Option<&Belief>, by_hand: bool, dream: bool) -> Game {
+pub fn determinize_with(g: &Game, me: usize, rng: &mut Rng, oracle: u8, belief: Option<&Belief>, by_hand: Option<&HandTable>, dream: bool) -> Game {
     let mut w = g.clone();
     if oracle == 2 {
         return w;
@@ -229,6 +301,59 @@ pub fn determinize_with(g: &Game, me: usize, rng: &mut Rng, oracle: u8, belief: 
     w
 }
 
+/// Diagnostic determinization with partial true knowledge (`oracle` 4-6):
+/// hidden hand sizes are true; 4 keeps each hidden card with probability `p`
+/// (else a fresh gift), 5 replaces each by a fresh gift of the same category,
+/// 6 does that for armor only (other cards fresh gifts, sizes true).
+fn partial_oracle(g: &Game, me: usize, rng: &mut Rng, oracle: u8, p: f64) -> Game {
+    let mut w = g.clone();
+    let cat = g.cat.clone();
+    let public = |c: &HandCard| c.used && cat.get(c.model).cat == Cat::Miracle;
+    let of = |m: u16| cat.get(m).cat;
+    let gift_in = |rng: &mut Rng, want: Option<Cat>| -> u16 {
+        for _ in 0..10000 {
+            let m = g.pool.sample(rng);
+            if want.is_none_or(|c| of(m) == c) {
+                return m;
+            }
+        }
+        g.pool.sample(rng)
+    };
+    let nogift = |c: Cat| g.pool.models.iter().all(|&m| of(m) != c);
+    for q in 0..w.players.len() {
+        if q == me || !g.players[q].alive() {
+            continue;
+        }
+        let pl = &mut w.players[q];
+        for c in pl.cards.iter_mut().filter(|c| !public(c)) {
+            let k = of(c.model);
+            let keep_cat = match oracle {
+                5 => !nogift(k),
+                6 => k == Cat::Armor || (of(c.model) != Cat::Armor && false),
+                _ => false,
+            };
+            c.model = match oracle {
+                4 if rng.random() < p => c.model,
+                4 => gift_in(rng, None),
+                6 if k != Cat::Armor => {
+                    // Fresh gift, but never armor (armor count stays true).
+                    let mut m = gift_in(rng, None);
+                    for _ in 0..100 {
+                        if of(m) != Cat::Armor {
+                            break;
+                        }
+                        m = gift_in(rng, None);
+                    }
+                    m
+                }
+                _ if keep_cat => gift_in(rng, Some(k)),
+                _ => c.model,
+            };
+        }
+    }
+    w
+}
+
 /// Value for `me` in [0, 1]: the outcome if over, else the value net (or,
 /// with `model` None, the team's share of living HP).
 fn value(g: &Game, me: usize, model: Option<&crate::value::Mlp>) -> f64 {
@@ -257,20 +382,83 @@ struct Rollout<'a> {
     /// Weights for our own (and allies') future decisions in rollouts.
     own: &'a policy::Params,
     opp_rank: bool,
+    follow: (usize, usize, usize, f64),
+    policy: Option<&'a crate::learned::PolicyNet>,
+    policy_side: u8,
 }
 
 impl Rollout<'_> {
+    /// Our follow-up decision inside a rollout, chosen fairly: the heuristic's
+    /// top candidates are compared by short rollouts (to the end of this turn)
+    /// in fresh redraws of everyone else's hidden cards, not in this world.
+    fn follow_up(&self, g: &Game, rng: &mut Rng) -> Cmd {
+        let (n, worlds, _, margin) = self.follow;
+        let ranked = policy::ranked_with(g, self.me, n, self.own);
+        if ranked.len() < 2 {
+            return ranked.into_iter().next().map_or_else(Cmd::pass, |r| r.1);
+        }
+        let mut acc = vec![(0.0, 0usize); ranked.len()];
+        for _ in 0..worlds {
+            let mut wr = Rng::seeded(rng.below(u32::MAX as usize) as u64);
+            let world = determinize_with(g, self.me, &mut wr, 0, None, None, false);
+            let seed = rng.below(u32::MAX as usize) as u64;
+            for (i, (_, c, _)) in ranked.iter().enumerate() {
+                let mut w = world.clone();
+                w.rng = Rng::seeded(seed);
+                if w.step(self.me, c).is_err() {
+                    continue;
+                }
+                let stop = g.gf + 1;
+                for _ in 0..500 {
+                    if w.over || (w.gf >= stop && w.queue.is_empty()) {
+                        break;
+                    }
+                    let a = w.awaiting();
+                    let cc = policy::decide_with(&w, a, if w.allied(a, self.me) { self.own } else { self.w });
+                    if w.step(a, &cc).is_err() {
+                        break;
+                    }
+                }
+                acc[i].0 += value(&w, self.me, self.model);
+                acc[i].1 += 1;
+            }
+        }
+        let mean = |i: usize| if acc[i].1 == 0 { -1.0 } else { acc[i].0 / acc[i].1 as f64 };
+        let best = (0..ranked.len()).max_by(|&a, &b| mean(a).total_cmp(&mean(b))).unwrap_or(0);
+        let pick = if acc[0].1 > 0 && mean(best) - mean(0) > margin { best } else { 0 };
+        ranked[pick].1.clone()
+    }
+
     fn run(&self, mut g: Game, cmd: &Cmd, rng: &mut Rng) -> Option<f64> {
         if g.step(self.me, cmd).is_err() {
             return None;
         }
         let stop = g.gf + self.turns as i32;
+        let mut follow_left = self.follow.2;
         for _ in 0..2000 {
             if g.over || (self.turns > 0 && g.gf >= stop && g.queue.is_empty()) {
                 break;
             }
             let a = g.awaiting();
-            let c = if self.opp_rank && !g.allied(a, self.me) {
+            let ours = g.allied(a, self.me);
+            let learned = self.policy.filter(|_| match self.policy_side {
+                1 => ours,
+                2 => !ours,
+                _ => true,
+            });
+            let c = if a == self.me && follow_left > 0 && self.follow.0 > 1 {
+                follow_left -= 1;
+                self.follow_up(&g, rng)
+            } else if let Some(net) = learned {
+                let ranked = policy::ranked_with(&g, a, net.cands, if ours { self.own } else { self.w });
+                if ranked.len() <= 1 {
+                    ranked.into_iter().next().map_or_else(Cmd::pass, |r| r.1)
+                } else {
+                    let gains = net.gains(&g, a, &ranked);
+                    let best = (0..gains.len()).max_by(|&x, &y| gains[x].total_cmp(&gains[y])).unwrap_or(0);
+                    ranked[if gains[best] > net.margin { best } else { 0 }].1.clone()
+                }
+            } else if self.opp_rank && !g.allied(a, self.me) {
                 // Rated humans' choices by heuristic rank (tools/human_model.py).
                 const RANKS: [f64; 10] = [0.447, 0.139, 0.095, 0.071, 0.053, 0.021, 0.021, 0.021, 0.021, 0.021];
                 let r = policy::ranked_with(&g, a, 10, self.w);
@@ -318,17 +506,38 @@ impl Search {
             self.cfg.turns
         };
         let oracle = self.cfg.oracle;
+        let self_p = self.cfg.oracle_p;
         let params = &self.cfg.params;
         let belief = (self.cfg.infer > 0).then_some(&self.belief);
-        let by_hand = self.cfg.hand_dist;
+        let by_hand: Option<&HandTable> = match (&self.cfg.hand_file, self.cfg.hand_dist) {
+            (Some(f), _) => Some(f.table(g)),
+            (None, true) => Some(hand_weights(g)),
+            _ => None,
+        };
         let dream = self.cfg.dream;
         let own = self.cfg.own.as_ref().unwrap_or(params);
-        let roll = Rollout { me, turns, temp: self.cfg.temp, model: (self.cfg.leaf == 0).then_some(model), w: params, own, opp_rank: self.cfg.opp_rank };
+        let follow = (self.cfg.follow_n, self.cfg.follow_w, self.cfg.follow_d, self.cfg.follow_margin);
+        let roll = Rollout {
+            me,
+            turns,
+            temp: self.cfg.temp,
+            model: (self.cfg.leaf == 0).then_some(model),
+            w: params,
+            own,
+            opp_rank: self.cfg.opp_rank,
+            follow,
+            policy: self.cfg.rollout_policy.as_deref(),
+            policy_side: self.cfg.rollout_side,
+        };
         let work = |chunk: &[(u64, u64)]| -> Vec<(f64, usize)> {
             let mut acc = vec![(0.0, 0usize); cands.len()];
             for &(ws, rs) in chunk {
                 let mut wr = Rng::seeded(ws);
-                let mut world = determinize_with(g, me, &mut wr, oracle, belief, by_hand, dream);
+                let mut world = if oracle >= 4 {
+                    partial_oracle(g, me, &mut wr, oracle, self_p)
+                } else {
+                    determinize_with(g, me, &mut wr, oracle, belief, by_hand, dream)
+                };
                 world.rng = Rng::seeded(rs);
                 let orng = Rng::seeded(rs ^ 0x0ff0);
                 for (i, c) in cands.iter().enumerate() {
@@ -402,7 +611,20 @@ impl Agent for Search {
     fn act(&mut self, g: &Game, me: usize) -> Cmd {
         self.me_id = Some(g.players[me].id);
         self.last_value = None;
-        let ranked = policy::ranked_with(g, me, self.cfg.k, &self.cfg.params);
+        let net = if self.cfg.bundled_policy { Some(crate::learned::bundled_for(g)) } else { self.cfg.policy.as_deref() };
+        let wide = net.map_or(0, |n| n.cands);
+        let mut ranked = policy::ranked_with(g, me, self.cfg.k.max(wide), &self.cfg.params);
+        if let Some(net) = net.filter(|_| ranked.len() > 1) {
+            // Candidates: the policy's own pick (the default the margin
+            // protects), then its next best ones out of all it considers.
+            let gains = net.gains(g, me, &ranked);
+            let best = (0..gains.len()).max_by(|&a, &b| gains[a].total_cmp(&gains[b])).unwrap_or(0);
+            let top = if gains[best] > net.margin { best } else { 0 };
+            let mut order: Vec<usize> = (0..gains.len()).filter(|&i| i != top).collect();
+            order.sort_by(|&a, &b| gains[b].total_cmp(&gains[a]));
+            order.insert(0, top);
+            ranked = order.into_iter().take(self.cfg.k).map(|i| ranked[i].clone()).collect();
+        }
         let allies = g.living().any(|p| p != me && g.allied(me, p));
         let own_turn = g.pending().is_none() && g.buy_offer().is_none();
         let defer = allies && match self.cfg.teams {

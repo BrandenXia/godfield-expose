@@ -88,8 +88,19 @@ test('retrained advice selects the matching model and policy, with real opponent
     assert.equal(result.model,'fullinfo');assert.equal(result.candidates.filter(c=>c.recommended).length,1);
   }
 });
-test('revealed-hand screening preserves old options and refuses marginal extra moves',async()=>{
+test('learned policies rerank the shortlist and keep the original seat count after eliminations',async()=>{
   const call=await initialized;
+  const fixture=require('./fixtures/advisor-revealed-hands.json')[2];
+  const duel=call({state:fixture.state});
+  assert.equal(duel.policy,'duel-wide');
+  assert.ok(duel.candidates.some(c=>c.heuristic>duel.candidates[0].heuristic));
+  const multi=await analyze(room([player(1,[57,145]),player(2,[59]),player(3,[],{hp:0,dead:true})]));
+  assert.equal(multi.policy,'multi-wide2');
+  assert.ok(multi.candidates.length>1&&multi.candidates.every(c=>c.source==='learned'));
+});
+test('revealed-hand screening preserves the learned shortlist and refuses marginal extra moves',async()=>{
+  const call=await initialized;
+  let marginal=false;
   for(const fixture of require('./fixtures/advisor-revealed-hands.json')){
     const before=JSON.stringify(fixture.state),baseline=call({state:fixture.state});
     assert.equal(baseline.expandedSearch,false);assert.equal(baseline.screened,0);
@@ -98,17 +109,24 @@ test('revealed-hand screening preserves old options and refuses marginal extra m
     assert.ok(result.screened>result.baselineCandidates);
     assert.equal(result.screeningWorlds,4);
     assert.ok(result.candidates.length<=result.baselineCandidates+6);
-    assert.deepEqual(result.candidates.slice(0,result.baselineCandidates).map(c=>c.command),fixture.baseline);
+    assert.deepEqual(result.candidates.slice(0,result.baselineCandidates).map(c=>c.command),baseline.candidates.map(c=>c.command));
     assert.equal(result.extraMargin,0.05);
     assert.ok(result.candidates.some(c=>c.source==='revealed-hands'));
-    assert.equal(result.candidates[result.chosen].source,'heuristic');
+    assert.equal(result.candidates[result.chosen].source,'learned');
+    const gain=Math.max(...result.candidates.slice(result.baselineCandidates).map(c=>c.value))-baseline.candidates[baseline.chosen].value;
+    if(gain>0&&gain<=result.extraMargin)marginal=true;
     assert.deepEqual(result.command,baseline.command);
     assert.equal(JSON.stringify(fixture.state),before);
   }
+  assert.ok(marginal,'at least one extra move scores slightly above the standard recommendation');
 });
 test('guarded screening accepts an extra move only with sufficient estimated improvement',async()=>{
   const call=await initialized;
-  for(const fixture of require('./fixtures/advisor-guarded-moves.json')){
+  const [first,promoted,last]=require('./fixtures/advisor-guarded-moves.json');
+  // This formerly omitted move now makes the default shortlist.
+  const learned=call({state:promoted.state});
+  assert.ok(learned.candidates.some(c=>c.source==='learned'&&JSON.stringify(c.command)===JSON.stringify(promoted.command)));
+  for(const fixture of [first,last]){
     const baseline=call({state:fixture.state});
     const result=call({state:{...fixture.state,expandedSearch:true}});
     assert.equal(result.error,undefined);
@@ -125,12 +143,32 @@ test('defense belongs to the pending target and blocks a lethal attack',async()=
   assert.equal(result.actorId,2);assert.equal(result.phase,'defense');
   assert.deepEqual(result.command,{itemIds:[1]});
 });
+test('a guardian attack resumes the actual turn without applying disease twice',async()=>{
+  const raw=room([player(1,[180,57],{hp:1,curses:['cold']}),player(2,[145],{hp:5})],{
+    attacks:[{playerId:2,targetPlayerId:1,itemModelIds:[6]}]
+  });
+  const ordinary=await analyze(raw);
+  raw.game.events=[{action:'attackByGuardian',userId:'private'}];
+  const guarded=await analyze(raw);
+  const defense=r=>r.candidates.find(c=>c.kind==='defend').value;
+  assert.equal(guarded.actorId,1);
+  assert.equal(defense(ordinary),0);
+  assert.ok(defense(guarded)>0);
+  assert.ok(!JSON.stringify(prepare(normalizeRoom(raw))).includes('private'));
+});
 test('purchase belongs to the buyer, and an unaffordable purchase is declined',async()=>{
-  const result=await analyze(room([player(1,[59],{cp:0}),player(2,[145])],{
+  const call=await initialized;
+  const state=normalizeRoom(room([player(1,[59],{cp:0}),player(2,[145])],{
     attacks:[{playerId:1,targetPlayerId:2,itemModelIds:[5],buyingItemModelId:57}]
   }));
-  assert.equal(result.actorId,1);assert.equal(result.phase,'buy');
-  assert.deepEqual(result.command,{bought:false});
+  for(const expandedSearch of [true,false]){
+    const result=call({state:{...state,expandedSearch}});
+    assert.equal(result.actorId,1);assert.equal(result.phase,'buy');
+    assert.deepEqual(result.candidates.map(c=>c.command),[{bought:false}]);
+    assert.deepEqual(result.command,{bought:false});
+  }
+  state.players[0].cp=99;
+  assert.deepEqual(call({state}).candidates.map(c=>c.command.bought).sort(),[false,true]);
 });
 test('a dead player’s final attack still receives a defense recommendation',async()=>{
   const result=await analyze(room([player(1,[],{dead:true,hp:0}),player(2,[190],{hp:5,confusionCount:2})],{

@@ -106,7 +106,7 @@ pub fn request(g: &Game, p: usize) -> Value {
            "allies": allies,
            "attack": attack, "virtual_trade": g.virtual_trade(), "buy": g.buy_offer(),
            "player_count": g.players.len(), "attack_queue_count": g.queue.len(), "gf": g.gf, "updates": g.updates,
-           "tiebreak": g.tiebreak})
+           "tiebreak": g.tiebreak, "turn": g.players[g.turn].id, "guarded": g.guarded})
 }
 
 /// Rebuild a decision state from a public request (live play). Other hands
@@ -177,6 +177,11 @@ pub fn from_request(cat: Arc<Catalog>, pool: Arc<Pool>, r: &Value) -> Result<(Ga
         g.turn = source;
         g.queue.push(QAtk { from: source, to: me, models, atk: 0, cp: info.cp, mp: 0, hit: 0, offer: None, info: Some(info) });
     }
+    // Whose turn it is and whether guardians already acted after it (both
+    // public): a reflected or guardian attack does not come from the turn's
+    // player. Older requests lack them and keep the guess above.
+    g.turn = index(r["turn"].as_i64(), g.turn, &g.players);
+    g.guarded = r["guarded"].as_bool().unwrap_or(false);
     Ok((g, me))
 }
 

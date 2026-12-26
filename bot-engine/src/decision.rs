@@ -1,7 +1,7 @@
 //! Advisor-specific selection shared by the original and retrained profiles.
 use gfcore::{
     game::{Cmd, Game},
-    policy,
+    learned, policy,
     search::{Config, Search},
 };
 
@@ -27,12 +27,13 @@ pub fn config(g: &Game, me: usize) -> Config {
         dream: false,
         threads: 1,
         worlds: 32,
+        bundled_policy: true,
         seed: g.updates as u64 ^ (g.players[me].id as u64 * 7919),
         ..Config::default()
     }
 }
 
-/// `expanded=false` reproduces v0.8.3 for controlled comparisons.
+/// Use the same policy-guided shortlist in normal and expanded search.
 pub fn decide(g: &Game, expanded: bool) -> Decision {
     let me = g.awaiting();
     let cfg = config(g, me);
@@ -43,7 +44,40 @@ pub fn decide(g: &Game, expanded: bool) -> Decision {
 /// candidate ranking and rollout policy, as well as the value network.
 pub fn decide_with_config(g: &Game, expanded: bool, cfg: &Config) -> Decision {
     let me = g.awaiting();
-    let mut ranked = policy::ranked_with(g, me, cfg.k, &cfg.params);
+    // Search::act returns only a command. Mirror its candidate order here so
+    // the panel can show all finalists, including the protected policy pick.
+    let net = if cfg.bundled_policy {
+        Some(learned::bundled_for(g))
+    } else {
+        cfg.policy.as_deref()
+    };
+    let width = net.map_or(cfg.k, |net| cfg.k.max(net.cands));
+    let mut ranked = policy::ranked_with(g, me, width, &cfg.params);
+    // The simulator resolves an unaffordable "yes" as a decline. Exclude
+    // that duplicate outcome so a policy tie cannot display an impossible buy.
+    if g.buy_offer()
+        .is_some_and(|id| g.card(id).price > g.players[me].cp)
+    {
+        ranked.retain(|r| r.1 != Cmd::Bought(true));
+    }
+    if let Some(net) = net.filter(|_| ranked.len() > 1) {
+        let gains = net.gains(g, me, &ranked);
+        let mut order: Vec<_> = (0..gains.len()).collect();
+        let best = order
+            .iter()
+            .copied()
+            .max_by(|&a, &b| gains[a].total_cmp(&gains[b]))
+            .unwrap_or(0);
+        let top = if gains[best] > net.margin { best } else { 0 };
+        order.sort_by(|&a, &b| gains[b].total_cmp(&gains[a]));
+        order.retain(|&i| i != top);
+        order.insert(0, top);
+        ranked = order
+            .into_iter()
+            .take(cfg.k)
+            .map(|i| ranked[i].clone())
+            .collect();
+    }
     let allied = g.living().any(|p| p != me && g.allied(me, p));
     let enemy = |c: &Cmd| match c {
         Cmd::Use {
@@ -52,7 +86,7 @@ pub fn decide_with_config(g: &Game, expanded: bool, cfg: &Config) -> Decision {
         _ => None,
     };
     // Retain the upstream focus-fire constraint for teams.
-    let focus = allied
+    let focus = (cfg.lock && allied)
         .then(|| ranked.first().and_then(|r| enemy(&r.1)))
         .flatten();
     if let Some(focus) = focus {
@@ -60,7 +94,7 @@ pub fn decide_with_config(g: &Game, expanded: bool, cfg: &Config) -> Decision {
     }
     let baseline_count = ranked.len();
     let mut screened = 0;
-    if expanded && !ranked.is_empty() {
+    if expanded && !ranked.is_empty() && g.buy_offer().is_none() {
         let mut pool = policy::ranked_with(g, me, 128, &cfg.params);
         if let Some(focus) = focus {
             pool.retain(|r| enemy(&r.1).is_none_or(|i| i == focus));

@@ -32,6 +32,9 @@ pub struct Params {
     /// Offer alternative Exchange splits (all-in HP, keep MP, 20 MP) as
     /// extra candidates besides the heuristic's own split (0 = off).
     pub xsplits: f64,
+    /// Scale on the value of a darkness attack (its assumed kill chance
+    /// `1 - 5/(5+ATK)`, e.g. 50% at ATK 5; live darkness weapons kill ~16%, simulated ~17%).
+    pub dark: f64,
 }
 impl Default for Params {
     fn default() -> Self {
@@ -52,6 +55,7 @@ impl Default for Params {
             devil: 1.0,
             sacrifice: 0.0,
             xsplits: 0.0,
+            dark: 1.0,
         }
     }
 }
@@ -83,6 +87,7 @@ impl Params {
             "devil" => &mut self.devil,
             "sacrifice" => &mut self.sacrifice,
             "xsplits" => &mut self.xsplits,
+            "dark" => &mut self.dark,
             _ => return Err(format!("unknown option {key}")),
         } = x;
         Ok(())
@@ -420,7 +425,7 @@ impl<'a> Ctx<'a> {
         let damage = (a.power as f64 - assumed).max(0.0).round() as i32;
         let mut v = if a.elem == Elem::Dark {
             if a.power != 0 {
-                (1.0 - 5.0 / (5 + a.power) as f64) * (80 + enemy.hp) as f64
+                (1.0 - 5.0 / (5 + a.power) as f64) * (80 + enemy.hp) as f64 * self.w.dark
             } else {
                 0.0
             }

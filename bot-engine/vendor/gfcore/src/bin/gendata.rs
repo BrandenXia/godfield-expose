@@ -1,7 +1,7 @@
 //! Self-play value data: rows of f32 [label, features...] at turn starts.
 //! Usage: gendata OUT.bin [--games 100000] [--seed 0] [--eps 0.1] [--threads 12] [--agent heur]
 //!   [--players 2|lo-hi | --teams | --layout 1,2,1,2] [--keep 0.35] [--tiebreak GF|lo-hi]
-//!   [--cards] [--q]
+//!   [--cards] [--q] [--wide P: share of moves drawn from every legal option]
 //! `--q` (search agents) also writes OUT.bin.q: per row, f32 the search's value
 //! estimate for that player at that decision (1 - v for the other player in a
 //! 2-player game), NaN where none was computed (random or unsearched moves).
@@ -20,6 +20,7 @@ fn main() {
     let games: u64 = get("--games", "100000").parse().unwrap();
     let seed0: u64 = get("--seed", "0").parse().unwrap();
     let eps: f64 = get("--eps", "0.1").parse().unwrap();
+    let wide: f64 = get("--wide", "0").parse().unwrap();
     let threads: usize = get("--threads", "12").parse().unwrap();
     let keep: f64 = get("--keep", "0.35").parse().unwrap();
     let agent = get("--agent", "heur");
@@ -81,7 +82,12 @@ fn main() {
                                 }
                             }
                         }
-                        let cmd = if rng.random() < eps {
+                        let cmd = if wide > 0.0 && rng.random() < wide {
+                            // Any enumerated option: states the policies never choose
+                            // (e.g. Heaven Herb on oneself) must still be valued right.
+                            let r = gfcore::policy::ranked(&g, a, 80);
+                            r[rng.below(r.len())].1.clone()
+                        } else if rng.random() < eps {
                             let r = gfcore::policy::ranked(&g, a, 4);
                             r[rng.below(r.len())].1.clone()
                         } else {

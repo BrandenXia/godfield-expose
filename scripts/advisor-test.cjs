@@ -81,6 +81,7 @@ async function run(mode){
     assert.equal(await page.evaluate(()=>lastSnapshot.data()===room&&room.game.players[0].items[0].fakeModelId===3),true);
     await advisor.getByText('Alternatives & full information',{exact:true}).click();
     assert.ok(await advisor.locator('.candidates li').count()>1);
+    await advisor.locator('.candidates .scores').filter({hasText:'Learned shortlist'}).first().waitFor();
     await advisor.locator('.player summary').filter({hasText:'Opponent'}).click();
     await advisor.locator('.player').filter({hasText:'Opponent'}).getByRole('group',{name:'Torch',exact:true}).waitFor();
     assert.ok(!(await advisor.innerText()).includes('private-account'));
@@ -203,7 +204,7 @@ async function run(mode){
       room.game.players=[1,2,3,4].map(id=>({id,name:'Player '+id,hp:40,mp:10,cp:20,team:0,curses:[],items:[{id:1,modelId:59},{id:2,modelId:145}]}));
       paintNative();emit();
     });
-    await advisor.locator('.notice').filter({hasText:'Free-for-all scored lower than the original'}).waitFor();
+    await advisor.locator('.notice').filter({hasText:'Free-for-all scored below parity'}).waitFor();
     await modelChoice.selectOption('original');
     await advisor.locator('.best.recommended').filter({hasText:'Best move:'}).waitFor();
     assert.equal(await advisor.locator('.notice').filter({hasText:'Retrained on full-information self-play'}).isVisible(),false);

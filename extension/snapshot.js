@@ -52,6 +52,8 @@
         gf: integer(data.game.gf),
         tiebreakGF: data.game.tiebreakGF === undefined ? null : integer(data.game.tiebreakGF),
         attackTurnPlayerId: integer(data.game.attackTurnPlayerId),
+        // Guardian attacks resume a turn whose end-of-turn effects already ran.
+        guarded: Array.isArray(data.game.events) && data.game.events.some(e => e?.action === 'attackByGuardian'),
         attacks: Array.isArray(data.game.attacks) ? data.game.attacks.slice(0, 64).map(attack => ({
           playerId: integer(attack?.playerId), targetPlayerId: integer(attack?.targetPlayerId),
           itemModelIds: Array.isArray(attack?.itemModelIds) && attack.itemModelIds.length <= 64

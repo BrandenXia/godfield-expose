@@ -23,7 +23,41 @@ pub fn make_agent(spec: &str) -> Result<Box<dyn Agent>, String> {
     match name {
         "heur" => Ok(Box::new(Heuristic(crate::policy::Params::parse(args)?))),
         "search" => Ok(Box::new(crate::search::Search::new(crate::search::Config::parse(args)?))),
+        "learned" => {
+            // `learned`: the bundled policies (1v1 / 3+ seats);
+            // learned:FILE[,m=MARGIN]: the heuristic's top 10 re-ranked by that net.
+            if args.is_empty() {
+                return Ok(Box::new(BundledPolicy));
+            }
+            let mut parts = args.split(',');
+            let path = parts.next().unwrap_or("");
+            let text = std::fs::read_to_string(path).map_err(|e| format!("{path}: {e}"))?;
+            let mut net = crate::learned::PolicyNet::from_json(&text)?;
+            for kv in parts {
+                match kv.split_once('=') {
+                    Some(("m", x)) => net.margin = x.parse().map_err(|_| format!("bad {kv}"))?,
+                    _ => return Err(format!("unknown option {kv}")),
+                }
+            }
+            Ok(Box::new(Learned(std::sync::Arc::new(net))))
+        }
         _ => Err(format!("unknown agent {spec}")),
+    }
+}
+
+/// The bundled learned policy for the game's seat count.
+pub struct BundledPolicy;
+impl Agent for BundledPolicy {
+    fn act(&mut self, g: &Game, me: usize) -> Cmd {
+        crate::learned::bundled_for(g).choose(g, me)
+    }
+}
+
+/// The heuristic's top candidates re-ranked by a learned policy net.
+pub struct Learned(pub std::sync::Arc<crate::learned::PolicyNet>);
+impl Agent for Learned {
+    fn act(&mut self, g: &Game, me: usize) -> Cmd {
+        self.0.choose(g, me)
     }
 }
 
@@ -49,6 +83,8 @@ pub fn play(g: &mut Game, agents: &mut [Box<dyn Agent>], max_decisions: usize) -
             return (End::Over, n);
         }
         let actor = g.awaiting();
+        // Agents never see (or clone) the arena's luck log.
+        let luck = g.luck.take();
         // Dream: the actor sees a disguised hand (live behaviour), decides on
         // that view, and the real game applies the chosen card ids.
         let dreaming = g.players[actor].has(crate::cards::curse::DREAM);
@@ -74,6 +110,7 @@ pub fn play(g: &mut Game, agents: &mut [Box<dyn Agent>], max_decisions: usize) -
         for a in agents.iter_mut() {
             a.observe(g, actor, &cmd);
         }
+        g.luck = luck;
         match g.step(actor, &cmd) {
             Ok(()) => {}
             Err(Error::Unsupported(e)) => {
@@ -100,6 +137,9 @@ pub struct Tally {
     pub draws: usize,
     pub invalid: usize,
     pub decisions: usize,
+    /// Per finished game (duels only): (seed, candidate seat, result for the
+    /// candidate, luck of its gift draws by the value net). See `luck_report`.
+    pub log: Vec<(u64, usize, f64, f64)>,
 }
 impl Tally {
     pub fn games(&self) -> usize {
@@ -127,6 +167,7 @@ pub fn duel(
     make: &(dyn Fn(usize) -> Box<dyn Agent> + Sync),
     max_decisions: usize,
     tiebreak: Option<i32>,
+    luck: bool,
 ) -> Tally {
     let next = AtomicUsize::new(0);
     let jobs: Vec<(u64, usize)> = seeds.flat_map(|s| [(s, 0), (s, 1)]).collect();
@@ -139,6 +180,9 @@ pub fn duel(
                     let i = next.fetch_add(1, Ordering::Relaxed);
                     let Some(&(seed, cand_seat)) = jobs.get(i) else { break };
                     let mut g = Game::new(cat.clone(), pool.clone(), 2, seed, tiebreak).expect("new game");
+                    if luck {
+                        g.luck = Some(vec![]);
+                    }
                     let mut agents: Vec<Box<dyn Agent>> = (0..2).map(|seat| make(if seat == cand_seat { 0 } else { 1 })).collect();
                     let (end, n) = play(&mut g, &mut agents, max_decisions);
                     local.decisions += n;
@@ -146,11 +190,22 @@ pub fn duel(
                         local.invalid += 1;
                         continue;
                     }
-                    match (g.players[cand_seat].alive(), g.players[1 - cand_seat].alive()) {
-                        (true, false) => local.wins += 1,
-                        (false, true) => local.losses += 1,
-                        _ => local.draws += 1,
-                    }
+                    let r = match (g.players[cand_seat].alive(), g.players[1 - cand_seat].alive()) {
+                        (true, false) => {
+                            local.wins += 1;
+                            1.0
+                        }
+                        (false, true) => {
+                            local.losses += 1;
+                            0.0
+                        }
+                        _ => {
+                            local.draws += 1;
+                            0.5
+                        }
+                    };
+                    let corr = g.luck.take().map_or(0.0, |log| draw_luck(&log, cand_seat));
+                    local.log.push((seed, cand_seat, r, corr));
                 }
                 let mut r = results.lock().unwrap();
                 r.wins += local.wins;
@@ -158,6 +213,7 @@ pub fn duel(
                 r.draws += local.draws;
                 r.invalid += local.invalid;
                 r.decisions += local.decisions;
+                r.log.extend(local.log);
             });
         }
     });
@@ -243,4 +299,40 @@ pub fn multi(
         }
     });
     results.into_inner().unwrap()
+}
+
+/// Luck of the gift draws for `me` (AIVAT-style control variate): the sum
+/// over draws of V(state with the drawn card) minus its expectation over the
+/// gift distribution, V = the bundled value net for `me` with every hand
+/// visible. Each term has mean zero given the history, so result - luck is
+/// an unbiased, lower-variance estimate of the result.
+pub fn draw_luck(log: &[(usize, u16, Box<Game>)], me: usize) -> f64 {
+    let mut total = 0.0;
+    for (p, model, before) in log {
+        let net = crate::value::bundled_for(before);
+        let v = |m: u16| net.eval_game(&before.with_gift(*p, m), me);
+        let mean: f64 = before.pool.gifts().map(|(m, w)| w * v(m)).sum();
+        total += v(*model) - mean;
+    }
+    total
+}
+
+/// Duplicate scoring of a duel log: per game, seat-swapped pairs, and pairs
+/// with draw luck removed; each as (mean %, 95% half-width, samples).
+pub fn luck_report(log: &[(u64, usize, f64, f64)]) -> [(f64, f64, usize); 3] {
+    let stat = |xs: &[f64]| {
+        let n = xs.len().max(1) as f64;
+        let m = xs.iter().sum::<f64>() / n;
+        let var = xs.iter().map(|x| (x - m).powi(2)).sum::<f64>() / (n - 1.0).max(1.0);
+        (100.0 * m, 100.0 * 1.96 * (var / n).sqrt(), xs.len())
+    };
+    let games: Vec<f64> = log.iter().map(|g| g.2).collect();
+    let mut by_seed: std::collections::BTreeMap<u64, Vec<(f64, f64)>> = Default::default();
+    for &(seed, _, r, c) in log {
+        by_seed.entry(seed).or_default().push((r, c));
+    }
+    let pairs: Vec<&Vec<(f64, f64)>> = by_seed.values().filter(|v| v.len() == 2).collect();
+    let plain: Vec<f64> = pairs.iter().map(|v| (v[0].0 + v[1].0) / 2.0).collect();
+    let adjusted: Vec<f64> = pairs.iter().map(|v| (v[0].0 - v[0].1 + v[1].0 - v[1].1) / 2.0).collect();
+    [stat(&games), stat(&plain), stat(&adjusted)]
 }

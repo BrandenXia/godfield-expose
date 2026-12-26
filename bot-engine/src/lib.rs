@@ -1,6 +1,8 @@
 //! Browser adapter for the vendored gfcore. Never sends game commands.
 pub mod decision;
 pub mod fullinfo;
+#[cfg(test)]
+mod upstream_test;
 use gfcore::{
     cards::{curse, Catalog},
     game::{Game, HandCard, Player, Pool, QAtk},
@@ -100,6 +102,7 @@ fn position(engine: &Engine, state: &Value) -> Result<Game, String> {
         tiebreak,
     );
     g.gf = gf;
+    g.guarded = d["guarded"] == true;
     g.updates = number(state, "updateCount", 0, 1_000_000_000)?;
     g.turn = g
         .index_of(number(d, "attackTurnPlayerId", 1, i32::MAX as i64)?)
@@ -181,8 +184,10 @@ fn analyze(engine: &Engine, state: &Value) -> Result<Value, String> {
     let mut cfg = decision::config(&g, me);
     let policy = if retrained {
         fullinfo::configure(&g, &mut cfg)
+    } else if g.players.len() == 2 {
+        "duel-wide"
     } else {
-        "original"
+        "multi-wide2"
     };
     let selection = if expanded {
         decision::decide_guarded_with_config(&g, &cfg)
@@ -202,14 +207,14 @@ fn analyze(engine: &Engine, state: &Value) -> Result<Value, String> {
             json!({
                 "command": r.1.to_json(), "kind": r.2, "heuristic": r.0,
                 "value": mean(i), "samples": selection.values[i].1, "recommended": i == chosen,
-                "source": if i < selection.baseline_count { "heuristic" } else { "revealed-hands" }
+                "source": if i >= selection.baseline_count { "revealed-hands" } else if cfg.bundled_policy { "learned" } else { "heuristic" }
             })
         })
         .collect();
     Ok(
         json!({"actorId": g.players[me].id, "phase": if g.buy_offer().is_some() { "buy" } else if g.pending().is_some() { "defense" } else { "turn" },
         "command": ranked[chosen].1.to_json(), "chosen": chosen, "candidates": candidates,
-        "method": if mean(0).is_none() { "heuristic" } else { "search" }, "worlds": 32, "margin": selection.margin,
+        "method": if mean(0).is_some() { "search" } else if cfg.bundled_policy { "policy" } else { "heuristic" }, "worlds": cfg.worlds, "margin": selection.margin,
         "screened": selection.screened, "screeningWorlds": if selection.screened > 0 { 4 } else { 0 }, "baselineCandidates": selection.baseline_count,
         "expandedSearch": expanded, "extraMargin": if expanded {0.05} else {0.0},
         "model": if retrained {"fullinfo"} else {"original"}, "policy": policy,

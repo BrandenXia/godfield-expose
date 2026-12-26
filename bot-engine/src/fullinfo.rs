@@ -3,6 +3,8 @@ use gfcore::{game::Game, search::Config, value::Mlp};
 use std::sync::{Arc, OnceLock};
 
 pub fn configure(g: &Game, cfg: &mut Config) -> &'static str {
+    // These v0.9.0 weights were tuned with heuristic candidate ordering.
+    cfg.bundled_policy = false;
     static DUEL: OnceLock<Arc<Mlp>> = OnceLock::new();
     static MULTI: OnceLock<Arc<Mlp>> = OnceLock::new();
     static POLICY: OnceLock<serde_json::Value> = OnceLock::new();

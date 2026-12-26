@@ -192,6 +192,10 @@ impl Pool {
         }
         weights.len() - 1
     }
+    /// Every gift with its probability.
+    pub fn gifts(&self) -> impl Iterator<Item = (u16, f64)> + '_ {
+        self.models.iter().zip(&self.weights).map(move |(&m, &w)| (m, w / self.total))
+    }
     pub fn sample(&self, rng: &mut Rng) -> u16 {
         self.models[Self::pick(&self.weights, self.total, rng.random())]
     }
@@ -211,6 +215,11 @@ pub struct Game {
     pub over: bool,
     pub updates: i64,
     pub rng: Rng,
+    /// Arena luck bookkeeping (AIVAT-style control variate, `arena --luck`):
+    /// when Some, every gift draw records (player, card, state just before
+    /// the card is added). Agents never see it (the arena takes it out
+    /// while they decide), so search clones do not record.
+    pub luck: Option<Vec<(usize, u16, Box<Game>)>>,
 }
 
 impl Game {
@@ -235,7 +244,7 @@ impl Game {
         Ok(g)
     }
     pub fn empty(cat: Arc<Catalog>, pool: Arc<Pool>, players: Vec<Player>, seed: u64, tiebreak: Option<i32>) -> Self {
-        Self { cat, pool, players, queue: vec![], turn: 0, gf: 1, tiebreak, guarded: false, over: false, updates: 0, rng: Rng::seeded(seed) }
+        Self { cat, pool, players, queue: vec![], turn: 0, gf: 1, tiebreak, guarded: false, over: false, updates: 0, rng: Rng::seeded(seed), luck: None }
     }
 
     #[inline]
@@ -379,8 +388,18 @@ impl Game {
             }
         }
         let model = self.pool.sample(&mut self.rng);
+        if let Some(mut log) = self.luck.take() {
+            log.push((p, model, Box::new(self.clone())));
+            self.luck = Some(log);
+        }
         self.add_item(p, model);
         Ok(())
+    }
+    /// This state with `model` added to player `p`'s hand (luck accounting).
+    pub fn with_gift(&self, p: usize, model: u16) -> Game {
+        let mut g = self.clone();
+        g.add_item(p, model);
+        g
     }
     fn add_item(&mut self, p: usize, model: u16) {
         let pl = &mut self.players[p];
@@ -388,12 +407,11 @@ impl Game {
         pl.cards.push(HandCard { id: pl.next_id, model, used: false, dream });
         pl.next_id += 1;
     }
-    /// Forced acquisition (Sell) or a purchase.
-    fn give(&mut self, p: usize, model: u16, forced: bool) -> Res {
+    /// Acquisition by Sell, a purchase or Earth's drop. A full hand pushes
+    /// out one owned card with equal chance, performed miracles included
+    /// (developer's post).
+    fn give(&mut self, p: usize, model: u16) -> Res {
         if self.players[p].capacity() >= CAPACITY {
-            if !forced {
-                return unsupported("Forced acquisition at capacity: which artifact is dropped");
-            }
             let n = self.players[p].cards.len();
             if n == 0 {
                 return unsupported("Forced sell capacity with no owned artifacts");
@@ -517,14 +535,7 @@ impl Game {
         let item = items[singles[self.rng.below(singles.len())][0]];
         let living: Vec<usize> = self.living().collect();
         let to = living[self.rng.below(living.len())];
-        let exchange = (self.card(item.model).ab == Ab::Exchange).then(|| {
-            let pl = &self.players[p];
-            let total = pl.hp + pl.mp + pl.cp;
-            let hp = 1 + self.rng.below(total.clamp(1, 99) as usize) as i32;
-            let lo = (total - hp - 99).max(0);
-            let mp = lo + self.rng.below(((total - hp).min(99) - lo + 1).max(1) as usize) as i32;
-            (mp, total - hp - mp)
-        });
+        let exchange = (self.card(item.model).ab == Ab::Exchange).then(|| self.random_split(p));
         Cmd::Use { ids: vec![item.id], target: Some(self.players[to].id), exchange }
     }
 
@@ -607,11 +618,7 @@ impl Game {
                 }
                 Ab::Discard | Ab::Sacrifice => {}
                 Ab::SetGuardian => {
-                    // Which guardian a Guardian Pot (or <Release>) brings is
-                    // unverified: assume uniform over all kinds.
-                    let n = self.cat.guardians.len().max(1);
-                    let kind = 1 + self.rng.below(n) as u8;
-                    self.players[p].guardian = kind;
+                    self.new_guardian(p);
                 }
                 Ab::Exchange => {
                     let (mp, cp) = exchange.unwrap_or((pl.mp, pl.cp));
@@ -867,7 +874,7 @@ impl Game {
             let price = self.card(mid).price;
             self.players[p].change(Res3::Cp, -price);
             self.players[source].change(Res3::Cp, price);
-            self.give(p, mid, true)?;
+            self.give(p, mid)?;
         } else {
             let eligible: Vec<usize> = (0..self.players[p].cards.len()).filter(|&i| !self.players[p].cards[i].used).collect();
             if eligible.is_empty() {
@@ -894,7 +901,7 @@ impl Game {
             }
             self.players[p].change(Res3::Cp, -price);
             self.players[seller].change(Res3::Cp, price);
-            self.give(p, item.model, false)?;
+            self.give(p, item.model)?;
         } else {
             if index > self.players[seller].cards.len() {
                 return illegal("Invalid offer index");
@@ -1033,99 +1040,99 @@ impl Game {
         Ok(queued)
     }
 
-    /// Earth ("uses trade, weapons, armor, and sundries"; lab: 6 actions):
-    /// draws a random artifact; armor is dropped into its owner's hand,
-    /// weapons and aimed sundries are used on the enemy, self-help sundries
-    /// help the owner. Trade cards are not yet observed.
-    fn earth_acts(&mut self, g: usize, cur: usize) -> Res<bool> {
-        let picks: Vec<(u16, f64)> = self
-            .pool
-            .models
-            .iter()
-            .zip(&self.pool.weights)
-            .filter(|(&m, _)| matches!(self.card(m).cat, Cat::Trade | Cat::Weapon | Cat::Armor | Cat::Sundry))
-            .map(|(&m, &w)| (m, w))
-            .collect();
-        let total: f64 = picks.iter().map(|x| x.1).sum();
-        let mut x = self.rng.random() * total;
-        let mut model = picks[picks.len() - 1].0;
-        for (m, w) in &picks {
-            if x < *w {
-                model = *m;
-                break;
-            }
-            x -= w;
+    /// A uniformly random card among the simulable ones accepted by `keep`.
+    fn guardian_pick(&mut self, keep: impl Fn(&Card) -> bool) -> u16 {
+        let picks: Vec<u16> = self.pool.models.iter().copied().filter(|&m| keep(self.card(m))).collect();
+        picks[self.rng.below(picks.len())]
+    }
+    /// Guardian Pot, <Release>: uniform over all kinds (358 live cases).
+    fn new_guardian(&mut self, p: usize) {
+        let n = self.cat.guardians.len().max(1);
+        self.players[p].guardian = 1 + self.rng.below(n) as u8;
+    }
+    /// A random Exchange split (mp, cp) of `p`'s total, as the server makes.
+    fn random_split(&mut self, p: usize) -> (i32, i32) {
+        let pl = &self.players[p];
+        let total = pl.hp + pl.mp + pl.cp;
+        let hp = 1 + self.rng.below(total.clamp(1, 99) as usize) as i32;
+        let lo = (total - hp - 99).max(0);
+        let mp = lo + self.rng.below(((total - hp).min(99) - lo + 1).max(1) as usize) as i32;
+        (mp, total - hp - mp)
+    }
+    /// A guardian's self-help card for its owner; false if `m` is not one.
+    fn guardian_help(&mut self, g: usize, m: &Card) -> bool {
+        let pl = &mut self.players[g];
+        match m.ab {
+            Ab::BoostHP => pl.change(Res3::Hp, m.value),
+            Ab::BoostMP => pl.change(Res3::Mp, m.value),
+            Ab::BoostCP => pl.change(Res3::Cp, m.value),
+            Ab::RemoveMildCurses => pl.curses &= !curse::MILD,
+            Ab::RemoveAllCurses => pl.curses = 0,
+            Ab::SetGuardian => self.new_guardian(g),
+            _ => return false,
         }
-        let m = self.card(model).clone();
-        match m.cat {
-            Cat::Armor => {
-                if self.players[g].capacity() < CAPACITY {
-                    self.add_item(g, model);
-                }
-                Ok(false)
-            }
-            Cat::Weapon => {
-                self.queue.push(QAtk { from: g, to: cur, models: vec![model], atk: 0, cp: 0, mp: 0, hit: m.hit, offer: None, info: None });
-                Ok(true)
-            }
-            Cat::Sundry if m.targeted() && !matches!(m.ab, Ab::Sell | Ab::Buy) => {
-                self.queue.push(QAtk { from: g, to: cur, models: vec![model], atk: 0, cp: 0, mp: 0, hit: m.hit, offer: None, info: None });
-                Ok(true)
-            }
-            Cat::Sundry if matches!(m.ab, Ab::BoostHP | Ab::BoostMP | Ab::BoostCP | Ab::RemoveMildCurses | Ab::RemoveAllCurses) => {
-                let pl = &mut self.players[g];
-                match m.ab {
-                    Ab::BoostHP => pl.change(Res3::Hp, m.value),
-                    Ab::BoostMP => pl.change(Res3::Mp, m.value),
-                    Ab::BoostCP => pl.change(Res3::Cp, m.value),
-                    Ab::RemoveMildCurses => pl.curses &= !curse::MILD,
-                    _ => pl.curses = 0,
-                }
-                Ok(false)
-            }
-            // Unobserved (trade cards, Guardian Pot, ...): assumed to have no effect.
-            _ => Ok(false),
-        }
+        true
     }
 
-    /// Moon ("uses miracles"; lab: 6 actions): casts a random miracle for its
-    /// owner without MP. Plus-ATK miracles ride on Full Moon Blade; attack,
-    /// curse and percentage miracles go to the enemy; self-help miracles help
-    /// the owner.
-    fn moon_acts(&mut self, g: usize, cur: usize, kind: u8) -> Res<bool> {
-        let picks: Vec<(u16, f64)> = self.pool.models.iter().zip(&self.pool.weights).filter(|(&m, _)| self.card(m).cat == Cat::Miracle).map(|(&m, &w)| (m, w)).collect();
-        let total: f64 = picks.iter().map(|x| x.1).sum();
-        let mut x = self.rng.random() * total;
-        let mut model = picks[picks.len() - 1].0;
-        for (m, w) in &picks {
-            if x < *w {
-                model = *m;
-                break;
-            }
-            x -= w;
-        }
+    /// Earth (developer's post; 81 live actions agree): draws one trade card,
+    /// weapon, armor or sundry with equal chance - not by gift rate - and uses
+    /// it if it can be used on its own (plus-ATK weapons included), else drops
+    /// it into its owner's hand. Exchange splits at random (live); Sell brings
+    /// its own goods (live, once). Unobserved, assumed to do nothing: Buy.
+    fn earth_acts(&mut self, g: usize, cur: usize) -> Res<bool> {
+        let model = self.guardian_pick(|c| matches!(c.cat, Cat::Trade | Cat::Weapon | Cat::Armor | Cat::Sundry));
         let m = self.card(model).clone();
-        let blade = self.cat.guardian_cards(kind).first().map(|c| c.0);
-        let attack = |models: Vec<u16>, hit: i32| QAtk { from: g, to: cur, models, atk: 0, cp: 0, mp: 0, hit, offer: None, info: None };
-        match m.ab {
-            _ if m.plus && blade.is_some() => self.queue.push(attack(vec![blade.unwrap(), model], 0)),
-            Ab::BoostHP | Ab::BoostMP | Ab::BoostCP | Ab::RemoveMildCurses | Ab::RemoveAllCurses => {
+        let attack = |models: Vec<u16>| QAtk { from: g, to: cur, models, atk: 0, cp: 0, mp: 0, hit: m.hit, offer: None, info: None };
+        match (m.cat, m.ab) {
+            (Cat::Trade, Ab::Exchange) => {
+                let (mp, cp) = self.random_split(g);
                 let pl = &mut self.players[g];
-                match m.ab {
-                    Ab::BoostHP => pl.change(Res3::Hp, m.value),
-                    Ab::BoostMP => pl.change(Res3::Mp, m.value),
-                    Ab::BoostCP => pl.change(Res3::Cp, m.value),
-                    Ab::RemoveMildCurses => pl.curses &= !curse::MILD,
-                    _ => pl.curses = 0,
+                (pl.hp, pl.mp, pl.cp) = (pl.hp + pl.mp + pl.cp - mp - cp, mp, cp);
+            }
+            (Cat::Trade, Ab::Sell) => {
+                let goods = self.guardian_pick(|c| matches!(c.cat, Cat::Trade | Cat::Weapon | Cat::Armor | Cat::Sundry));
+                self.queue.push(attack(vec![model, goods]));
+                return Ok(true);
+            }
+            (Cat::Trade, _) => {}
+            (Cat::Weapon, _) => {
+                self.queue.push(attack(vec![model]));
+                return Ok(true);
+            }
+            (Cat::Sundry, Ab::CallPhenomenon) => {
+                let before = self.queue.len();
+                self.phenomenon(g, model)?;
+                return Ok(self.queue.len() > before);
+            }
+            (Cat::Sundry, _) if m.targeted() => {
+                self.queue.push(attack(vec![model]));
+                return Ok(true);
+            }
+            _ => {
+                if m.cat == Cat::Armor || !self.guardian_help(g, &m) {
+                    self.give(g, model)?;
                 }
-                return Ok(false);
             }
-            Ab::None | Ab::AddCurse | Ab::AddCurseOnDamage | Ab::AbsorbHP | Ab::DealSameDamage | Ab::AttackEveryEnemy if m.atk > 0 || m.ab == Ab::AddCurse => {
-                self.queue.push(attack(vec![model], m.hit));
-            }
-            // Unobserved (defense-only miracles, Release, ...): assumed no effect.
-            _ => return Ok(false),
         }
+        Ok(false)
+    }
+
+    /// Moon (developer's post; 95 live actions agree): casts one miracle with
+    /// equal chance, never <Wall> or <Turbulence>, without MP. Full Moon Blade
+    /// comes along only with <Aura> and <Mirage>; everything else is cast on
+    /// its own (<Meteor> and <Fireball> too).
+    fn moon_acts(&mut self, g: usize, cur: usize, kind: u8) -> Res<bool> {
+        let model = self.guardian_pick(|c| c.cat == Cat::Miracle && !matches!(c.ab, Ab::BlockWeapon | Ab::BounceMiracle));
+        let m = self.card(model).clone();
+        if self.guardian_help(g, &m) {
+            return Ok(false);
+        }
+        let blade = self.cat.guardian_cards(kind).first().map(|c| c.0).filter(|_| matches!(m.ab, Ab::DoubleAtk | Ab::AttackEveryEnemy));
+        let (models, hit) = match blade {
+            Some(b) => (vec![b, model], 0),
+            None => (vec![model], m.hit),
+        };
+        self.queue.push(QAtk { from: g, to: cur, models, atk: 0, cp: 0, mp: 0, hit, offer: None, info: None });
         Ok(true)
     }
 
